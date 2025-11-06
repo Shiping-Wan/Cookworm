@@ -64,8 +64,10 @@ Our goal is to develop a web application about a recipe and text searching websi
 
 ### Pages
 
-* Home: 1-3 sentences describing what the page displays and what a user can do
-* Shopping cart: ...
+* Home: The starting page displays a short description about the web application and offers quick search options for common flavors and textures.
+* Search: On this page, the user can search specific recipes or texts or any desired flavor/texture. The page then displays the search results that match the request. Additionally, the page offers filters to narrow down the search results.
+* Content: After selecting a search result, this page displays the selected content. In addition to it, a matching content based on the shared flavor and texture combination is recommended.
+* Profile: The user can add/update/adjust their profile on this page. Here the user can control their credentials, and add their flavor and texture preferences. Additionally, users can create a new account. Logged-in users are allowed to upload their own recipe or text.
 
 ### Entity-Relationship (ER) Diagram
 
