@@ -62,7 +62,7 @@ Open the `server` and `client` in separate VSCode workspaces or open the combine
 
 ### Purpose
 
-2-5 sentences describing what the system does
+Our goal is to develop a web application about a recipe and text searching website. Recipes will be categorized by flavor and texture, rather than by ingredients. Additionally, the website includes a section that recommends books, short stories, or anecdotes for users to read while cooking or dining. Reading materials are also categorized by flavor/texture (e.g., a sweet and smooth story). Users can search for specific text/recipes or enter their desired flavor/texture to receive meal and reading recommendations that match their inputs.
 
 ### Pages
 
