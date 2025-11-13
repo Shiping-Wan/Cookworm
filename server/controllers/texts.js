@@ -28,4 +28,15 @@ router.post("/api/texts", async function(req, res, next) {
     res.status(201).json(newText);
 });
 
+router.get("/api/texts/:textId", async function(req, res) {
+    var textId = req.params.textId;
+    
+    try {
+        var text = await Text.findById(textId);
+        return res.json(text);
+    } catch (error) {
+        return res.status(404).json({"message" : "There is no text with that ID!"})
+    }
+})
+
 module.exports = router;
