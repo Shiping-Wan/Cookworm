@@ -7,11 +7,10 @@ var Text = require("../models/text");
 router.get("/api/texts", async function(req, res, next) {
     try {
         const Texts = await Text.find();
+        res.status(200).json({"texts" : Texts});
     } catch (error) {
         next(error);
     }
-    
-    res.status(200).json({"texts" : Texts});
 });
 
 //get specific text
@@ -48,7 +47,7 @@ router.post("/api/texts", async function(req, res, next) {
 });
 
 //Put specific text (replace everything)
-router.put("/api/texts/:textId", async function(res, req, next){
+router.put("/api/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
     
     try {
