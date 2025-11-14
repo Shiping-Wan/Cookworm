@@ -92,12 +92,24 @@ router.patch("/api/texts/:textId", async function(req, res, next){
 
 //Delete all texts
 router.delete("/api/texts", async function (req, res, next) {
-   try {
+    try {
         await Text.deleteMany();
         res.status(200).json({"message" : "Collection deleted!"});
-   } catch (error) {
+    } catch (error) {
         next(error);
-   } 
+    } 
+});
+
+//Delete specific text by ID
+router.delete("/api/texts/:textId", async function (req, res, next) {
+    const textId = req.params.textId;
+
+    try {
+        const deletedText = await Text.findByIdAndDelete(textId);
+        res.status(200).json(deletedText);
+    } catch (error) {
+        next(error);
+    } 
 });
 
 module.exports = router;
