@@ -195,5 +195,36 @@ router.patch('/api/v1/users/:email', async function(req, res, next) {
     }
 });
 
+// Endpoint for deleting a user by ID
+router.delete('/api/v1/users/:email', async function(req, res, next) {
+    try {
+        const email = req.params.email.toLowerCase().trim();
+        const password = req.body.password;
+
+        if (!email || !password) {
+            return res.status(400).json({ error : 'Missing email or password' });
+        }
+
+        const user = await User.findOne({ email }).exec();
+        if (!user) {
+            return res.status(404).json({ error : 'User not found' });
+        }
+
+        // Make sure only the owner of this account can delete the account
+        const match = await bcrypt.compare(password, user.password);
+        if (!match) {
+            return res.status(401).json({ error : 'Invalid credentials' });
+        }
+
+        await User.deleteOne({email}).exec();
+
+        return res.status(200).json({ message : 'User deleted' });
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
 
 module.exports = router;
