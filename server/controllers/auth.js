@@ -24,38 +24,41 @@ router.get('/api/v1/users', async function (req, res, next) {
 // Endpoint for creating a new user account
 router.post('/api/v1/users', async function(req, res, next) {
     try {
-        let email = req.body.email.toLowerCase().trim();
-        let password = req.body.password;
-        let username = req.body.username;
+        const email = req.body.email.toLowerCase().trim();
+        const password = req.body.password;
+        const username = req.body.username;
 
-        if (email === null || password === null) {
+        if (!email || !password) {
             // HTTP status code: 400 Malformed request syntax
-            return res.status(400).json({ 'message' : 'Missing email or password' });
+            return res.status(400).json({ error : 'Missing email or password' });
         }
 
         if (password.length < MIN_LENGTH) {
-            return res.status(400).json({ 'message' : 'Password must be at least 8 characters' });
+            return res.status(400).json({ error : 'Password must be at least 8 characters long' });
         }
 
         if (username.length > MAX_LENGTH) {
-            return res.status(400).json({ 'message' : 'Username cannot be longer than 20 characters' });
+            return res.status(400).json({ error : 'Username cannot be longer than 20 characters' });
         }
 
-        let existing = await User.findOne({ email }).exec();
+        const existing = await User.findOne({ email }).exec();
         if (existing) {
             // HTTP status code: 409 Conflict
-            return res.status(409).json({ 'message' : 'User already exists' });
+            return res.status(409).json({ error : `User account ${email} already exists` });
         }
 
         // Salt is a random string
-        // Attach salt to the password make the result no longer predictable.
-        let hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+        // Attach salt to the password make the hashed result no longer predictable
+        const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
-        let newUser = new User({ email, password: hashedPassword, username });
+        const newUser = new User({
+            email: email,
+            password: hashedPassword,
+            username: username });
         await newUser.save();
 
         // HTTP status code: 201 Created
-        res.status(201).json({ 'message' : 'User registered' });
+        res.status(201).json({ message : `User account ${email} registered` });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
