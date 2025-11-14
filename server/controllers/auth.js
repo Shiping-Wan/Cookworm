@@ -10,13 +10,13 @@ const MAX_LENGTH = Number(process.env.MAX_LENGTH) || 20;
 const MIN_LENGTH = Number(process.env.MIN_LENGTH) || 8;
 
 // Endpoint for getting all users
-router.get('/api/users', async function (req, res) {
+router.get('/api/v1/users', async function (req, res) {
     const user = await User.find();
     res.json({ "users" : user });
 })
 
 // Endpoint for creating a new user account
-router.post('/api/users', async function(req, res, next) {
+router.post('/api/v1/users', async function(req, res, next) {
     try {
         let email = req.body.email.toLowerCase().trim();
         let password = req.body.password;
@@ -58,7 +58,7 @@ router.post('/api/users', async function(req, res, next) {
 });
 
 // Endpoint for logging into an existing user account
-router.post('/api/users/login', async function(req, res, next) {
+router.post('/api/v1/users/login', async function(req, res, next) {
     try {
         let email = req.body.email.toLowerCase().trim();
         let password = req.body.password;
