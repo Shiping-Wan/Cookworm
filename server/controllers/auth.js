@@ -57,4 +57,34 @@ router.post('/api/users', async function(req, res, next) {
     }
 });
 
+// Endpoint for logging into an existing user account
+router.post('/api/users/login', async function(req, res, next) {
+    try {
+        let email = req.body.email.toLowerCase().trim();
+        let password = req.body.password;
+
+        if (email === null || password === null) {
+            return res.status(400).json({ 'message' : 'Missing email or password' });
+        }
+
+        let user = await User.findOne({ email }).exec();
+        if (user === null) {
+            // HTTP status code: 401 Unauthorized
+            return res.status(401).json({ 'message' : 'User does not exist' });
+        }
+
+        // Compare the current request's password with the hashed password stored in the DB.
+        let match = await bcrypt.compare(password, user.password);
+        if (!match) {
+            return res.status(401).json({ 'message' : 'Invalid credentials' });
+        }
+
+        return res.status(200).json({ 'message' : 'Successfully logged in' });
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
 module.exports = router;
