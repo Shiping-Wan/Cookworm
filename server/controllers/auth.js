@@ -155,5 +155,45 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
     }
 });
 
+// Endpoint for updating partial user's info by ID (PATCH - when user chooses to only update one of password/username)
+router.patch('/api/v1/users/:email', async function(req, res, next) {
+    try {
+        const email = req.params.email.toLowerCase().trim();
+        const password = req.body.password;
+        const username = req.body.username;
+
+        if (!password && !username) {
+            return res.status(400).json({ error : 'Missing either password or username' });
+        }
+
+        const updatedUser = await User.findOne({ email }).exec();
+        if (!updatedUser) {
+            return res.status(404).json({ error : 'User not found' });
+        }
+
+        if (password) {
+            if (password.length < MIN_LENGTH) {
+                return res.status(400).json({ error : 'Password must be at least 8 characters long' });
+            }
+            const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+            updatedUser.password = hashedPassword;
+        }
+        if (username) {
+            if (username.length > MAX_LENGTH) {
+                return res.status(400).json({ error : 'Username cannot be longer than 20 characters' });
+            }
+            updatedUser.username = username;
+        }
+
+        await updatedUser.save()
+
+        return res.status(200).json({ message : 'User information updated successfully' });
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
 
 module.exports = router;
