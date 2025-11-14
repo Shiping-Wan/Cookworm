@@ -108,5 +108,39 @@ router.get('/api/v1/users/:email', async function(req, res, next) {
     }
 });
 
+// Endpoint for updating a user's info by ID (update all mutable information)
+router.put('/api/v1/users/:email', async function(req, res, next) {
+    try {
+        let email = req.body.email.toLowerCase().trim();
+        let username = req.body.username;
+        let password = req.body.password;
+
+        let updatedUser = await User.findOne({ email }).exec();
+        if (updatedUser === null) {
+            return res.status(404).json({ 'message' : 'User not found' });
+        }
+
+        if (username.length > MAX_LENGTH) {
+            return res.status(400).json({ 'message' : 'Username cannot be longer than 20 characters' });
+        }
+
+        if (password.length < MIN_LENGTH) {
+            return res.status(400).json({ 'message' : 'Password must be at least 8 characters' });
+        }
+
+        let hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+
+        updatedUser.username = username;
+        updatedUser.password = hashedPassword;
+        await updatedUser.save();
+
+        return res.status(200).json({ 'message' : 'User information updated successfully' });
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
 
 module.exports = router;
