@@ -82,7 +82,7 @@ router.post('/api/v1/users/login', async function(req, res, next) {
         }
 
         // Compare the current request's password with the hashed password stored in the DB
-        let match = await bcrypt.compare(password, user.password);
+        const match = await bcrypt.compare(password, user.password);
         if (!match) {
             // HTTP status code: 401 Unauthorized
             return res.status(401).json({ error : 'Invalid credentials' });
