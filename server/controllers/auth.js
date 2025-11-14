@@ -1,9 +1,9 @@
 require('dotenv').config();
-var express = require('express');
-var router = express.Router();
-var bcrypt = require('bcrypt');
+const express = require('express');
+const router = express.Router();
+const bcrypt = require('bcrypt');
 
-var User = require('../models/user');
+const User = require('../models/user');
 
 const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
 const MAX_LENGTH = Number(process.env.MAX_LENGTH) || 20;
