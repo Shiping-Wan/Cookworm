@@ -69,26 +69,26 @@ router.post('/api/v1/users', async function(req, res, next) {
 // Endpoint for logging into an existing user account
 router.post('/api/v1/users/login', async function(req, res, next) {
     try {
-        let email = req.body.email.toLowerCase().trim();
-        let password = req.body.password;
+        const email = req.body.email.toLowerCase().trim();
+        const password = req.body.password;
 
-        if (email === null || password === null) {
-            return res.status(400).json({ 'message' : 'Missing email or password' });
+        if (!email || !password) {
+            return res.status(400).json({ error : 'Missing email or password' });
         }
 
-        let user = await User.findOne({ email }).exec();
-        if (user === null) {
-            return res.status(404).json({ 'message' : 'User does not exist' });
+        const user = await User.findOne({ email }).exec();
+        if (!user) {
+            return res.status(404).json({ error : 'User does not exist' });
         }
 
-        // Compare the current request's password with the hashed password stored in the DB.
+        // Compare the current request's password with the hashed password stored in the DB
         let match = await bcrypt.compare(password, user.password);
         if (!match) {
             // HTTP status code: 401 Unauthorized
-            return res.status(401).json({ 'message' : 'Invalid credentials' });
+            return res.status(401).json({ error : 'Invalid credentials' });
         }
 
-        return res.status(200).json({ 'message' : 'Successfully logged in' });
+        return res.status(200).json({ message : 'Successfully logged in' });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
