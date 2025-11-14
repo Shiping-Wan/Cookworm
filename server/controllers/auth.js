@@ -66,6 +66,20 @@ router.post('/api/v1/users', async function(req, res, next) {
     }
 });
 
+// Endpoint for delete all users
+router.delete('/api/v1/users', async function(req, res, next) {
+    try {
+        // For the future, add admin access to this endpoint, because it will not make sense for a user to have the
+        // absolute power to delete all users' accounts
+        await User.deleteMany({}).exec();
+        return res.status(200).json({ message: 'All users deleted' });
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
 // Endpoint for logging into an existing user account
 router.post('/api/v1/users/login', async function(req, res, next) {
     try {
@@ -225,6 +239,5 @@ router.delete('/api/v1/users/:email', async function(req, res, next) {
         next(err);
     }
 });
-
 
 module.exports = router;
