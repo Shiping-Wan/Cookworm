@@ -10,10 +10,16 @@ const MAX_LENGTH = Number(process.env.MAX_LENGTH) || 20;
 const MIN_LENGTH = Number(process.env.MIN_LENGTH) || 8;
 
 // Endpoint for getting all users
-router.get('/api/v1/users', async function (req, res) {
-    const user = await User.find();
-    res.json({ "users" : user });
-})
+router.get('/api/v1/users', async function (req, res, next) {
+    try {
+        const users = await User.find();
+        return res.status(200).json({ 'users': users });
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
 
 // Endpoint for creating a new user account
 router.post('/api/v1/users', async function(req, res, next) {
