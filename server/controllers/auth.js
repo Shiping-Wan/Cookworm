@@ -1,12 +1,60 @@
+require('dotenv').config();
 var express = require('express');
 var router = express.Router();
+var bcrypt = require('bcrypt');
 
 var User = require('../models/user');
+
+const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) || 10;
+const MAX_LENGTH = Number(process.env.MAX_LENGTH) || 20;
+const MIN_LENGTH = Number(process.env.MIN_LENGTH) || 8;
 
 // Endpoint for getting all users
 router.get('/api/users', async function (req, res) {
     const user = await User.find();
     res.json({ "users" : user });
 })
+
+// Endpoint for creating a new user account
+router.post('/api/users', async function(req, res, next) {
+    try {
+        let email = req.body.email.toLowerCase().trim();
+        let password = req.body.password;
+        let username = req.body.username;
+
+        if (email === null || password === null) {
+            // HTTP status code: 400 Malformed request syntax
+            return res.status(400).json({ 'message' : 'Missing email or password' });
+        }
+
+        if (password.length < MIN_LENGTH) {
+            return res.status(400).json({ 'message' : 'Password must be at least 8 characters' });
+        }
+
+        if (username.length > MAX_LENGTH) {
+            return res.status(400).json({ 'message' : 'Username cannot be longer than 20 characters' });
+        }
+
+        let existing = await User.findOne({ email }).exec();
+        if (existing) {
+            // HTTP status code: 409 Conflict
+            return res.status(409).json({ 'message' : 'User already exists' });
+        }
+
+        // Salt is a random string
+        // Attach salt to the password make the result no longer predictable.
+        let hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+
+        let newUser = new User({ email, password: hashedPassword, username });
+        await newUser.save();
+
+        // HTTP status code: 201 Created
+        res.status(201).json({ 'message' : 'User registered' });
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
 
 module.exports = router;
