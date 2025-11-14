@@ -62,7 +62,29 @@ router.put("/api/texts/:textId", async function(req, res, next){
         updatedText.texture = req.body.texture;
 
         await updatedText.save();
-        res.json(updatedText);
+        res.status(200).json(updatedText);
+    } catch (error) {
+        next(error);
+    }
+});
+
+//Patch specific text (replace only selected parts)
+router.patch("/api/texts/:textId", async function(req, res, next){
+    const textId = req.params.textId;
+    
+    try {
+        const updatedText = await Text.findById(textId);
+
+        updatedText.textTitle = (req.body.textTitle || updatedText.textTitle);
+        updatedText.textBody = (req.body.textBody || updatedText.textBody);
+        updatedText.textLength = (req.body.textLength || updatedText.textLength);
+        updatedText.releaseDate = (req.body.releaseDate || updatedText.releaseDate);
+        updatedText.author = (req.body.author || updatedText.author);
+        updatedText.flavorProfile = (req.body.flavorProfile || updatedText.flavorProfile);
+        updatedText.texture = (req.body.texture || updatedText.texture);
+
+        await updatedText.save();
+        res.status(200).json(updatedText);
     } catch (error) {
         next(error);
     }
