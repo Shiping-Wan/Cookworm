@@ -69,13 +69,13 @@ router.post('/api/v1/users/login', async function(req, res, next) {
 
         let user = await User.findOne({ email }).exec();
         if (user === null) {
-            // HTTP status code: 401 Unauthorized
-            return res.status(401).json({ 'message' : 'User does not exist' });
+            return res.status(404).json({ 'message' : 'User does not exist' });
         }
 
         // Compare the current request's password with the hashed password stored in the DB.
         let match = await bcrypt.compare(password, user.password);
         if (!match) {
+            // HTTP status code: 401 Unauthorized
             return res.status(401).json({ 'message' : 'Invalid credentials' });
         }
 
