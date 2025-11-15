@@ -1,16 +1,18 @@
 var mongoose = require("mongoose");
+const AutoIncrement = require('mongoose-sequence')(mongoose);
 var Schema = mongoose.Schema;
 
 var recipeSchema = new Schema({
-    "_recipeId" : Schema.ObjectId,
-    "recipeTitle" : String,
-    "ingredients" : [String],
-    "instructions" : String,
-    "duration" : Number,
-    "difficulty" : String,
-    "author" : {type: Schema.ObjectId, ref: 'User'},
-    "flavorProfile" : {type: Schema.ObjectId, ref: 'Flavor'},
-    "texture" : {type: Schema.ObjectId, ref: 'Texture'}
+    "_recipeId" : {type: Number},
+    "recipeTitle" : {type: String, required: true},
+    "ingredients" : [{type: String, required: true}],
+    "instructions" : {type: String, required: true},
+    "duration" : {type: Number},
+    "difficulty" : {type: String},
+    "author" : {type: String, required: true, ref: 'User'},
+    "flavorProfile" : [{type: String, required: true, ref: 'Flavor'}],
+    "texture" : [{type: String, required: true, ref: 'Texture'}]
 });
 
+recipeSchema.plugin(AutoIncrement, { inc_field: '_recipeId' });
 module.exports = mongoose.model("Recipe", recipeSchema);
