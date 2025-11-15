@@ -8,7 +8,7 @@ var history = require('connect-history-api-fallback');
 var textsController = require("./controllers/texts")
 
 // Variables
-var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/WebProjectDB';
+var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';
 var port = process.env.PORT || 3000;
 
 // Connect to MongoDB

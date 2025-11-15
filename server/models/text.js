@@ -1,8 +1,9 @@
 var mongoose = require("mongoose");
+const AutoIncrement = require('mongoose-sequence')(mongoose);
 var Schema = mongoose.Schema;
 
 var textSchema = new Schema({
-    "_textId" : Schema.ObjectId,
+    "_textId" : Number,
     "textTitle" : String,
     "textBody" : String,
     "textLength" : Number,
@@ -12,4 +13,5 @@ var textSchema = new Schema({
     "texture" : {type: Schema.ObjectId, ref: 'Texture'}
 });
 
+textSchema.plugin(AutoIncrement, { inc_field: '_textId' });
 module.exports = mongoose.model("Text", textSchema);
