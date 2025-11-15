@@ -123,10 +123,7 @@ router.get('/api/v1/users/:email', async function(req, res, next) {
             return res.status(404).json({ error : 'User not found' });
         }
 
-        return res.status(200).json({
-            message : `User found with the email ${email}`,
-            email : user.email,
-            username : user.username });
+        return res.status(200).json({ message : 'User found with the provided email'});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -164,10 +161,7 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
 
         await updatedUser.save();
 
-        return res.status(200).json({
-            message : 'User information updated successfully',
-            username : updatedUser.username
-        });
+        return res.status(200).json({ message : 'User information updated successfully' });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
