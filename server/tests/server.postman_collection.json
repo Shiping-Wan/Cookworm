@@ -11,17 +11,33 @@
 			"name": "texts",
 			"item": [
 				{
-					"name": "Get all texts",
+					"name": "200 Get all texts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"request": {
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/texts",
+							"raw": "{{host}}/api/v1/texts",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
+								"v1",
 								"texts"
 							]
 						}
@@ -29,7 +45,22 @@
 					"response": []
 				},
 				{
-					"name": "Get text by ID",
+					"name": "200 Get text by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"protocolProfileBehavior": {
 						"disableBodyPruning": true
 					},
@@ -47,12 +78,13 @@
 							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"textLength\" : 13,\r\n    \"releaseDate\" : \"2025-11-13\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
+								"v1",
 								"texts",
 								"{{testText}}"
 							]
@@ -61,7 +93,7 @@
 					"response": []
 				},
 				{
-					"name": "Create new text with placeholders",
+					"name": "201 Create new text with placeholder tags",
 					"event": [
 						{
 							"listen": "test",
@@ -99,12 +131,13 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/texts",
+							"raw": "{{host}}/api/v1/texts",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
+								"v1",
 								"texts"
 							]
 						}
@@ -112,7 +145,22 @@
 					"response": []
 				},
 				{
-					"name": "Put text by ID",
+					"name": "200 Put text by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"request": {
 						"method": "PUT",
 						"header": [
@@ -127,12 +175,13 @@
 							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
+								"v1",
 								"texts",
 								"{{testText}}"
 							]
@@ -141,7 +190,22 @@
 					"response": []
 				},
 				{
-					"name": "Patch text by ID",
+					"name": "200 Patch text by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"request": {
 						"method": "PATCH",
 						"header": [
@@ -153,15 +217,16 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"Actually, this is a better story!\"\r\n}"
+							"raw": "{\r\n    \"textBody\" : \"Actually, this is a better story!\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
+								"v1",
 								"texts",
 								"{{testText}}"
 							]
@@ -170,7 +235,22 @@
 					"response": []
 				},
 				{
-					"name": "Delete all texts",
+					"name": "200 Delete all texts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"request": {
 						"method": "DELETE",
 						"header": [
@@ -181,12 +261,13 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/texts",
+							"raw": "{{host}}/api/v1/texts",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
+								"v1",
 								"texts"
 							]
 						}
@@ -194,7 +275,22 @@
 					"response": []
 				},
 				{
-					"name": "Delete text by ID",
+					"name": "200 Delete text by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
 					"request": {
 						"method": "DELETE",
 						"header": [
@@ -205,12 +301,13 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
+								"v1",
 								"texts",
 								"{{testText}}"
 							]

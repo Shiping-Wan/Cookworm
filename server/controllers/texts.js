@@ -4,7 +4,7 @@ var router = express.Router();
 var Text = require("../models/text");
 
 //get all texts
-router.get("/api/texts", async function(req, res, next) {
+router.get("/api/v1/texts", async function(req, res, next) {
     try {
         const Texts = await Text.find();
         res.status(200).json({"texts" : Texts});
@@ -14,7 +14,7 @@ router.get("/api/texts", async function(req, res, next) {
 });
 
 //get specific text
-router.get("/api/texts/:textId", async function(req, res) {
+router.get("/api/v1/texts/:textId", async function(req, res) {
     const textId = req.params.textId;
     
     try {
@@ -26,7 +26,7 @@ router.get("/api/texts/:textId", async function(req, res) {
 })
 
 //post new text
-router.post("/api/texts", async function(req, res, next) {
+router.post("/api/v1/texts", async function(req, res, next) {
     var wordCount = req.body.textBody.split(" ").length;
 
     var newText = new Text({
@@ -49,7 +49,7 @@ router.post("/api/texts", async function(req, res, next) {
 });
 
 //Put specific text (replace everything)
-router.put("/api/texts/:textId", async function(req, res, next){
+router.put("/api/v1/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
     
     try {
@@ -72,7 +72,7 @@ router.put("/api/texts/:textId", async function(req, res, next){
 });
 
 //Patch specific text (replace only selected parts)
-router.patch("/api/texts/:textId", async function(req, res, next){
+router.patch("/api/v1/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
     
     try {
@@ -100,7 +100,7 @@ router.patch("/api/texts/:textId", async function(req, res, next){
 });
 
 //Delete all texts
-router.delete("/api/texts", async function (req, res, next) {
+router.delete("/api/v1/texts", async function (req, res, next) {
     try {
         await Text.deleteMany();
         res.status(200).json({"message" : "Collection deleted!"});
@@ -110,7 +110,7 @@ router.delete("/api/texts", async function (req, res, next) {
 });
 
 //Delete specific text by ID
-router.delete("/api/texts/:textId", async function (req, res, next) {
+router.delete("/api/v1/texts/:textId", async function (req, res, next) {
     const textId = req.params.textId;
 
     try {
