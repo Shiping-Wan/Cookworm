@@ -44,7 +44,7 @@ router.post('/api/v1/users', async function(req, res, next) {
         const existing = await User.findOne({ email }).exec();
         if (existing) {
             // HTTP status code: 409 Conflict
-            return res.status(409).json({ error : `User account ${email} already exists` });
+            return res.status(409).json({ error : 'User already exists' });
         }
 
         // Salt is a random string
