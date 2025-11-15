@@ -164,7 +164,10 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
 
         await updatedUser.save();
 
-        return res.status(200).json({ message : 'User information updated successfully' });
+        return res.status(200).json({
+            message : 'User information updated successfully',
+            username : updatedUser.username
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
