@@ -58,7 +58,10 @@ router.post('/api/v1/users', async function(req, res, next) {
         await newUser.save();
 
         // HTTP status code: 201 Created
-        return res.status(201).json({ message : `User account ${email} registered` });
+        return res.status(201).json({
+            message : 'User account registered',
+            email: email
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
