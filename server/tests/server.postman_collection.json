@@ -91,7 +91,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"textLength\" : 13,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -124,7 +124,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"textLength\" : 7,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/texts/{{testText}}",
@@ -153,7 +153,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textBody\" : \"Actually, this is a better story!\",\r\n    \"textLength\" : 6\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"Actually, this is a better story!\"\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/texts/{{testText}}",

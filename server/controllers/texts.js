@@ -27,10 +27,12 @@ router.get("/api/texts/:textId", async function(req, res) {
 
 //post new text
 router.post("/api/texts", async function(req, res, next) {
+    var wordCount = req.body.textBody.split(" ").length;
+
     var newText = new Text({
         "textTitle" : req.body.textTitle,
         "textBody" : req.body.textBody,
-        "textLength" : req.body.textLength,
+        "textLength" : wordCount,
         "releaseDate" : req.body.releaseDate,
         "author" : req.body.author,
         "flavorProfiles" : req.body.flavorProfiles,
@@ -52,10 +54,11 @@ router.put("/api/texts/:textId", async function(req, res, next){
     
     try {
         const updatedText = await Text.findById(textId);
+        var wordCount = req.body.textBody.split(" ").length;
 
         updatedText.textTitle = req.body.textTitle;
         updatedText.textBody = req.body.textBody;
-        updatedText.textLength = req.body.textLength;
+        updatedText.textLength = wordCount;
         updatedText.releaseDate = req.body.releaseDate;
         updatedText.author = req.body.author;
         updatedText.flavorProfiles = req.body.flavorProfiles;
@@ -75,9 +78,15 @@ router.patch("/api/texts/:textId", async function(req, res, next){
     try {
         const updatedText = await Text.findById(textId);
 
+        if (req.body.textBody === undefined) {
+            var wordCount = updatedText.textLength;
+        } else {
+            var wordCount = req.body.textBody.split(" ").length;
+        }
+
         updatedText.textTitle = (req.body.textTitle || updatedText.textTitle);
         updatedText.textBody = (req.body.textBody || updatedText.textBody);
-        updatedText.textLength = (req.body.textLength || updatedText.textLength);
+        updatedText.textLength = wordCount;
         updatedText.releaseDate = (req.body.releaseDate || updatedText.releaseDate);
         updatedText.author = (req.body.author || updatedText.author);
         updatedText.flavorProfiles = (req.body.flavorProfiles || updatedText.flavorProfiles);
