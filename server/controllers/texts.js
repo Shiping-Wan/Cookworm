@@ -33,8 +33,8 @@ router.post("/api/texts", async function(req, res, next) {
         "textLength" : req.body.textLength,
         "releaseDate" : req.body.releaseDate,
         "author" : req.body.author,
-        "flavorProfile" : req.body.flavorProfile,
-        "texture" : req.body.texture
+        "flavorProfiles" : req.body.flavorProfiles,
+        "textures" : req.body.textures
     });    
 
     try {
@@ -58,8 +58,8 @@ router.put("/api/texts/:textId", async function(req, res, next){
         updatedText.textLength = req.body.textLength;
         updatedText.releaseDate = req.body.releaseDate;
         updatedText.author = req.body.author;
-        updatedText.flavorProfile = req.body.flavorProfile;
-        updatedText.texture = req.body.texture;
+        updatedText.flavorProfiles = req.body.flavorProfiles;
+        updatedText.textures = req.body.textures;
 
         await updatedText.save();
         res.status(200).json(updatedText);
@@ -80,8 +80,8 @@ router.patch("/api/texts/:textId", async function(req, res, next){
         updatedText.textLength = (req.body.textLength || updatedText.textLength);
         updatedText.releaseDate = (req.body.releaseDate || updatedText.releaseDate);
         updatedText.author = (req.body.author || updatedText.author);
-        updatedText.flavorProfile = (req.body.flavorProfile || updatedText.flavorProfile);
-        updatedText.texture = (req.body.texture || updatedText.texture);
+        updatedText.flavorProfiles = (req.body.flavorProfiles || updatedText.flavorProfiles);
+        updatedText.textures = (req.body.textures || updatedText.textures);
 
         await updatedText.save();
         res.status(200).json(updatedText);
