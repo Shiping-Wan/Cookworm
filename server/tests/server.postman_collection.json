@@ -63,6 +63,276 @@
 					"response": []
 				},
 				{
+					"name": "400 Missing text title",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the title of the text!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textBody\" : \"Sadly this text was too poor to afford a title.\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : \"salty\",\r\n    \"textures\" : [\"crunchy\", \"chewy\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Missing text body",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the content of the text!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"The empty story\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : \"tasteless\",\r\n    \"textures\" : \"textureless\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Missing author",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the author of the text!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"The story no one wrote\",\r\n    \"textBody\": \"It all began on a sunny summer day, when sadly no one was writing this book. But then how does it exist?\",\r\n    \"flavorProfiles\" : [\"otherwordly\", \"bizzare\"],\r\n    \"textures\" : \"ghostly\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Missing flavors",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the flavor tags of the text!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"The flavorless tale\",\r\n    \"textBody\": \"It tastes kind of bland, doesnt it? - Said Margaret as she enjoyed her morning cup of books.\",\r\n    \"author\": \"{{testEmail}}\",\r\n    \"textures\" : \"liquid\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Missing textures",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the texture tags of the text!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"The textureless tale\",\r\n    \"textBody\": \"Life is like a box of chocolates, sometimes you accidentally leave the box empty because you forgot you already ate all the chocolates.\",\r\n    \"author\": \"{{testEmail}}\",\r\n    \"flavorProfiles\" : \"sweet\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "200 Get all texts",
 					"event": [
 						{
@@ -132,6 +402,52 @@
 								"v1",
 								"texts",
 								"{{testText}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Text not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"No literature found with that ID!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/texts/not-real-text",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"not-real-text"
 							]
 						}
 					},
