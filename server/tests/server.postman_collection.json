@@ -917,6 +917,11 @@
 								"exec": [
 									"pm.test(\"Response status code is 200\", function () {\r",
 									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Literature updated successfully!\");\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1100,46 +1105,6 @@
 					"response": []
 				},
 				{
-					"name": "200 Delete all texts",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{host}}/api/v1/texts",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "200 Delete text by ID",
 					"event": [
 						{
@@ -1148,6 +1113,11 @@
 								"exec": [
 									"pm.test(\"Response status code is 200\", function () {\r",
 									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Literature deleted successfully!\");\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1175,6 +1145,143 @@
 								"v1",
 								"texts",
 								"{{testText}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Text not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"No literature found with that ID!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/texts/9999999999",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"9999999999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Incorrect ID format",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"ID must be a number!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/texts/not-real-text",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"not-real-text"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Delete all texts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Collection deleted!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
 							]
 						}
 					},

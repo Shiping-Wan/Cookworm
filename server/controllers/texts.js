@@ -201,6 +201,8 @@ router.delete("/api/v1/texts", async function (req, res, next) {
         await Text.deleteMany();
         res.status(200).json({"message" : "Collection deleted!"});
     } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
         next(err);
     } 
 });
@@ -208,11 +210,21 @@ router.delete("/api/v1/texts", async function (req, res, next) {
 // Delete specific text by ID
 router.delete("/api/v1/texts/:textId", async function (req, res, next) {
     const textId = req.params.textId;
+    if (isNaN(textId)) {
+        return res.status(400).json({error : "ID must be a number!"})
+    }
 
     try {
-        const deletedText = await Text.deleteOne({_textId : textId}).exec();
-        res.status(200).json(deletedText);
+        const deletedText = await Text.findOne({_textId : textId}).exec();
+        if (!deletedText) {
+            return res.status(404).json({error: "No literature found with that ID!"})
+        }
+
+        await Text.deleteOne({_textId : textId}).exec();
+        res.status(200).json({message : "Literature deleted successfully!"});
     } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
         next(err);
     } 
 });
