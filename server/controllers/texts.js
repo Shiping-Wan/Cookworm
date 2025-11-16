@@ -19,26 +19,35 @@ router.get("/api/v1/texts", async function(req, res, next) {
 // Get specific text by ID
 router.get("/api/v1/texts/:textId", async function(req, res) {
     const textId = req.params.textId;
+    if (isNaN(textId)) {
+        // HTTP status code: 400 Malformed request syntax
+        return res.status(400).json({error : "ID must be a number!"})
+    }
     
     try {
-        var text = await Text.findById(textId);
-        return res.json(text);
+        var text = await Text.findOne({_textId : textId}).exec();
+        if (!text) {
+            return res.status(404).json({error : "No literature found with that ID!"})
+        }
+
+        return res.json({message : "Literature found successfully!", "text" : text});
     } catch (err) {
-        return res.status(404).json({error : "No literature found with that ID!"})
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
     }
 })
 
 // Post new text
 router.post("/api/v1/texts", async function(req, res, next) {
     try {
-        const textTitle =  req.body.textTitle;
+        const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
         const author = req.body.author;
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures; 
 
         if (!textTitle) {
-            // HTTP status code: 400 Malformed request syntax
             return res.status(400).json({error : "Missing the title of the text!"});
         }
     
@@ -72,7 +81,7 @@ router.post("/api/v1/texts", async function(req, res, next) {
         await newText.save()
 
         // HTTP status code: 201 Created
-        res.status(201).json(newText);
+        res.status(201).json({message : "Literature created successfully!", "text" : newText});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -83,22 +92,58 @@ router.post("/api/v1/texts", async function(req, res, next) {
 // Put text by ID (replace everything)
 router.put("/api/v1/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
+    if (isNaN(textId)) {
+        return res.status(400).json({error : "ID must be a number!"})
+    }
     
     try {
-        const updatedText = await Text.findById(textId);
-        var wordCount = req.body.textBody.split(" ").length;
+        const textTitle = req.body.textTitle;
+        const textBody = req.body.textBody;
+        const author = req.body.author;
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures; 
 
-        updatedText.textTitle = req.body.textTitle;
-        updatedText.textBody = req.body.textBody;
+        if (!textTitle) {
+            // HTTP status code: 400 Malformed request syntax
+            return res.status(400).json({error : "Missing the title of the text!"});
+        }
+    
+        if (!textBody) {
+            return res.status(400).json({error : "Missing the content of the text!"});
+        }
+
+        if (!author) {
+            return res.status(400).json({error : "Missing the author of the text!"});
+        }
+
+        if (!flavorProfiles) {
+            return res.status(400).json({error : "Missing the flavor tags of the text!"});
+        }
+
+        if (!textures) {
+            return res.status(400).json({error : "Missing the texture tags of the text!"});
+        }
+
+        const updatedText = await Text.findOne({_textId : textId}).exec();
+        if (!updatedText) {
+            return res.status(404).json({error: "No literature found with that ID!"})
+        }
+
+        const wordCount = req.body.textBody.split(" ").length;
+
+        updatedText.textTitle = textTitle;
+        updatedText.textBody = textBody;
         updatedText.textLength = wordCount;
         updatedText.releaseDate = req.body.releaseDate;
-        updatedText.author = req.body.author;
-        updatedText.flavorProfiles = req.body.flavorProfiles;
-        updatedText.textures = req.body.textures;
+        updatedText.author = author;
+        updatedText.flavorProfiles = flavorProfiles;
+        updatedText.textures = textures;
 
         await updatedText.save();
-        res.status(200).json(updatedText);
+        res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
     } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
         next(err);
     }
 });
@@ -108,7 +153,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
     
     try {
-        const updatedText = await Text.findById(textId);
+        const updatedText = await Text.findOne({_textId : textId}).exec();
 
         if (req.body.textBody === undefined) {
             var wordCount = updatedText.textLength;
@@ -146,7 +191,7 @@ router.delete("/api/v1/texts/:textId", async function (req, res, next) {
     const textId = req.params.textId;
 
     try {
-        const deletedText = await Text.findByIdAndDelete(textId);
+        const deletedText = await Text.deleteOne({_textId : textId}).exec();
         res.status(200).json(deletedText);
     } catch (err) {
         next(err);
