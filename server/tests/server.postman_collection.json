@@ -936,8 +936,154 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textBody\" : \"Actually, this is a better story!\"\r\n}"
+							"raw": "{\r\n    \"textBody\" : \"Actually, this is a better old story!\",\r\n    \"releaseDate\" : \"1965-05-12\"\r\n}"
 						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts/{{testText}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"{{testText}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Text not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"No literature found with that ID!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts/9999999999",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"9999999999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Incorrect ID format",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"ID must be a number!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts/not-real-text",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"not-real-text"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 No data",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"No data provided!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
 							"host": [

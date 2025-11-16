@@ -67,7 +67,7 @@ router.post("/api/v1/texts", async function(req, res, next) {
             return res.status(400).json({error : "Missing the texture tags of the text!"});
         }
 
-        const wordCount = req.body.textBody.split(" ").length;
+        const wordCount = textBody.split(" ").length;
 
         const newText = new Text({
             "textTitle" : textTitle,
@@ -129,7 +129,7 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
             return res.status(404).json({error: "No literature found with that ID!"})
         }
 
-        const wordCount = req.body.textBody.split(" ").length;
+        const wordCount = textBody.split(" ").length;
 
         updatedText.textTitle = textTitle;
         updatedText.textBody = textBody;
@@ -151,27 +151,46 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
 // Patch text by ID (replace only selected parts)
 router.patch("/api/v1/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
+    if (isNaN(textId)) {
+        return res.status(400).json({error : "ID must be a number!"})
+    }
     
     try {
         const updatedText = await Text.findOne({_textId : textId}).exec();
+        const textTitle = req.body.textTitle;
+        const textBody = req.body.textBody;
+        const releaseDate = req.body.releaseDate;
+        const author = req.body.author;
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures; 
 
-        if (req.body.textBody === undefined) {
-            var wordCount = updatedText.textLength;
-        } else {
-            var wordCount = req.body.textBody.split(" ").length;
+        if (!updatedText) {
+            return res.status(404).json({error: "No literature found with that ID!"})
         }
 
-        updatedText.textTitle = (req.body.textTitle || updatedText.textTitle);
-        updatedText.textBody = (req.body.textBody || updatedText.textBody);
+        if (!textTitle && !textBody && !releaseDate && !author && !flavorProfiles && !textures) {
+            return res.status(400).json({error : "No data provided!"});
+        }
+
+        if (!textBody) {
+            var wordCount = updatedText.textLength;
+        } else {
+            var wordCount = textBody.split(" ").length;
+        }
+
+        updatedText.textTitle = (textTitle|| updatedText.textTitle);
+        updatedText.textBody = (textBody || updatedText.textBody);
         updatedText.textLength = wordCount;
-        updatedText.releaseDate = (req.body.releaseDate || updatedText.releaseDate);
-        updatedText.author = (req.body.author || updatedText.author);
-        updatedText.flavorProfiles = (req.body.flavorProfiles || updatedText.flavorProfiles);
-        updatedText.textures = (req.body.textures || updatedText.textures);
+        updatedText.releaseDate = (releaseDate || updatedText.releaseDate);
+        updatedText.author = (author || updatedText.author);
+        updatedText.flavorProfiles = (flavorProfiles || updatedText.flavorProfiles);
+        updatedText.textures = (textures || updatedText.textures);
 
         await updatedText.save();
-        res.status(200).json(updatedText);
+        res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
     } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
         next(err);
     }
 });
