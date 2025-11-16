@@ -213,4 +213,38 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
     }
 });
 
+// Delete all recipes
+router.delete("/api/v1/recipes", async function (req, res, next) {
+    try {
+        await Recipe.deleteMany();
+        res.status(200).json({"message" : "Collection deleted!"});
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    } 
+});
+
+// Delete specific recipe by ID
+router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
+    const recipeId = req.params.recipeId;
+    if (isNaN(recipeId)) {
+        return res.status(400).json({error : "ID must be a number!"})
+    }
+
+    try {
+        const deletedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        if (!deletedRecipe) {
+            return res.status(404).json({error: "No recipe found with that ID!"})
+        }
+
+        await Recipe.deleteOne({_recipeId : recipeId}).exec();
+        res.status(200).json({message : "Recipe deleted successfully!"});
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    } 
+});
+
 module.exports = router;
