@@ -1,0 +1,100 @@
+var express = require("express");
+var router = express.Router();
+
+var Recipe = require("../models/recipe");
+
+// Get all recipes
+router.get("/api/v1/recipes", async function(req, res, next) {
+    try {
+        const recipes = await Recipe.find();
+        res.status(200).json({"recipes" : recipes});
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
+// Get specific recipe by ID
+router.get("/api/v1/recipes/:recipeId", async function(req, res) {
+    const recipeId = req.params.recipeId;
+    if (isNaN(recipeId)) {
+        // HTTP status code: 400 Malformed request syntax
+        return res.status(400).json({error : "ID must be a number!"})
+    }
+    
+    try {
+        var recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        if (!recipe) {
+            return res.status(404).json({error : "No recipe found with that ID!"})
+        }
+
+        return res.json({message : "Recipe found successfully!", "recipe" : recipe});
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
+// Post new recipe
+router.post("/api/v1/recipes", async function(req, res, next) {
+    try {
+        const recipeTitle = req.body.recipeTitle;
+        const ingredients = req.body.ingredients;
+        const instructions = req.body.instructions;
+        const duration = req.body.duration;
+        const author = req.body.author;
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures; 
+
+        if (!recipeTitle) {
+            return res.status(400).json({error : "Missing the title of the recipe!"});
+        }
+    
+        if (!ingredients) {
+            return res.status(400).json({error : "Missing list of ingredients!"});
+        }
+
+        if (!instructions) {
+            return res.status(400).json({error : "Missing recipe instructions!"});
+        }
+
+        if (duration != undefined && isNaN(duration)){
+            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+        }
+
+        if (!author) {
+            return res.status(400).json({error : "Missing the author of the recipe!"});
+        }
+
+        if (!flavorProfiles) {
+            return res.status(400).json({error : "Missing the flavor tags of the recipe!"});
+        }
+
+        if (!textures) {
+            return res.status(400).json({error : "Missing the texture tags of the recipe!"});
+        }
+
+        const newRecipe = new Recipe({
+            "recipeTitle" : recipeTitle,
+            "ingredients" : ingredients,
+            "instructions" : instructions,
+            "duration" : duration,
+            "difficulty" : req.body.difficulty,
+            "author" : author,
+            "flavorProfiles" : flavorProfiles,
+            "textures" : textures
+        }); 
+        await newRecipe.save()
+
+        // HTTP status code: 201 Created
+        res.status(201).json({message : "Recipe created successfully!", "recipe" : newRecipe});
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
+module.exports = router;

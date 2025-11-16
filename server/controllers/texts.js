@@ -12,7 +12,6 @@ router.get("/api/v1/texts", async function(req, res, next) {
         console.log(err.message);
         console.log(err.stack);
         next(err);
-
     }
 });
 
@@ -36,7 +35,7 @@ router.get("/api/v1/texts/:textId", async function(req, res) {
         console.log(err.stack);
         next(err);
     }
-})
+});
 
 // Post new text
 router.post("/api/v1/texts", async function(req, res, next) {

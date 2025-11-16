@@ -10,8 +10,8 @@ var recipeSchema = new Schema({
     "duration" : {type: Number},
     "difficulty" : {type: String},
     "author" : {type: String, required: true, ref: 'User'},
-    "flavorProfile" : [{type: String, required: true, ref: 'Flavor'}],
-    "texture" : [{type: String, required: true, ref: 'Texture'}]
+    "flavorProfiles" : [{type: String, required: true, ref: 'Flavor'}],
+    "textures" : [{type: String, required: true, ref: 'Texture'}]
 });
 
 recipeSchema.plugin(AutoIncrement, { inc_field: '_recipeId' });
