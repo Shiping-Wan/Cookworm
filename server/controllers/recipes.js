@@ -97,4 +97,71 @@ router.post("/api/v1/recipes", async function(req, res, next) {
     }
 });
 
+// Put recipe by ID (replace everything)
+router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
+    const recipeId = req.params.recipeId;
+    if (isNaN(recipeId)) {
+        return res.status(400).json({error : "ID must be a number!"})
+    }
+    
+    try {
+        const recipeTitle = req.body.recipeTitle;
+        const ingredients = req.body.ingredients;
+        const instructions = req.body.instructions;
+        const duration = req.body.duration;
+        const author = req.body.author;
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures; 
+
+        if (!recipeTitle) {
+            return res.status(400).json({error : "Missing the title of the recipe!"});
+        }
+    
+        if (!ingredients) {
+            return res.status(400).json({error : "Missing list of ingredients!"});
+        }
+
+        if (!instructions) {
+            return res.status(400).json({error : "Missing recipe instructions!"});
+        }
+
+        if (duration != undefined && isNaN(duration)){
+            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+        }
+
+        if (!author) {
+            return res.status(400).json({error : "Missing the author of the recipe!"});
+        }
+
+        if (!flavorProfiles) {
+            return res.status(400).json({error : "Missing the flavor tags of the recipe!"});
+        }
+
+        if (!textures) {
+            return res.status(400).json({error : "Missing the texture tags of the recipe!"});
+        }
+
+        const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        if (!updatedRecipe) {
+            return res.status(404).json({error: "No recipe found with that ID!"})
+        }
+
+        updatedRecipe.recipeTitle = recipeTitle;
+        updatedRecipe.ingredients = ingredients;
+        updatedRecipe.instructions = instructions;
+        updatedRecipe.duration = duration;
+        updatedRecipe.difficulty = req.body.difficulty;
+        updatedRecipe.author = author;
+        updatedRecipe.flavorProfiles = flavorProfiles;
+        updatedRecipe.textures = textures;
+
+        await updatedRecipe.save();
+        res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
 module.exports = router;
