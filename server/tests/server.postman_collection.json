@@ -2447,6 +2447,257 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "200 Patch recipe by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Recipe updated successfully!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\", \"1tbsp - Soy sauce\"],\r\n    \"flavorProfiles\" : [\"salty\", \"savory\"]\r\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"{{testRecipe}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Recipe not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"No recipe found with that ID!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\", \"1tbsp - Soy sauce\"],\r\n    \"flavorProfiles\" : [\"salty\", \"savory\"]\r\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/9999999999",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"9999999999"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Incorrect ID format",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"ID must be a number!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\", \"1tbsp - Soy sauce\"],\r\n    \"flavorProfiles\" : [\"salty\", \"savory\"]\r\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/not-real-text",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"not-real-text"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 No data",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"No data provided!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"{{testRecipe}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Incorrect duration format",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Duration must be a number representing minutes!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\", \"1tbsp - Soy sauce\"],\r\n    \"duration\" : \"infinity\",\r\n    \"flavorProfiles\" : [\"salty\", \"savory\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"{{testRecipe}}"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},

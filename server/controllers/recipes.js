@@ -2,6 +2,7 @@ var express = require("express");
 var router = express.Router();
 
 var Recipe = require("../models/recipe");
+const recipe = require("../models/recipe");
 
 // Get all recipes
 router.get("/api/v1/recipes", async function(req, res, next) {
@@ -154,6 +155,54 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.author = author;
         updatedRecipe.flavorProfiles = flavorProfiles;
         updatedRecipe.textures = textures;
+
+        await updatedRecipe.save();
+        res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
+// Patch recipe by ID (replace only selected parts)
+router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
+    const recipeId = req.params.recipeId;
+    if (isNaN(recipeId)) {
+        return res.status(400).json({error : "ID must be a number!"})
+    }
+    
+    try {
+        const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const recipeTitle = req.body.recipeTitle;
+        const ingredients = req.body.ingredients;
+        const instructions = req.body.instructions;
+        const duration = req.body.duration;
+        const difficulty = req.body.difficulty;
+        const author = req.body.author;
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures; 
+
+        if (!updatedRecipe) {
+            return res.status(404).json({error: "No recipe found with that ID!"})
+        }
+
+        if (!recipeTitle && !ingredients && !instructions && !duration && !difficulty && !author && !flavorProfiles && !textures) {
+            return res.status(400).json({error : "No data provided!"});
+        }
+
+        if (duration != undefined && isNaN(duration)){
+            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+        }
+
+        updatedRecipe.recipeTitle = (recipeTitle|| updatedRecipe.recipeTitle);
+        updatedRecipe.ingredients = (ingredients || updatedRecipe.ingredients);
+        updatedRecipe.instructions = (instructions || updatedRecipe.instructions);
+        updatedRecipe.duration = (duration || updatedRecipe.duration);
+        updatedRecipe.difficulty = (difficulty || updatedRecipe.difficulty);
+        updatedRecipe.author = (author || updatedRecipe.author);
+        updatedRecipe.flavorProfiles = (flavorProfiles || updatedRecipe.flavorProfiles);
+        updatedRecipe.textures = (textures || updatedRecipe.textures);
 
         await updatedRecipe.save();
         res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
