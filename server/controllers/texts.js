@@ -29,7 +29,7 @@ router.get("/api/v1/texts/:textId", async function(req, res, next) {
             return res.status(404).json({error : "No literature found with that ID!"})
         }
 
-        return res.json({message : "Literature found successfully!", "text" : text});
+        return res.status(200).json({message : "Literature found successfully!", "text" : text});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);

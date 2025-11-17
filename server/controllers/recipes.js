@@ -24,12 +24,12 @@ router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
     }
     
     try {
-        var recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
         if (!recipe) {
             return res.status(404).json({error : "No recipe found with that ID!"})
         }
 
-        return res.json({message : "Recipe found successfully!", "recipe" : recipe});
+        return res.status(200).json({message : "Recipe found successfully!", "recipe" : recipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
