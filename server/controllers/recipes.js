@@ -16,7 +16,7 @@ router.get("/api/v1/recipes", async function(req, res, next) {
 });
 
 // Get specific recipe by ID
-router.get("/api/v1/recipes/:recipeId", async function(req, res) {
+router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
     const recipeId = req.params.recipeId;
     if (isNaN(recipeId)) {
         // HTTP status code: 400 Malformed request syntax

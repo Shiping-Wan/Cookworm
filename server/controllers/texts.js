@@ -16,7 +16,7 @@ router.get("/api/v1/texts", async function(req, res, next) {
 });
 
 // Get specific text by ID
-router.get("/api/v1/texts/:textId", async function(req, res) {
+router.get("/api/v1/texts/:textId", async function(req, res, next) {
     const textId = req.params.textId;
     if (isNaN(textId)) {
         // HTTP status code: 400 Malformed request syntax
