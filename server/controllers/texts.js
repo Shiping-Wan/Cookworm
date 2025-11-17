@@ -98,7 +98,6 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
     try {
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
-        const author = req.body.author;
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures; 
 
@@ -109,10 +108,6 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
     
         if (!textBody) {
             return res.status(400).json({error : "Missing the content of the text!"});
-        }
-
-        if (!author) {
-            return res.status(400).json({error : "Missing the author of the text!"});
         }
 
         if (!flavorProfiles) {
@@ -134,7 +129,6 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textBody = textBody;
         updatedText.textLength = wordCount;
         updatedText.releaseDate = req.body.releaseDate;
-        updatedText.author = author;
         updatedText.flavorProfiles = flavorProfiles;
         updatedText.textures = textures;
 
@@ -159,7 +153,6 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
         const releaseDate = req.body.releaseDate;
-        const author = req.body.author;
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures; 
 
@@ -167,7 +160,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
             return res.status(404).json({error: "No literature found with that ID!"})
         }
 
-        if (!textTitle && !textBody && !releaseDate && !author && !flavorProfiles && !textures) {
+        if (!textTitle && !textBody && !releaseDate && !flavorProfiles && !textures) {
             return res.status(400).json({error : "No data provided!"});
         }
 
@@ -181,7 +174,6 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textBody = (textBody || updatedText.textBody);
         updatedText.textLength = wordCount;
         updatedText.releaseDate = (releaseDate || updatedText.releaseDate);
-        updatedText.author = (author || updatedText.author);
         updatedText.flavorProfiles = (flavorProfiles || updatedText.flavorProfiles);
         updatedText.textures = (textures || updatedText.textures);
 

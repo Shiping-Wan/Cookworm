@@ -8,10 +8,14 @@ var textSchema = new Schema({
     "textBody" : {type: String, required: true},
     "textLength" : {type: Number},
     "releaseDate" : {type: Date, default: Date.now()},
-    "author" : {type: String, required: true, ref: 'User'},
-    "flavorProfiles" : [{type: String, required: true, ref: 'Flavor'}],
-    "textures" : [{type: String, required: true, ref: 'Texture'}]
+    "author" : {type: String, immutable: true, required: true, ref: "User"},
+    "flavorProfiles" : [{type: String, required: true, ref: "Flavor"}],
+    "textures" : [{type: String, required: true, ref: "Texture"}]
 });
 
-textSchema.plugin(AutoIncrement, { inc_field: '_textId' });
+
+// The plugin creates a new collection called counters, which keeps track of all the auto incrementing IDs we create.
+// When a new Recipe gets created the field "_textId" gets referenced and a field called "seq" gets incremented by 1.
+// This seq field has the value that "_textId" recieves.
+textSchema.plugin(AutoIncrement, { inc_field: "_textId" });
 module.exports = mongoose.model("Text", textSchema);

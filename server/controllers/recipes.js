@@ -110,7 +110,6 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         const ingredients = req.body.ingredients;
         const instructions = req.body.instructions;
         const duration = req.body.duration;
-        const author = req.body.author;
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures; 
 
@@ -128,10 +127,6 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
 
         if (duration != undefined && isNaN(duration)){
             return res.status(400).json({error : "Duration must be a number representing minutes!"})
-        }
-
-        if (!author) {
-            return res.status(400).json({error : "Missing the author of the recipe!"});
         }
 
         if (!flavorProfiles) {
@@ -152,7 +147,6 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.instructions = instructions;
         updatedRecipe.duration = duration;
         updatedRecipe.difficulty = req.body.difficulty;
-        updatedRecipe.author = author;
         updatedRecipe.flavorProfiles = flavorProfiles;
         updatedRecipe.textures = textures;
 
@@ -179,7 +173,6 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         const instructions = req.body.instructions;
         const duration = req.body.duration;
         const difficulty = req.body.difficulty;
-        const author = req.body.author;
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures; 
 
@@ -187,7 +180,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
             return res.status(404).json({error: "No recipe found with that ID!"})
         }
 
-        if (!recipeTitle && !ingredients && !instructions && !duration && !difficulty && !author && !flavorProfiles && !textures) {
+        if (!recipeTitle && !ingredients && !instructions && !duration && !difficulty && !flavorProfiles && !textures) {
             return res.status(400).json({error : "No data provided!"});
         }
 
@@ -200,7 +193,6 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.instructions = (instructions || updatedRecipe.instructions);
         updatedRecipe.duration = (duration || updatedRecipe.duration);
         updatedRecipe.difficulty = (difficulty || updatedRecipe.difficulty);
-        updatedRecipe.author = (author || updatedRecipe.author);
         updatedRecipe.flavorProfiles = (flavorProfiles || updatedRecipe.flavorProfiles);
         updatedRecipe.textures = (textures || updatedRecipe.textures);
 

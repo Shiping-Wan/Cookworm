@@ -2305,56 +2305,6 @@
 					"response": []
 				},
 				{
-					"name": "400 Missing author",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Error message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing the author of the text!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : \"smooth\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"{{testText}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "400 Missing flavors",
 					"event": [
 						{
@@ -3808,61 +3758,6 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : \"savory\",\r\n    \"textures\" : \"chewy\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"{{testRecipe}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Missing author",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Error message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing the author of the recipe!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The authorless soup\",\r\n    \"ingredients\" : [\"whatever you find in the pantry\"],\r\n    \"instructions\" : \"Just let your mom make this one, you aren't ready for the improvisation!\",\r\n    \"duration\" : 120,\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : \"smooth\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
