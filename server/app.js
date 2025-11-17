@@ -5,7 +5,9 @@ var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
 
-var authController = require('./controllers/auth');
+const textsController = require("./controllers/texts")
+const recipesController = require("./controllers/recipes")
+const authController = require('./controllers/auth');
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';
@@ -36,6 +38,8 @@ app.get('/api', function(req, res) {
     res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
 });
 
+app.use(textsController);
+app.use(recipesController);
 app.use(authController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)

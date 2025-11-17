@@ -1,0 +1,21 @@
+var mongoose = require("mongoose");
+const AutoIncrement = require('mongoose-sequence')(mongoose);
+var Schema = mongoose.Schema;
+
+var recipeSchema = new Schema({
+    "_recipeId" : {type: Number},
+    "recipeTitle" : {type: String, required: true},
+    "ingredients" : [{type: String, required: true}],
+    "instructions" : {type: String, required: true},
+    "duration" : {type: Number},
+    "difficulty" : {type: String},
+    "author" : {type: String, immutable: true, required: true, ref: "User"},
+    "flavorProfiles" : [{type: String, required: true, ref: "Flavor"}],
+    "textures" : [{type: String, required: true, ref: "Texture"}]
+});
+
+// The plugin creates a new collection called counters, which keeps track of all the auto incrementing IDs we create.
+// When a new Recipe gets created the field "_recipeId" gets referenced and a field called "seq" gets incremented by 1.
+// This seq field has the value that "_recipeId" recieves.
+recipeSchema.plugin(AutoIncrement, { inc_field: "_recipeId" });
+module.exports = mongoose.model("Recipe", recipeSchema);

@@ -13,7 +13,7 @@ const MIN_LENGTH = Number(process.env.MIN_LENGTH) || 8;
 router.get('/api/v1/users', async function (req, res, next) {
     try {
         const users = await User.find();
-        return res.status(200).json({ 'users': users });
+        return res.status(200).json({ users : users });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
