@@ -7,7 +7,7 @@ const Text = require("../models/text");
 router.get("/api/v1/texts", async function(req, res, next) {
     try {
         const texts = await Text.find();
-        return res.status(200).json({"texts" : texts});
+        return res.status(200).json({texts : texts});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -190,7 +190,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
 router.delete("/api/v1/texts", async function (req, res, next) {
     try {
         await Text.deleteMany();
-        return res.status(200).json({"message" : "Collection deleted!"});
+        return res.status(200).json({message : "Collection deleted!"});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);

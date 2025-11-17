@@ -7,7 +7,7 @@ const Recipe = require("../models/recipe");
 router.get("/api/v1/recipes", async function(req, res, next) {
     try {
         const recipes = await Recipe.find();
-        return res.status(200).json({"recipes" : recipes});
+        return res.status(200).json({recipes : recipes});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -208,7 +208,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
 router.delete("/api/v1/recipes", async function (req, res, next) {
     try {
         await Recipe.deleteMany();
-        return res.status(200).json({"message" : "Collection deleted!"});
+        return res.status(200).json({message : "Collection deleted!"});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
