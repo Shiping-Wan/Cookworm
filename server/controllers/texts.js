@@ -1,7 +1,7 @@
-var express = require("express");
-var router = express.Router();
+const express = require("express");
+const router = express.Router();
 
-var Text = require("../models/text");
+const Text = require("../models/text");
 
 // Get all texts
 router.get("/api/v1/texts", async function(req, res, next) {

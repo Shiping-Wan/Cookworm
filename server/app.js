@@ -5,9 +5,9 @@ var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
 
-var textsController = require("./controllers/texts")
-var recipesController = require("./controllers/recipes")
-var authController = require('./controllers/auth');
+const textsController = require("./controllers/texts")
+const recipesController = require("./controllers/recipes")
+const authController = require('./controllers/auth');
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';

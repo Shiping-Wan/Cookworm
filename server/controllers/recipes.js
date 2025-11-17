@@ -1,8 +1,7 @@
-var express = require("express");
-var router = express.Router();
+const express = require("express");
+const router = express.Router();
 
-var Recipe = require("../models/recipe");
-const recipe = require("../models/recipe");
+const Recipe = require("../models/recipe");
 
 // Get all recipes
 router.get("/api/v1/recipes", async function(req, res, next) {
