@@ -29,7 +29,7 @@ router.get("/api/v1/texts/:textId", async function(req, res, next) {
             return res.status(404).json({error : "No literature found with that ID!"})
         }
 
-        return res.status(200).json({message : "Literature found successfully!", "text" : text});
+        return res.status(200).json({message : "Literature found successfully!", text : text});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -80,7 +80,7 @@ router.post("/api/v1/texts", async function(req, res, next) {
         await newText.save()
 
         // HTTP status code: 201 Created
-        return res.status(201).json({message : "Literature created successfully!", "text" : newText});
+        return res.status(201).json({message : "Literature created successfully!", text : newText});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -133,7 +133,7 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textures = textures;
 
         await updatedText.save();
-        return res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
+        return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -178,7 +178,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textures = (textures || updatedText.textures);
 
         await updatedText.save();
-        return res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
+        return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);

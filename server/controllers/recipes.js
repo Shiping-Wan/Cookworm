@@ -29,7 +29,7 @@ router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
             return res.status(404).json({error : "No recipe found with that ID!"})
         }
 
-        return res.status(200).json({message : "Recipe found successfully!", "recipe" : recipe});
+        return res.status(200).json({message : "Recipe found successfully!", recipe : recipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -89,7 +89,7 @@ router.post("/api/v1/recipes", async function(req, res, next) {
         await newRecipe.save()
 
         // HTTP status code: 201 Created
-        return res.status(201).json({message : "Recipe created successfully!", "recipe" : newRecipe});
+        return res.status(201).json({message : "Recipe created successfully!", recipe : newRecipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -150,7 +150,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.textures = textures;
 
         await updatedRecipe.save();
-        return res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
+        return res.status(200).json({message : "Recipe updated successfully!", recipe : updatedRecipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -196,7 +196,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.textures = (textures || updatedRecipe.textures);
 
         await updatedRecipe.save();
-        return res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
+        return res.status(200).json({message : "Recipe updated successfully!", recipe : updatedRecipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
