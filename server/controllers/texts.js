@@ -7,7 +7,7 @@ const Text = require("../models/text");
 router.get("/api/v1/texts", async function(req, res, next) {
     try {
         const texts = await Text.find();
-        res.status(200).json({"texts" : texts});
+        return res.status(200).json({"texts" : texts});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -80,7 +80,7 @@ router.post("/api/v1/texts", async function(req, res, next) {
         await newText.save()
 
         // HTTP status code: 201 Created
-        res.status(201).json({message : "Literature created successfully!", "text" : newText});
+        return res.status(201).json({message : "Literature created successfully!", "text" : newText});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -133,7 +133,7 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textures = textures;
 
         await updatedText.save();
-        res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
+        return res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -178,7 +178,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textures = (textures || updatedText.textures);
 
         await updatedText.save();
-        res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
+        return res.status(200).json({message : "Literature updated successfully!", "text" : updatedText});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -190,7 +190,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
 router.delete("/api/v1/texts", async function (req, res, next) {
     try {
         await Text.deleteMany();
-        res.status(200).json({"message" : "Collection deleted!"});
+        return res.status(200).json({"message" : "Collection deleted!"});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -212,7 +212,7 @@ router.delete("/api/v1/texts/:textId", async function (req, res, next) {
         }
 
         await Text.deleteOne({_textId : textId}).exec();
-        res.status(200).json({message : "Literature deleted successfully!"});
+        return res.status(200).json({message : "Literature deleted successfully!"});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);

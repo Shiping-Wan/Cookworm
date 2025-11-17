@@ -7,7 +7,7 @@ const Recipe = require("../models/recipe");
 router.get("/api/v1/recipes", async function(req, res, next) {
     try {
         const recipes = await Recipe.find();
-        res.status(200).json({"recipes" : recipes});
+        return res.status(200).json({"recipes" : recipes});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -89,7 +89,7 @@ router.post("/api/v1/recipes", async function(req, res, next) {
         await newRecipe.save()
 
         // HTTP status code: 201 Created
-        res.status(201).json({message : "Recipe created successfully!", "recipe" : newRecipe});
+        return res.status(201).json({message : "Recipe created successfully!", "recipe" : newRecipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -150,7 +150,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.textures = textures;
 
         await updatedRecipe.save();
-        res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
+        return res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -196,7 +196,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.textures = (textures || updatedRecipe.textures);
 
         await updatedRecipe.save();
-        res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
+        return res.status(200).json({message : "Recipe updated successfully!", "recipe" : updatedRecipe});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -208,7 +208,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
 router.delete("/api/v1/recipes", async function (req, res, next) {
     try {
         await Recipe.deleteMany();
-        res.status(200).json({"message" : "Collection deleted!"});
+        return res.status(200).json({"message" : "Collection deleted!"});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -230,7 +230,7 @@ router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
         }
 
         await Recipe.deleteOne({_recipeId : recipeId}).exec();
-        res.status(200).json({message : "Recipe deleted successfully!"});
+        return res.status(200).json({message : "Recipe deleted successfully!"});
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
