@@ -10,4 +10,4 @@ const userSchema = new Schema({
   "username": { type: String, required: true, maxLength: MAX_LENGTH },
 });
 
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.model("User", userSchema);
