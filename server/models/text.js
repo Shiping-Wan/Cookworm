@@ -9,6 +9,7 @@ var textSchema = new Schema({
     "textLength" : {type: Number},
     "releaseDate" : {type: Date, default: Date.now()},
     "author" : {type: String, immutable: true, required: true, ref: "User"},
+    "likedBy" : [{type: String, ref: "User"}],
     "flavorProfiles" : [{type: String, required: true, ref: "Flavor"}],
     "textures" : [{type: String, required: true, ref: "Texture"}]
 });
