@@ -8,6 +8,7 @@ var history = require('connect-history-api-fallback');
 const textsController = require("./controllers/texts")
 const recipesController = require("./controllers/recipes")
 const authController = require('./controllers/auth');
+const likesController = require("./controllers/likes");
 
 // Variables
 var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';
@@ -41,6 +42,7 @@ app.get('/api', function(req, res) {
 app.use(textsController);
 app.use(recipesController);
 app.use(authController);
+app.use(likesController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use('/api/*', function (req, res) {
