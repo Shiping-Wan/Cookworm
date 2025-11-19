@@ -4452,6 +4452,67 @@
 			]
 		},
 		{
+			
+			"name": "flavors",
+			"item": [
+				{
+					"name": "200 Get flavor profile by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Flavor profile found successfully!\");",
+									"});",
+									""
+								],
+								"type": "flavor/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "flavor"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fflavor\" : \"salty\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "GET /api",
 			"event": [
 				{
