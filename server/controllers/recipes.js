@@ -8,7 +8,7 @@ const Recipe = require("../models/recipe");
 // in the title. If there is no search prompt, then return all documents.
 router.get("/api/v1/recipes", async function(req, res, next) {
     try {
-        // Query parameters are key-value pairs that the part that comes after the "?" symbol in the URL,
+        // Query parameters are key-value pairs that comes after the "?" symbol in the URL,
         // and they are separated by the "&" symbol.
         const searchPrompt = req.query.search || "";
 
