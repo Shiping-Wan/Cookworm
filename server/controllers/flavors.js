@@ -19,7 +19,7 @@ router.get("/api/v1/texts", async function(req, res, next) {
 // Get specific flavor by name
 router.get("/api/v1/flavors/:flavor", async function(req, res, next) {
     const flavor = req.params.flavor;
-    if (typeof flavor != String) {
+    if (typeof flavor !== "string") {
         // HTTP status code: 400 Malformed request syntax
         return res.status(400).json({error : "The flavor must be a string!"})
     }
