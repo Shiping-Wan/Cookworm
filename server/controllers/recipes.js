@@ -4,10 +4,24 @@ const router = express.Router();
 const Recipe = require("../models/recipe");
 
 // Get all recipes
+// If a search prompt is present (e.g. "/api/v1/recipes?search=burger"), then return all recipes with "burger" keyword
+// in the title. If there is no search prompt, then return all documents.
 router.get("/api/v1/recipes", async function(req, res, next) {
     try {
-        const recipes = await Recipe.find();
-        return res.status(200).json({recipes : recipes});
+        // Query parameters are key-value pairs that comes after the "?" symbol in the URL,
+        // and they are separated by the "&" symbol.
+        const searchPrompt = req.query.search || "";
+
+        if (searchPrompt) {
+            // Use regex to find all the recipe titles that CONTAINS the search prompt
+            // $options: "i" means the search should be case-insensitive
+            const searchQuery = { recipeTitle: { $regex: searchPrompt, $options: "i" } };
+            const searchResult = await Recipe.find(searchQuery);
+            return res.status(200).json({recipes : searchResult});
+        } else {
+            const recipes = await Recipe.find();
+            return res.status(200).json({recipes : recipes});
+        }
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
