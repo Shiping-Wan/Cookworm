@@ -8,6 +8,8 @@ const Text = require("../models/text");
 // in the title. If there is no search prompt, then return all documents.
 router.get("/api/v1/texts", async function(req, res, next) {
     try {
+        // Query parameters are key-value pairs that the part that comes after the "?" symbol in the URL,
+        // and they are separated by the "&" symbol.
         const searchPrompt = req.query.search || "";
 
         if (searchPrompt) {
