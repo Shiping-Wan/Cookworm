@@ -48,7 +48,6 @@ router.post("/api/v1/texts", async function(req, res, next) {
 
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
-        const author = req.session.currentUser;
         const flavorProfile = req.body.flavorProfile;
         const texture =  req.body.texture; 
 
@@ -60,10 +59,6 @@ router.post("/api/v1/texts", async function(req, res, next) {
             return res.status(400).json({error : "Missing the content of the text!"});
         }
 
-        if (!author) {
-            return res.status(400).json({error : "Missing the author of the text!"});
-        }
-
         if (!flavorProfile) {
             return res.status(400).json({error : "Missing the flavor tags of the text!"});
         }
@@ -72,6 +67,7 @@ router.post("/api/v1/texts", async function(req, res, next) {
             return res.status(400).json({error : "Missing the texture tags of the text!"});
         }
 
+        // Checking if the entered tags exist
         var validFlavor = await Flavor.find({_flavor : flavorProfile}).exec();
         var validTexture = await Texture.find({_texture : texture}).exec();
 
@@ -84,6 +80,7 @@ router.post("/api/v1/texts", async function(req, res, next) {
         }
 
         const wordCount = textBody.split(" ").length;
+        const author = req.session.currentUser;
 
         const newText = new Text({
             "textTitle" : textTitle,
@@ -118,11 +115,12 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         const flavorProfile = req.body.flavorProfile;
         const texture =  req.body.texture; 
 
+        const updatedText = await Text.findOne({_textId : textId}).exec();
+
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        const updatedText = await Text.findOne({_textId : textId}).exec();
         if (!updatedText) {
             return res.status(404).json({error: "No literature found with that ID!"});
         }
@@ -146,6 +144,18 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
 
         if (!texture) {
             return res.status(400).json({error : "Missing the texture tags of the text!"});
+        }
+
+        // Checking if the entered tags exist
+        var validFlavor = await Flavor.find({_flavor : flavorProfile}).exec();
+        var validTexture = await Texture.find({_texture : texture}).exec();
+
+        if (!validFlavor) {
+            return res.status(404).json({error : "No flavor profile found by that name!"});
+        }
+
+        if (!validTexture) {
+            return res.status(404).json({error : "No texture found by that name!"});
         }
 
         const wordCount = textBody.split(" ").length;
@@ -201,6 +211,18 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
             var wordCount = updatedText.textLength;
         } else {
             var wordCount = textBody.split(" ").length;
+        }
+
+        // Checking if the entered tags exist
+        var validFlavor = await Flavor.find({_flavor : flavorProfile}).exec();
+        var validTexture = await Texture.find({_texture : texture}).exec();
+
+        if (!validFlavor) {
+            return res.status(404).json({error : "No flavor profile found by that name!"});
+        }
+
+        if (!validTexture) {
+            return res.status(404).json({error : "No texture found by that name!"});
         }
 
         updatedText.textTitle = (textTitle|| updatedText.textTitle);

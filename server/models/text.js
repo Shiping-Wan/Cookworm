@@ -10,7 +10,7 @@ var textSchema = new Schema({
     "releaseDate" : {type: Date, default: Date.now()},
     "author" : {type: String, immutable: true, required: true, ref: "User"},
     "flavorProfile" : {type: String, required: true, ref: "Flavor"},
-    "textures" : {type: String, required: true, ref: "Texture"}
+    "texture" : {type: String, required: true, ref: "Texture"}
 });
 
 
