@@ -8,7 +8,7 @@ const User = require('../models/user');
 // Patch here will update the likes on a text. 
 // If the user hasn't liked the content before it adds the user email to the list likes.
 // If the user has liked the content then it removes their email from the list.
-router.patch("/api/v1/likes/texts/:contentId", async function(req, res, next){
+router.patch("/api/v1/texts/:contentId/likes", async function(req, res, next){
     const contentId = req.params.contentId;
     if (isNaN(contentId)) {
         return res.status(400).json({error : "ID must be a number!"});
@@ -55,7 +55,7 @@ router.patch("/api/v1/likes/texts/:contentId", async function(req, res, next){
 
 // Patch here will update the likes on a recipe and works the same way as described in the above patch endpoint.
 // These endpoints are separate to solve the issue that arises if both a text and recipe exists with the same content ID.
-router.patch("/api/v1/likes/recipes/:contentId", async function(req, res, next){
+router.patch("/api/v1/recipes/:contentId/likes", async function(req, res, next){
     const contentId = req.params.contentId;
     if (isNaN(contentId)) {
         return res.status(400).json({error : "ID must be a number!"});
@@ -101,7 +101,7 @@ router.patch("/api/v1/likes/recipes/:contentId", async function(req, res, next){
 });
 
 // This endpoint gets the list of likes on a specific text and counts the amount of likes.
-router.get("/api/v1/likes/texts/:contentId", async function(req, res, next){
+router.get("/api/v1/texts/:contentId/likes", async function(req, res, next){
     const contentId = req.params.contentId;
     if (isNaN(contentId)) {
         return res.status(400).json({error : "ID must be a number!"});
@@ -115,6 +115,30 @@ router.get("/api/v1/likes/texts/:contentId", async function(req, res, next){
         }
 
         const numberOfLikes = likedText.likedBy.length;
+        return res.status(200).json({message : "Likes successfully counted!", likes : numberOfLikes});
+
+    } catch (err) {
+        console.log(err.message);
+        console.log(err.stack);
+        next(err);
+    }
+});
+
+// This endpoint gets the list of likes on a specific recipe and counts the amount of likes.
+router.get("/api/v1/recipes/:contentId/likes", async function(req, res, next){
+    const contentId = req.params.contentId;
+    if (isNaN(contentId)) {
+        return res.status(400).json({error : "ID must be a number!"});
+    }
+
+    try {
+        const likedRecipe = await Recipe.findOne({_recipeId : contentId}).exec();
+
+        if (!likedRecipe) {
+            return res.status(404).json({error: "No content found with that ID!"});
+        }
+
+        const numberOfLikes = likedRecipe.likedBy.length;
         return res.status(200).json({message : "Likes successfully counted!", likes : numberOfLikes});
 
     } catch (err) {

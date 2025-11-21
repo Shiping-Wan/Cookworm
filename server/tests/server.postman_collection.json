@@ -4785,16 +4785,16 @@
 							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/recipes/{{testRecipe}}",
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"recipes",
-								"{{testRecipe}}"
+								"{{testRecipe}}",
+								"likes"
 							]
 						}
 					},
@@ -4836,16 +4836,61 @@
 							"raw": "{\r\n    \"user\" : \"ilikestuff@gmail.com\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/recipes/{{testRecipe}}",
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"recipes",
-								"{{testRecipe}}"
+								"{{testRecipe}}",
+								"likes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Count recipe likes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Like count is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"likes\", 2);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"{{testRecipe}}",
+								"likes"
 							]
 						}
 					},
@@ -4887,16 +4932,61 @@
 							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/recipes/{{testRecipe}}",
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"recipes",
-								"{{testRecipe}}"
+								"{{testRecipe}}",
+								"likes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Count recipe likes after unlike",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Like count is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"likes\", 1);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"{{testRecipe}}",
+								"likes"
 							]
 						}
 					},
@@ -4938,16 +5028,16 @@
 							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"texts",
-								"{{testText}}"
+								"{{testText}}",
+								"likes"
 							]
 						}
 					},
@@ -4989,16 +5079,61 @@
 							"raw": "{\r\n    \"user\" : \"ilikestuff@gmail.com\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"texts",
-								"{{testText}}"
+								"{{testText}}",
+								"likes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Count text likes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Like count is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"likes\", 2);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"{{testText}}",
+								"likes"
 							]
 						}
 					},
@@ -5040,16 +5175,61 @@
 							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"texts",
-								"{{testText}}"
+								"{{testText}}",
+								"likes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Count text likes after unlike",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Like count is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"likes\", 1);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"{{testText}}",
+								"likes"
 							]
 						}
 					},
@@ -5091,16 +5271,16 @@
 							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/recipes/999999999999999999",
+							"raw": "{{host}}/api/v1/recipes/999999999999999999/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"recipes",
-								"999999999999999999"
+								"999999999999999999",
+								"likes"
 							]
 						}
 					},
@@ -5142,16 +5322,16 @@
 							"raw": "{\r\n    \"user\" : \"idontexist@nothing.com\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/recipes/{{testRecipe}}",
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"recipes",
-								"{{testRecipe}}"
+								"{{testRecipe}}",
+								"likes"
 							]
 						}
 					},
@@ -5193,16 +5373,16 @@
 							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/likes/texts/not-real-content",
+							"raw": "{{host}}/api/v1/texts/not-real-content/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"texts",
-								"not-real-content"
+								"not-real-content",
+								"likes"
 							]
 						}
 					},
@@ -5240,16 +5420,124 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/likes/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"likes",
 								"texts",
-								"{{testText}}"
+								"{{testText}}",
+								"likes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 No content found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"No content found with that ID!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/999999999999999999/likes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"999999999999999999",
+								"likes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Incorrect ID format",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 400\", function () {\r",
+									"    pm.response.to.have.status(400);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"ID must be a number!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts/not-real-content/likes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"not-real-content",
+								"likes"
 							]
 						}
 					},
@@ -5334,7 +5622,7 @@
 					"response": []
 				},
 				{
-					"name": "200 Delete likes user",
+					"name": "200 Delete likes users",
 					"event": [
 						{
 							"listen": "test",
@@ -5352,78 +5640,20 @@
 						"method": "DELETE",
 						"header": [
 							{
-								"key": "Content-Type",
+								"key": "Accept",
 								"value": "application/json",
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"password\" : \"1234-abcd\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"users",
-								"{{testEmail}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Delete 2nd likes user",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"password\" : \"password123\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users/ilikestuff@gmail.com",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"ilikestuff@gmail.com"
+								"users"
 							]
 						}
 					},
