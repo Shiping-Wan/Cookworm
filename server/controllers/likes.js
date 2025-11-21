@@ -49,7 +49,20 @@ router.patch("/api/v1/likes/:contentId", async function(req, res, next){
             }
         }
         else {
-
+            const likes = likedRecipe.likedBy;
+            if (!likes.includes(user.email)) {
+                likes.push(user.email);
+                likedRecipe.likedBy = likes;
+                await likedRecipe.save();
+                return res.status(200).json({message : "Like successfully added!"})
+            }
+            else {
+                const index = likes.indexOf(user.email);
+                likes.splice(index, 1);
+                likedRecipe.likedBy = likes;
+                await likedRecipe.save();
+                return res.status(200).json({message : "Like successfully removed!"})
+            }
         }
 
     } catch (err) {
