@@ -106,9 +106,9 @@ router.post('/api/v1/users/login', async function(req, res, next) {
         }
 
         req.currentUser = user;
-        // Updating session of user to saved the now logged in state
+        // Updating session of user to register/save the now logged in state
         req.session.currentUser = {
-            "currentUser": user.email
+            "currentUser": email,
         }
 
         return res.status(200).json({ message : 'Successfully logged in' });
@@ -144,6 +144,20 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
         const password = req.body.password;
         const username = req.body.username;
 
+        const updatedUser = await User.findOne({ email }).exec();
+
+        if (!updatedUser) {
+            return res.status(404).json({ error : 'User not found' });
+        }
+
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        if (req.session.currentUser !== email) {
+            return res.status(403).json({error: "Incorrect user!"});
+        }
+
         if (!password || !username) {
             return res.status(400).json({ error : 'Missing password or username' });
         }
@@ -156,12 +170,8 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
             return res.status(400).json({ error : 'Username cannot be longer than 20 characters' });
         }
 
-        const updatedUser = await User.findOne({ email }).exec();
-        if (!updatedUser) {
-            return res.status(404).json({ error : 'User not found' });
-        }
-
         const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
+        updatedUser.email = req.session.currentUser;
         updatedUser.password = hashedPassword;
         updatedUser.username = username;
 
@@ -182,13 +192,22 @@ router.patch('/api/v1/users/:email', async function(req, res, next) {
         const password = req.body.password;
         const username = req.body.username;
 
-        if (!password && !username) {
-            return res.status(400).json({ error : 'Missing either password or username' });
-        }
-
         const updatedUser = await User.findOne({ email }).exec();
+
         if (!updatedUser) {
             return res.status(404).json({ error : 'User not found' });
+        }
+
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        if (req.session.currentUser !== email) {
+            return res.status(403).json({error: "Incorrect user!"});
+        }
+
+        if (!password && !username) {
+            return res.status(400).json({ error : 'Missing either password or username' });
         }
 
         if (password) {
@@ -205,7 +224,7 @@ router.patch('/api/v1/users/:email', async function(req, res, next) {
             updatedUser.username = username;
         }
 
-        await updatedUser.save()
+        await updatedUser.save();
 
         return res.status(200).json({ message : 'User information updated successfully' });
     } catch (err) {
@@ -221,16 +240,25 @@ router.delete('/api/v1/users/:email', async function(req, res, next) {
         const email = req.params.email.toLowerCase().trim();
         const password = req.body.password;
 
-        if (!email || !password) {
-            return res.status(400).json({ error : 'Missing email or password' });
-        }
-
         const user = await User.findOne({ email }).exec();
+
         if (!user) {
             return res.status(404).json({ error : 'User not found' });
         }
 
-        // Make sure only the owner of this account can delete the account
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        if (req.session.currentUser !== email) {
+            return res.status(403).json({error: "Incorrect user!"});
+        }
+
+        if (!email || !password) {
+            return res.status(400).json({ error : 'Missing email or password' });
+        }
+
+        // Make sure only the actual owner of this account can delete the account
         const match = await bcrypt.compare(password, user.password);
         if (!match) {
             return res.status(401).json({ error : 'Invalid credentials' });
