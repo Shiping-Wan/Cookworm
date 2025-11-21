@@ -4509,6 +4509,46 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "200 Get all flavor profiles",
+					"event": [
+						{
+							"listen": "flavor",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Response has correct property\", function () {\r",
+									"    pm.expect(response).to.have.property(\"texts\");\r",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
