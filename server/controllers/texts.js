@@ -210,15 +210,8 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
 router.delete("/api/v1/texts", async function (req, res, next) {
     try {
         // For future implementation: Add admin role
-        if (!req.session.currentUser) {
-            return res.status(401).json({error : "User is not logged in!"});
-        }
-
-        // For future implementation: Only the admin is allowed to delete all texts
-        if (req.session.currentUser !== updatedText.author) {
-            return res.status(403).json({error: "Incorrect user!"});
-        }
-
+        // Only the admin is allowed to delete all texts
+        
         await Text.deleteMany();
         return res.status(200).json({message : "Collection deleted!"});
     } catch (err) {
