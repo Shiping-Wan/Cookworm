@@ -32,7 +32,25 @@ router.patch("/api/v1/likes/:contentId", async function(req, res, next){
             return res.status(404).json({error: "User not found!"})
         }
 
-        return res.status(200).json({message : "Test success."})
+        if (likedText) {
+            const likes = likedText.likedBy;
+            if (!likes.includes(user.email)) {
+                likes.push(user.email);
+                likedText.likedBy = likes;
+                await likedText.save();
+                return res.status(200).json({message : "Like successfully added!"})
+            }
+            else {
+                const index = likes.indexOf(user.email);
+                likes.splice(index, 1);
+                likedText.likedBy = likes;
+                await likedText.save();
+                return res.status(200).json({message : "Like successfully removed!"})
+            }
+        }
+        else {
+
+        }
 
     } catch (err) {
         console.log(err.message);
