@@ -1,8 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const Flavor = require("../models/texture");
-const flavor = require("../models/texture");
+const Texture = require("../models/texture");
 
 // Get all textures
 router.get("/api/v1/textures", async function(req, res, next) {
@@ -21,13 +20,13 @@ router.get("/api/v1/textures/:texture", async function(req, res, next) {
     const texture = req.params.texture;
     if (typeof texture != String) {
         // HTTP status code: 400 Malformed request syntax
-        return res.status(400).json({error : "The texture must be a string!"})
+        return res.status(400).json({error : "The texture must be a string!"});
     }
     
     try {
         var textureFound = await Texture.findOne({_texture : texture}).exec();
         if (!textureFound) {
-            return res.status(404).json({error : "No texture found by that name!"})
+            return res.status(404).json({error : "No texture found by that name!"});
         }
 
         return res.status(200).json({message : "Texture found successfully!", textureFound : textureFound});
@@ -41,6 +40,12 @@ router.get("/api/v1/textures/:texture", async function(req, res, next) {
 // Post new texture
 router.post("/api/v1/textures", async function(req, res, next) {
     try {
+        // For future implementation: Add admin role
+        // Only the admin is allowed to post a new texture
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
         const texture = req.body.texture;
 
         if (!texture) {
@@ -50,7 +55,7 @@ router.post("/api/v1/textures", async function(req, res, next) {
         const newTexture = new Texture({
             "texture" : texture,
         }); 
-        await newTexture.save()
+        await newTexture.save();
 
         // HTTP status code: 201 Created
         return res.status(201).json({message : "Texture created successfully!", texture : newTexture});
@@ -64,6 +69,12 @@ router.post("/api/v1/textures", async function(req, res, next) {
 // Delete all textures
 router.delete("/api/v1/textures", async function (req, res, next) {
     try {
+        // For future implementation: Add admin role
+        // Only the admin is allowed to delete all textures
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
         await Text.deleteMany();
         return res.status(200).json({message : "Collection deleted!"});
     } catch (err) {
@@ -77,13 +88,19 @@ router.delete("/api/v1/textures", async function (req, res, next) {
 router.delete("/api/v1/textures/:texture", async function (req, res, next) {
     const texture = req.params.texture;
     if (typeof texture != String) {
-        return res.status(400).json({error : "Texture must be a string!"})
+        return res.status(400).json({error : "Texture must be a string!"});
     }
 
     try {
         const deletedTexture = await Texture.findOne({_texture : texture}).exec();
         if (!deletedTexture) {
-            return res.status(404).json({error: "No texture found by that name!"})
+            return res.status(404).json({error: "No texture found by that name!"});
+        }
+
+        // For future implementation: Add admin role
+        // Only the admin is allowed to delete a texture
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
         }
 
         await Texture.deleteOne({_texture : texture}).exec();

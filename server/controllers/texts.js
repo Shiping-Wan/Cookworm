@@ -2,8 +2,6 @@ const express = require("express");
 const router = express.Router();
 
 const Text = require("../models/text");
-const Flavor = require("../models/flavor");
-const Texture = require("../models/flavor");
 
 // Get all texts
 router.get("/api/v1/texts", async function(req, res, next) {
@@ -48,8 +46,8 @@ router.post("/api/v1/texts", async function(req, res, next) {
 
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
-        const flavorProfile = req.body.flavorProfile;
-        const texture =  req.body.texture; 
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures; 
 
         if (!textTitle) {
             return res.status(400).json({error : "Missing the title of the text!"});
@@ -59,24 +57,12 @@ router.post("/api/v1/texts", async function(req, res, next) {
             return res.status(400).json({error : "Missing the content of the text!"});
         }
 
-        if (!flavorProfile) {
+        if (!flavorProfiles) {
             return res.status(400).json({error : "Missing the flavor tags of the text!"});
         }
 
-        if (!texture) {
+        if (!textures) {
             return res.status(400).json({error : "Missing the texture tags of the text!"});
-        }
-
-        // Checking if the entered tags exist
-        var validFlavor = await Flavor.find({_flavor : flavorProfile}).exec();
-        var validTexture = await Texture.find({_texture : texture}).exec();
-
-        if (!validFlavor) {
-            return res.status(404).json({error : "No flavor profile found by that name!"});
-        }
-
-        if (!validTexture) {
-            return res.status(404).json({error : "No texture found by that name!"});
         }
 
         const wordCount = textBody.split(" ").length;
@@ -88,8 +74,8 @@ router.post("/api/v1/texts", async function(req, res, next) {
             "textLength" : wordCount,
             "releaseDate" : req.body.releaseDate,
             "author" : author,
-            "flavorProfile" : flavorProfile,
-            "texture" : texture
+            "flavorProfiles" : flavorProfiles,
+            "textures" : textures
         }); 
         await newText.save()
 
@@ -112,17 +98,17 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
     try {
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
-        const flavorProfile = req.body.flavorProfile;
-        const texture =  req.body.texture; 
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures; 
 
         const updatedText = await Text.findOne({_textId : textId}).exec();
 
-        if (!req.session.currentUser) {
-            return res.status(401).json({error : "User is not logged in!"});
-        }
-
         if (!updatedText) {
             return res.status(404).json({error: "No literature found with that ID!"});
+        }
+
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
         }
 
         if (req.session.currentUser !== updatedText.author) {
@@ -138,24 +124,12 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
             return res.status(400).json({error : "Missing the content of the text!"});
         }
 
-        if (!flavorProfile) {
+        if (!flavorProfiles) {
             return res.status(400).json({error : "Missing the flavor tags of the text!"});
         }
 
-        if (!texture) {
+        if (!textures) {
             return res.status(400).json({error : "Missing the texture tags of the text!"});
-        }
-
-        // Checking if the entered tags exist
-        var validFlavor = await Flavor.find({_flavor : flavorProfile}).exec();
-        var validTexture = await Texture.find({_texture : texture}).exec();
-
-        if (!validFlavor) {
-            return res.status(404).json({error : "No flavor profile found by that name!"});
-        }
-
-        if (!validTexture) {
-            return res.status(404).json({error : "No texture found by that name!"});
         }
 
         const wordCount = textBody.split(" ").length;
@@ -164,8 +138,9 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textBody = textBody;
         updatedText.textLength = wordCount;
         updatedText.releaseDate = req.body.releaseDate;
-        updatedText.flavorProfile = flavorProfile;
-        updatedText.texture = texture;
+        updatedText.author = req.session.currentUser;
+        updatedText.flavorProfiles = flavorProfiles;
+        updatedText.textures = textures;
 
         await updatedText.save();
         return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
@@ -184,26 +159,27 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
     }
     
     try {
-        const updatedText = await Text.findOne({_textId : textId}).exec();
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
         const releaseDate = req.body.releaseDate;
-        const flavorProfile = req.body.flavorProfile;
-        const texture =  req.body.texture; 
+        const flavorProfiles = req.body.flavorProfiles;
+        const textures =  req.body.textures;
 
-        if (!req.session.currentUser) {
-            return res.status(401).json({error : "User is not logged in!"});
-        }
+        const updatedText = await Text.findOne({_textId : textId}).exec();
 
         if (!updatedText) {
             return res.status(404).json({error: "No literature found with that ID!"});
+        }
+
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
         }
 
         if (req.session.currentUser !== updatedText.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
-        if (!textTitle && !textBody && !releaseDate && !flavorProfile && !texture) {
+        if (!textTitle && !textBody && !releaseDate && !flavorProfiles && !s) {
             return res.status(400).json({error : "No data provided!"});
         }
 
@@ -213,24 +189,13 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
             var wordCount = textBody.split(" ").length;
         }
 
-        // Checking if the entered tags exist
-        var validFlavor = await Flavor.find({_flavor : flavorProfile}).exec();
-        var validTexture = await Texture.find({_texture : texture}).exec();
-
-        if (!validFlavor) {
-            return res.status(404).json({error : "No flavor profile found by that name!"});
-        }
-
-        if (!validTexture) {
-            return res.status(404).json({error : "No texture found by that name!"});
-        }
-
         updatedText.textTitle = (textTitle|| updatedText.textTitle);
         updatedText.textBody = (textBody || updatedText.textBody);
         updatedText.textLength = wordCount;
         updatedText.releaseDate = (releaseDate || updatedText.releaseDate);
-        updatedText.flavorProfile = (flavorProfile || updatedText.flavorProfile);
-        updatedText.texture = (texture || updatedText.texture);
+        updatedText.author = req.session.currentUser;
+        updatedText.flavorProfiles = (flavorProfiles || updatedText.flavorProfiles);
+        updatedText.textures = (textures || updatedText.textures);
 
         await updatedText.save();
         return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
@@ -244,6 +209,16 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
 // Delete all texts
 router.delete("/api/v1/texts", async function (req, res, next) {
     try {
+        // For future implementation: Add admin role
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        // For future implementation: Only the admin is allowed to delete all texts
+        if (req.session.currentUser !== updatedText.author) {
+            return res.status(403).json({error: "Incorrect user!"});
+        }
+
         await Text.deleteMany();
         return res.status(200).json({message : "Collection deleted!"});
     } catch (err) {
@@ -263,12 +238,12 @@ router.delete("/api/v1/texts/:textId", async function (req, res, next) {
     try {
         const deletedText = await Text.findOne({_textId : textId}).exec();
 
-        if (!req.session.currentUser) {
-            return res.status(401).json({error : "User is not logged in!"});
-        }
-
         if (!deletedText) {
             return res.status(404).json({error: "No literature found with that ID!"});
+        }
+
+        if (!req.session.currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
         }
 
         if (req.session.currentUser !== deletedText.author) {
