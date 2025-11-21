@@ -34,13 +34,13 @@ router.get("/api/v1/texts/:textId", async function(req, res, next) {
     const textId = req.params.textId;
     if (isNaN(textId)) {
         // HTTP status code: 400 Malformed request syntax
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
     
     try {
         var text = await Text.findOne({_textId : textId}).exec();
         if (!text) {
-            return res.status(404).json({error : "No literature found with that ID!"})
+            return res.status(404).json({error : "No literature found with that ID!"});
         }
 
         return res.status(200).json({message : "Literature found successfully!", text : text});
@@ -106,7 +106,7 @@ router.post("/api/v1/texts", async function(req, res, next) {
 router.put("/api/v1/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
     if (isNaN(textId)) {
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
     
     try {
@@ -134,7 +134,7 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
 
         const updatedText = await Text.findOne({_textId : textId}).exec();
         if (!updatedText) {
-            return res.status(404).json({error: "No literature found with that ID!"})
+            return res.status(404).json({error: "No literature found with that ID!"});
         }
 
         const wordCount = textBody.split(" ").length;
@@ -159,7 +159,7 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
 router.patch("/api/v1/texts/:textId", async function(req, res, next){
     const textId = req.params.textId;
     if (isNaN(textId)) {
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
     
     try {
@@ -171,7 +171,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         const textures =  req.body.textures; 
 
         if (!updatedText) {
-            return res.status(404).json({error: "No literature found with that ID!"})
+            return res.status(404).json({error: "No literature found with that ID!"});
         }
 
         if (!textTitle && !textBody && !releaseDate && !flavorProfiles && !textures) {
@@ -216,13 +216,13 @@ router.delete("/api/v1/texts", async function (req, res, next) {
 router.delete("/api/v1/texts/:textId", async function (req, res, next) {
     const textId = req.params.textId;
     if (isNaN(textId)) {
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
 
     try {
         const deletedText = await Text.findOne({_textId : textId}).exec();
         if (!deletedText) {
-            return res.status(404).json({error: "No literature found with that ID!"})
+            return res.status(404).json({error: "No literature found with that ID!"});
         }
 
         await Text.deleteOne({_textId : textId}).exec();

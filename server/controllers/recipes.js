@@ -34,13 +34,13 @@ router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
     const recipeId = req.params.recipeId;
     if (isNaN(recipeId)) {
         // HTTP status code: 400 Malformed request syntax
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
     
     try {
         const recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
         if (!recipe) {
-            return res.status(404).json({error : "No recipe found with that ID!"})
+            return res.status(404).json({error : "No recipe found with that ID!"});
         }
 
         return res.status(200).json({message : "Recipe found successfully!", recipe : recipe});
@@ -75,7 +75,7 @@ router.post("/api/v1/recipes", async function(req, res, next) {
         }
 
         if (duration != undefined && isNaN(duration)){
-            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+            return res.status(400).json({error : "Duration must be a number representing minutes!"});
         }
 
         if (!author) {
@@ -115,7 +115,7 @@ router.post("/api/v1/recipes", async function(req, res, next) {
 router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
     const recipeId = req.params.recipeId;
     if (isNaN(recipeId)) {
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
     
     try {
@@ -139,7 +139,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         }
 
         if (duration != undefined && isNaN(duration)){
-            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+            return res.status(400).json({error : "Duration must be a number representing minutes!"});
         }
 
         if (!flavorProfiles) {
@@ -152,7 +152,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
 
         const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
         if (!updatedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"})
+            return res.status(404).json({error: "No recipe found with that ID!"});
         }
 
         updatedRecipe.recipeTitle = recipeTitle;
@@ -176,7 +176,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
 router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
     const recipeId = req.params.recipeId;
     if (isNaN(recipeId)) {
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
     
     try {
@@ -190,7 +190,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         const textures =  req.body.textures; 
 
         if (!updatedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"})
+            return res.status(404).json({error: "No recipe found with that ID!"});
         }
 
         if (!recipeTitle && !ingredients && !instructions && !duration && !difficulty && !flavorProfiles && !textures) {
@@ -198,7 +198,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         }
 
         if (duration != undefined && isNaN(duration)){
-            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+            return res.status(400).json({error : "Duration must be a number representing minutes!"});
         }
 
         updatedRecipe.recipeTitle = (recipeTitle|| updatedRecipe.recipeTitle);
@@ -234,13 +234,13 @@ router.delete("/api/v1/recipes", async function (req, res, next) {
 router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
     const recipeId = req.params.recipeId;
     if (isNaN(recipeId)) {
-        return res.status(400).json({error : "ID must be a number!"})
+        return res.status(400).json({error : "ID must be a number!"});
     }
 
     try {
         const deletedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
         if (!deletedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"})
+            return res.status(404).json({error: "No recipe found with that ID!"});
         }
 
         await Recipe.deleteOne({_recipeId : recipeId}).exec();
