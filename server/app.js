@@ -4,7 +4,7 @@ var morgan = require('morgan');
 var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
-var cookieSession = require('cookie-session');
+var cookieSession = require('express-session');
 
 const textsController = require("./controllers/texts");
 const recipesController = require("./controllers/recipes");
@@ -30,10 +30,15 @@ mongoose.connect(mongoURI).catch(function(err) {
 var app = express();
 // Use sessions
 app.use(
-    cookieSession({
-        name: "session",
-        keys: ["secret", "secret2"],
-        maxAge: MAX_AGE
+    session({
+        name: "sessionID",
+        secret: "super_secret",
+        resave: false,
+        saveUninitialized: false,
+        cookie: {
+            httpOnly: true,
+            maxAge: MAX_AGE
+        }
     })
 );
 // Parse requests of content-type 'application/json'
