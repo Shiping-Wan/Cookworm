@@ -4,17 +4,18 @@ var morgan = require('morgan');
 var path = require('path');
 var cors = require('cors');
 var history = require('connect-history-api-fallback');
+var cookieSession = require('cookie-session');
 
-const textsController = require("./controllers/texts")
-const recipesController = require("./controllers/recipes")
-const flavorsController = require("./controllers/flavors")
-const textureController = require("./controllers/textures")
+const textsController = require("./controllers/texts");
+const recipesController = require("./controllers/recipes");
+const flavorsController = require("./controllers/flavors");
+const textureController = require("./controllers/textures");
 const authController = require('./controllers/auth');
-const texture = require('./models/texture');
 
 // Variables
-var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';
-var port = process.env.PORT || 3000;
+const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';
+const port = process.env.PORT || 3000;
+const MAX_AGE = 1000 * 60 * 60;  // in milliseconds => 1 hour long
 
 // Connect to MongoDB
 mongoose.connect(mongoURI).catch(function(err) {
@@ -27,6 +28,14 @@ mongoose.connect(mongoURI).catch(function(err) {
 
 // Create Express app
 var app = express();
+// Use sessions
+app.use(
+    cookieSession({
+        name: "session",
+        keys: ["secret", "secret2"],
+        maxAge: MAX_AGE
+    })
+);
 // Parse requests of content-type 'application/json'
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());

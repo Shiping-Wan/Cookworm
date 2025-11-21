@@ -105,6 +105,12 @@ router.post('/api/v1/users/login', async function(req, res, next) {
             return res.status(401).json({ error : 'Invalid credentials' });
         }
 
+        req.currentUser = user;
+        // Updating session of user to saved the now logged in state
+        req.session.currentUser = {
+            "currentUser": user.email
+        }
+
         return res.status(200).json({ message : 'Successfully logged in' });
     } catch (err) {
         console.log(err.message);
