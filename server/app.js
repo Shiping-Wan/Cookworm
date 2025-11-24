@@ -1,17 +1,23 @@
+require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const morgan = require("morgan");
 const path = require("path");
 const cors = require("cors");
 const history = require("connect-history-api-fallback");
+const session = require("express-session");
 
 const textsController = require("./controllers/texts")
 const recipesController = require("./controllers/recipes")
+const flavorsController = require("./controllers/flavors");
+const texturesController = require("./controllers/textures");
 const authController = require("./controllers/auth");
 
 // Variables
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
 const port = process.env.PORT || 3000;
+const secret = process.env.SESSION_SECRET;
+const MAX_AGE = 1000 * 60 * 60;  // in milliseconds => 1 hour long
 
 // Connect to MongoDB
 mongoose.connect(mongoURI).catch(function(err) {
@@ -24,8 +30,21 @@ mongoose.connect(mongoURI).catch(function(err) {
 
 // Create Express app
 const app = express();
+
+// Set up express session
+app.use(session({
+    name : "sessionID",
+    secret : secret || "super_secret_key_alternative",
+    resave : false, // Ensures that the session is not saved when it has not been modified
+    saveUninitialized : true, // Ensures that "un-initialized" (= new but not modified) session is not saved
+    cookie : {
+        httpOnly : true,
+        maxAge : MAX_AGE // The max duration until expiry is 1 hour long
+    }
+}));
+
 // Parse requests of content-type "application/json"
-app.use(express.urlencoded({extended : true}));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
@@ -40,6 +59,8 @@ app.get("/api", function(req, res) {
 
 app.use(textsController);
 app.use(recipesController);
+app.use(flavorsController);
+app.use(texturesController);
 app.use(authController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)

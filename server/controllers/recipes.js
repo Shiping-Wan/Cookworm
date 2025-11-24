@@ -23,7 +23,7 @@ router.get("/api/v1/recipes", async function(req, res, next) {
             return res.status(200).json({recipes : recipes});
         }
     } catch (err) {
-        // This function sends the error over to the error handler middleware in app.js, 
+        // This function sends the error over to the error handler middleware in app.js,
         // which makes sure the server doesn't crash and the appropriate status code (default is 500 for a server error) and error message is posted.
         next(err);
     }
@@ -31,19 +31,22 @@ router.get("/api/v1/recipes", async function(req, res, next) {
 
 // Get specific recipe by ID
 router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
-    const recipeId = req.params.recipeId;
-    if (isNaN(recipeId)) {
-        // HTTP status code: 400 Malformed request syntax
-        return res.status(400).json({error : "ID must be a number!"})
-    }
-    
     try {
-        const recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
-        if (!recipe) {
-            return res.status(404).json({error : "No recipe found with that ID!"})
+        const recipeId = req.params.recipeId;
+        if (isNaN(recipeId)) {
+            // HTTP status code: 400 Malformed request syntax
+            return res.status(400).json({error : "ID must be a number!"});
         }
 
-        return res.status(200).json({message : "Recipe found successfully!", recipe : recipe});
+        const recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        if (!recipe) {
+            return res.status(404).json({error : "No recipe found with that ID!"});
+        }
+
+        return res.status(200).json({
+            message : "Recipe found successfully!",
+            recipe : recipe
+        });
     } catch (err) {
         next(err);
     }
@@ -56,9 +59,13 @@ router.post("/api/v1/recipes", async function(req, res, next) {
         const ingredients = req.body.ingredients;
         const instructions = req.body.instructions;
         const duration = req.body.duration;
-        const author = req.body.author;
         const flavorProfiles = req.body.flavorProfiles;
-        const textures =  req.body.textures; 
+        const textures =  req.body.textures;
+        const author = req.session.currentUser;
+
+        if (!author) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
 
         if (!recipeTitle) {
             return res.status(400).json({error : "Missing the title of the recipe!"});
@@ -73,11 +80,7 @@ router.post("/api/v1/recipes", async function(req, res, next) {
         }
 
         if (duration != undefined && isNaN(duration)){
-            return res.status(400).json({error : "Duration must be a number representing minutes!"})
-        }
-
-        if (!author) {
-            return res.status(400).json({error : "Missing the author of the recipe!"});
+            return res.status(400).json({error : "Duration must be a number representing minutes!"});
         }
 
         if (!flavorProfiles) {
@@ -89,38 +92,56 @@ router.post("/api/v1/recipes", async function(req, res, next) {
         }
 
         const newRecipe = new Recipe({
-            "recipeTitle" : recipeTitle,
-            "ingredients" : ingredients,
-            "instructions" : instructions,
-            "duration" : duration,
-            "difficulty" : req.body.difficulty,
-            "author" : author,
-            "flavorProfiles" : flavorProfiles,
-            "textures" : textures
+            recipeTitle : recipeTitle,
+            ingredients : ingredients,
+            instructions : instructions,
+            duration : duration,
+            difficulty : req.body.difficulty,
+            author : author,
+            flavorProfiles : flavorProfiles,
+            textures : textures
         }); 
-        await newRecipe.save()
+        await newRecipe.save();
 
         // HTTP status code: 201 Created
-        return res.status(201).json({message : "Recipe created successfully!", recipe : newRecipe});
+        return res.status(201).json({
+            message : "Recipe created successfully!",
+            recipe : newRecipe
+        });
     } catch (err) {
         next(err);
     }
 });
 
-// Put recipe by ID (replace everything)
+// Put recipe by ID (replace everything that can be replaced)
 router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
-    const recipeId = req.params.recipeId;
-    if (isNaN(recipeId)) {
-        return res.status(400).json({error : "ID must be a number!"})
-    }
-    
     try {
+        const recipeId = req.params.recipeId;
+        if (isNaN(recipeId)) {
+            return res.status(400).json({error : "ID must be a number!"});
+        }
+
         const recipeTitle = req.body.recipeTitle;
         const ingredients = req.body.ingredients;
         const instructions = req.body.instructions;
         const duration = req.body.duration;
         const flavorProfiles = req.body.flavorProfiles;
-        const textures =  req.body.textures; 
+        const textures =  req.body.textures;
+
+        const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const currentUser = req.session.currentUser;
+
+        if (!updatedRecipe) {
+            return res.status(404).json({error : "No recipe found with that ID!"});
+        }
+
+        if (!currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
+            return res.status(403).json({error : "Incorrect user!"});
+        }
 
         if (!recipeTitle) {
             return res.status(400).json({error : "Missing the title of the recipe!"});
@@ -135,7 +156,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         }
 
         if (duration != undefined && isNaN(duration)){
-            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+            return res.status(400).json({error : "Duration must be a number representing minutes!"});
         }
 
         if (!flavorProfiles) {
@@ -146,21 +167,20 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
             return res.status(400).json({error : "Missing the texture tags of the recipe!"});
         }
 
-        const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
-        if (!updatedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"})
-        }
-
         updatedRecipe.recipeTitle = recipeTitle;
         updatedRecipe.ingredients = ingredients;
         updatedRecipe.instructions = instructions;
         updatedRecipe.duration = duration;
         updatedRecipe.difficulty = req.body.difficulty;
+        updatedRecipe.author = currentUser;
         updatedRecipe.flavorProfiles = flavorProfiles;
         updatedRecipe.textures = textures;
 
         await updatedRecipe.save();
-        return res.status(200).json({message : "Recipe updated successfully!", recipe : updatedRecipe});
+        return res.status(200).json({
+            message : "Recipe updated successfully!",
+            recipe : updatedRecipe
+        });
     } catch (err) {
         next(err);
     }
@@ -168,23 +188,33 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
 
 // Patch recipe by ID (replace only selected parts)
 router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
-    const recipeId = req.params.recipeId;
-    if (isNaN(recipeId)) {
-        return res.status(400).json({error : "ID must be a number!"})
-    }
-    
     try {
-        const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const recipeId = req.params.recipeId;
+        if (isNaN(recipeId)) {
+            return res.status(400).json({error : "ID must be a number!"});
+        }
+
         const recipeTitle = req.body.recipeTitle;
         const ingredients = req.body.ingredients;
         const instructions = req.body.instructions;
         const duration = req.body.duration;
         const difficulty = req.body.difficulty;
         const flavorProfiles = req.body.flavorProfiles;
-        const textures =  req.body.textures; 
+        const textures =  req.body.textures;
+        const currentUser = req.session.currentUser;
+
+        const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
 
         if (!updatedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"})
+            return res.status(404).json({error : "No recipe found with that ID!"});
+        }
+
+        if (!currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
+            return res.status(403).json({error : "Incorrect user!"});
         }
 
         if (!recipeTitle && !ingredients && !instructions && !duration && !difficulty && !flavorProfiles && !textures) {
@@ -192,7 +222,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         }
 
         if (duration != undefined && isNaN(duration)){
-            return res.status(400).json({error : "Duration must be a number representing minutes!"})
+            return res.status(400).json({error : "Duration must be a number representing minutes!"});
         }
 
         updatedRecipe.recipeTitle = (recipeTitle|| updatedRecipe.recipeTitle);
@@ -200,11 +230,15 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.instructions = (instructions || updatedRecipe.instructions);
         updatedRecipe.duration = (duration || updatedRecipe.duration);
         updatedRecipe.difficulty = (difficulty || updatedRecipe.difficulty);
+        updatedRecipe.author = currentUser;
         updatedRecipe.flavorProfiles = (flavorProfiles || updatedRecipe.flavorProfiles);
         updatedRecipe.textures = (textures || updatedRecipe.textures);
 
         await updatedRecipe.save();
-        return res.status(200).json({message : "Recipe updated successfully!", recipe : updatedRecipe});
+        return res.status(200).json({
+            message : "Recipe updated successfully!",
+            recipe : updatedRecipe
+        });
     } catch (err) {
         next(err);
     }
@@ -213,8 +247,10 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
 // Delete all recipes
 router.delete("/api/v1/recipes", async function (req, res, next) {
     try {
+        // For future implementation: Add admin role
+        // Only the admin is allowed to delete all recipes
         await Recipe.deleteMany();
-        return res.status(200).json({message : "Collection deleted!"});
+        return res.status(200).json({message : "Collection of all recipes deleted!"});
     } catch (err) {
         next(err);
     } 
@@ -222,15 +258,25 @@ router.delete("/api/v1/recipes", async function (req, res, next) {
 
 // Delete specific recipe by ID
 router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
-    const recipeId = req.params.recipeId;
-    if (isNaN(recipeId)) {
-        return res.status(400).json({error : "ID must be a number!"})
-    }
-
     try {
+        const recipeId = req.params.recipeId;
+        if (isNaN(recipeId)) {
+            return res.status(400).json({error : "ID must be a number!"});
+        }
+
         const deletedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const currentUser = req.session.currentUser;
+
         if (!deletedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"})
+            return res.status(404).json({error : "No recipe found with that ID!"});
+        }
+
+        if (!currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        if (String(currentUser.toLowerCase().trim()) !== deletedRecipe.author) {
+            return res.status(403).json({error: "Incorrect user!"});
         }
 
         await Recipe.deleteOne({_recipeId : recipeId}).exec();

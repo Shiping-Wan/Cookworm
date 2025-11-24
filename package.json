@@ -6,8 +6,12 @@
   "scripts": {
     "postinstall": "npm install --prefix server && npm install --prefix client && npm run build --prefix client"
   },
-  "engines" : {
-    "npm" : "11.x",
+  "engines": {
+    "npm": "11.x",
     "node": "22.x"
+  },
+  "dependencies": {
+    "express-session": "^1.18.2",
+    "newman": "^6.2.1"
   }
 }
