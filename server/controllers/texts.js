@@ -214,7 +214,7 @@ router.delete("/api/v1/texts", async function (req, res, next) {
         // Only the admin is allowed to delete all texts
         
         await Text.deleteMany();
-        return res.status(200).json({message : "Collection deleted!"});
+        return res.status(200).json({message : "Collection of all texts deleted!"});
     } catch (err) {
         next(err);
     } 

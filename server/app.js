@@ -1,10 +1,11 @@
-var express = require('express');
-var mongoose = require('mongoose');
-var morgan = require('morgan');
-var path = require('path');
-var cors = require('cors');
-var history = require('connect-history-api-fallback');
-var session = require('express-session');
+const express = require('express');
+const mongoose = require('mongoose');
+const morgan = require('morgan');
+const path = require('path');
+const cors = require('cors');
+const history = require('connect-history-api-fallback');
+const session = require('express-session');
+require("dotenv").config();
 
 const textsController = require("./controllers/texts");
 const recipesController = require("./controllers/recipes");
@@ -33,8 +34,8 @@ var app = express();
 app.use(session({
     name : "sessionID",
     secret : secret,
-    resave : false, // Makes that the session is not saved when not modified
-    saveUninitialized : true, // Ensures that "unititialized" (= new but not modified) session is saved
+    resave : false, // Ensures that the session is not saved when it has not been modified
+    saveUninitialized : true, // Ensures that "unititialized" (= new but not modified) session is not saved
     cookie : {
         httpOnly : true,
         maxAge : MAX_AGE // The max duration until expiry is 1 hour long

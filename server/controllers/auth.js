@@ -244,7 +244,7 @@ router.delete('/api/v1/users/:email', async function(req, res, next) {
         const user = await User.findOne({ email : email }).exec();
 
         if (!user) {
-            return res.status(404).json({ error : 'User not found' });
+            return res.status(404).json({ error : 'User not found!' });
         }
 
         if (!req.session.currentUser) {

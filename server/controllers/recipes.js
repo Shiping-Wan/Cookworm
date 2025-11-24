@@ -235,7 +235,7 @@ router.delete("/api/v1/recipes", async function (req, res, next) {
         // Only the admin is allowed to delete all recipes
 
         await Recipe.deleteMany();
-        return res.status(200).json({message : "Collection deleted!"});
+        return res.status(200).json({message : "Collection of all recipes deleted!"});
     } catch (err) {
         next(err);
     } 
