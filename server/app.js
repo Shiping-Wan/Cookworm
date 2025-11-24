@@ -33,7 +33,7 @@ var app = express();
 // Set up express session
 app.use(session({
     name : "sessionID",
-    secret : secret,
+    secret : secret || "",
     resave : false, // Ensures that the session is not saved when it has not been modified
     saveUninitialized : true, // Ensures that "unititialized" (= new but not modified) session is not saved
     cookie : {
