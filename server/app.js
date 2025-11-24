@@ -61,8 +61,8 @@ const env = app.get("env");
 app.use(function(err, req, res, next) {
     console.error(err.stack);
     const err_res = {
-        "message": err.message,
-        "error": {}
+        message : err.message,
+        error : {}
     };
     if (env === "development") {
         // Return sensitive stack trace only in dev mode
