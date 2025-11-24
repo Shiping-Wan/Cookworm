@@ -40,14 +40,15 @@ router.get("/api/v1/texts/:textId", async function(req, res, next) {
 // Post new text
 router.post("/api/v1/texts", async function(req, res, next) {
     try {
-        if (!req.session.currentUser) {
-            return res.status(401).json({error : "User is not logged in!"});
-        }
-
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
         const flavorProfiles = req.body.flavorProfiles;
-        const textures =  req.body.textures; 
+        const textures =  req.body.textures;
+        const author = req.session.currentUser;
+
+        if (!author) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
 
         if (!textTitle) {
             return res.status(400).json({error : "Missing the title of the text!"});
@@ -66,21 +67,23 @@ router.post("/api/v1/texts", async function(req, res, next) {
         }
 
         const wordCount = textBody.split(" ").length;
-        const author = req.session.currentUser;
 
         const newText = new Text({
-            "textTitle" : textTitle,
-            "textBody" : textBody,
-            "textLength" : wordCount,
-            "releaseDate" : req.body.releaseDate,
-            "author" : author,
-            "flavorProfiles" : flavorProfiles,
-            "textures" : textures
+            textTitle : textTitle,
+            textBody : textBody,
+            textLength : wordCount,
+            releaseDate : req.body.releaseDate,
+            author : author,
+            flavorProfiles : flavorProfiles,
+            textures : textures
         }); 
         await newText.save()
 
         // HTTP status code: 201 Created
-        return res.status(201).json({message : "Literature created successfully!", text : newText});
+        return res.status(201).json({
+            message : "Literature created successfully!",
+            text : newText
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -99,13 +102,13 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         const textTitle = req.body.textTitle;
         const textBody = req.body.textBody;
         const flavorProfiles = req.body.flavorProfiles;
-        const textures =  req.body.textures; 
+        const textures =  req.body.textures;
+        const currentUser = req.session.currentUser;
 
         const updatedText = await Text.findOne({_textId : textId}).exec();
-        const currentUser = req.session.currentUser
 
         if (!updatedText) {
-            return res.status(404).json({error: "No literature found with that ID!"});
+            return res.status(404).json({error : "No literature found with that ID!"});
         }
 
         if (!currentUser) {
@@ -139,12 +142,15 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textBody = textBody;
         updatedText.textLength = wordCount;
         updatedText.releaseDate = req.body.releaseDate;
-        updatedText.author = req.session.currentUser;
+        updatedText.author = currentUser;
         updatedText.flavorProfiles = flavorProfiles;
         updatedText.textures = textures;
 
         await updatedText.save();
-        return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
+        return res.status(200).json({
+            message : "Literature updated successfully!",
+            text : updatedText
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -165,12 +171,12 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         const releaseDate = req.body.releaseDate;
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures;
-
-        const updatedText = await Text.findOne({_textId : textId}).exec();
         const currentUser = req.session.currentUser;
 
+        const updatedText = await Text.findOne({_textId : textId}).exec();
+
         if (!updatedText) {
-            return res.status(404).json({error: "No literature found with that ID!"});
+            return res.status(404).json({error : "No literature found with that ID!"});
         }
 
         if (!currentUser) {
@@ -200,7 +206,10 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textures = (textures || updatedText.textures);
 
         await updatedText.save();
-        return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
+        return res.status(200).json({
+            message : "Literature updated successfully!",
+            text : updatedText
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -232,17 +241,18 @@ router.delete("/api/v1/texts/:textId", async function (req, res, next) {
 
     try {
         const deletedText = await Text.findOne({_textId : textId}).exec();
+        const currentUser = req.session.currentUser;
 
         if (!deletedText) {
-            return res.status(404).json({error: "No literature found with that ID!"});
+            return res.status(404).json({error : "No literature found with that ID!"});
         }
 
-        if (!req.session.currentUser) {
+        if (!currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== deletedText.author) {
-            return res.status(403).json({error: "Incorrect user!"});
+        if (String(currentUser.toLowerCase().trim()) !== deletedText.author) {
+            return res.status(403).json({error : "Incorrect user!"});
         }
 
         await Text.deleteOne({_textId : textId}).exec();

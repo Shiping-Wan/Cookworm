@@ -29,7 +29,10 @@ router.get("/api/v1/flavors/:flavor", async function(req, res, next) {
             return res.status(404).json({error : "No flavor found by that name!"});
         }
 
-        return res.status(200).json({message : "Flavor profile found successfully!", flavorFound : flavorFound});
+        return res.status(200).json({
+            message : "Flavor profile found successfully!",
+            flavorFound : flavorFound
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -42,23 +45,25 @@ router.post("/api/v1/flavors", async function(req, res, next) {
     try {
         // For future implementation: Add admin role
         // Only the admin is allowed to post a new flavor profile
+
+        const flavor = req.body.flavor;
+
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
-
-        const flavor = req.body.flavor;
 
         if (!flavor) {
             return res.status(400).json({error : "Missing the flavor tag!"});
         }
 
-        const newFlavor = new Flavor({
-            "flavor" : flavor,
-        }); 
+        const newFlavor = new Flavor({ flavor : flavor }); 
         await newFlavor.save();
 
         // HTTP status code: 201 Created
-        return res.status(201).json({message : "Flavor profile created successfully!", flavor : newFlavor});
+        return res.status(201).json({
+            message : "Flavor profile created successfully!",
+            flavor : newFlavor
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -71,6 +76,7 @@ router.delete("/api/v1/flavors", async function (req, res, next) {
     try {
         // For future implementation: Add admin role
         // Only the admin is allowed to delete all flavor profiles
+
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
@@ -92,13 +98,15 @@ router.delete("/api/v1/flavors/:flavor", async function (req, res, next) {
     }
 
     try {
-        const deletedFlavor = await Flavor.findOne({_flavor : flavor}).exec();
-        if (!deletedFlavor) {
-            return res.status(404).json({error: "No flavor profile found by that name!"});
-        }
-
         // For future implementation: Add admin role
         // Only the admin is allowed to delete a flavor profile
+
+        const deletedFlavor = await Flavor.findOne({_flavor : flavor}).exec();
+
+        if (!deletedFlavor) {
+            return res.status(404).json({error : "No flavor profile found by that name!"});
+        }
+        
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }

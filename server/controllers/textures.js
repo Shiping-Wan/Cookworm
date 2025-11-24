@@ -29,7 +29,10 @@ router.get("/api/v1/textures/:texture", async function(req, res, next) {
             return res.status(404).json({error : "No texture found by that name!"});
         }
 
-        return res.status(200).json({message : "Texture found successfully!", textureFound : textureFound});
+        return res.status(200).json({
+            message : "Texture found successfully!",
+            textureFound : textureFound
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -42,23 +45,25 @@ router.post("/api/v1/textures", async function(req, res, next) {
     try {
         // For future implementation: Add admin role
         // Only the admin is allowed to post a new texture
+
+        const texture = req.body.texture;
+
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
-
-        const texture = req.body.texture;
 
         if (!texture) {
             return res.status(400).json({error : "Missing the texture name!"});
         }
 
-        const newTexture = new Texture({
-            "texture" : texture,
-        }); 
+        const newTexture = new Texture({ texture : texture }); 
         await newTexture.save();
 
         // HTTP status code: 201 Created
-        return res.status(201).json({message : "Texture created successfully!", texture : newTexture});
+        return res.status(201).json({
+            message : "Texture created successfully!",
+            texture : newTexture
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -71,6 +76,7 @@ router.delete("/api/v1/textures", async function (req, res, next) {
     try {
         // For future implementation: Add admin role
         // Only the admin is allowed to delete all textures
+
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
@@ -93,12 +99,14 @@ router.delete("/api/v1/textures/:texture", async function (req, res, next) {
 
     try {
         const deletedTexture = await Texture.findOne({_texture : texture}).exec();
-        if (!deletedTexture) {
-            return res.status(404).json({error: "No texture found by that name!"});
-        }
 
         // For future implementation: Add admin role
         // Only the admin is allowed to delete a texture
+
+        if (!deletedTexture) {
+            return res.status(404).json({error : "No texture found by that name!"});
+        }
+
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }

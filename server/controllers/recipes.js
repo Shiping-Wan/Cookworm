@@ -29,7 +29,10 @@ router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
             return res.status(404).json({error : "No recipe found with that ID!"});
         }
 
-        return res.status(200).json({message : "Recipe found successfully!", recipe : recipe});
+        return res.status(200).json({
+            message : "Recipe found successfully!",
+            recipe : recipe
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -40,16 +43,17 @@ router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
 // Post new recipe
 router.post("/api/v1/recipes", async function(req, res, next) {
     try {
-        if (!req.session.currentUser) {
-            return res.status(401).json({error : "User is not logged in!"});
-        }
-
         const recipeTitle = req.body.recipeTitle;
         const ingredients = req.body.ingredients;
         const instructions = req.body.instructions;
         const duration = req.body.duration;
         const flavorProfiles = req.body.flavorProfiles;
-        const textures =  req.body.textures; 
+        const textures =  req.body.textures;
+        const author = req.session.currentUser;
+
+        if (!author) {
+            return res.status(401).json({error : "User is not logged in!"});
+        } 
 
         if (!recipeTitle) {
             return res.status(400).json({error : "Missing the title of the recipe!"});
@@ -76,19 +80,22 @@ router.post("/api/v1/recipes", async function(req, res, next) {
         }
 
         const newRecipe = new Recipe({
-            "recipeTitle" : recipeTitle,
-            "ingredients" : ingredients,
-            "instructions" : instructions,
-            "duration" : duration,
-            "difficulty" : req.body.difficulty,
-            "author" : req.session.currentUser,
-            "flavorProfiles" : flavorProfiles,
-            "textures" : textures
+            recipeTitle : recipeTitle,
+            ingredients : ingredients,
+            instructions : instructions,
+            duration : duration,
+            difficulty : req.body.difficulty,
+            author : author,
+            flavorProfiles : flavorProfiles,
+            textures : textures
         }); 
         await newRecipe.save();
 
         // HTTP status code: 201 Created
-        return res.status(201).json({message : "Recipe created successfully!", recipe : newRecipe});
+        return res.status(201).json({
+            message : "Recipe created successfully!",
+            recipe : newRecipe
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -96,7 +103,7 @@ router.post("/api/v1/recipes", async function(req, res, next) {
     }
 });
 
-// Put recipe by ID (replace everything)
+// Put recipe by ID (replace everything that can be replaced)
 router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
     const recipeId = req.params.recipeId;
     if (isNaN(recipeId)) {
@@ -115,7 +122,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         const currentUser = req.session.currentUser;
 
         if (!updatedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"});
+            return res.status(404).json({error : "No recipe found with that ID!"});
         }
 
         if (!currentUser) {
@@ -123,7 +130,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         }
 
         if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
-            return res.status(403).json({error: "Incorrect user!"});
+            return res.status(403).json({error : "Incorrect user!"});
         }
 
         if (!recipeTitle) {
@@ -160,7 +167,10 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.textures = textures;
 
         await updatedRecipe.save();
-        return res.status(200).json({message : "Recipe updated successfully!", recipe : updatedRecipe});
+        return res.status(200).json({
+            message : "Recipe updated successfully!",
+            recipe : updatedRecipe
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -183,19 +193,20 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         const difficulty = req.body.difficulty;
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures;
+        const currentUser = req.session.currentUser;
 
         const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
 
         if (!updatedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"});
+            return res.status(404).json({error : "No recipe found with that ID!"});
         }
 
-        if (!req.session.currentUser) {
+        if (!currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== updatedRecipe.author) {
-            return res.status(403).json({error: "Incorrect user!"});
+        if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
+            return res.status(403).json({error : "Incorrect user!"});
         }
 
         if (!recipeTitle && !ingredients && !instructions && !duration && !difficulty && !flavorProfiles && !textures) {
@@ -211,12 +222,15 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.instructions = (instructions || updatedRecipe.instructions);
         updatedRecipe.duration = (duration || updatedRecipe.duration);
         updatedRecipe.difficulty = (difficulty || updatedRecipe.difficulty);
-        updatedRecipe.author = req.session.currentUser;
+        updatedRecipe.author = currentUser;
         updatedRecipe.flavorProfiles = (flavorProfiles || updatedRecipe.flavorProfiles);
         updatedRecipe.textures = (textures || updatedRecipe.textures);
 
         await updatedRecipe.save();
-        return res.status(200).json({message : "Recipe updated successfully!", recipe : updatedRecipe});
+        return res.status(200).json({
+            message : "Recipe updated successfully!",
+            recipe : updatedRecipe
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -248,15 +262,17 @@ router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
 
     try {
         const deletedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const currentUser = req.session.currentUser;
+
         if (!deletedRecipe) {
-            return res.status(404).json({error: "No recipe found with that ID!"});
+            return res.status(404).json({error : "No recipe found with that ID!"});
         }
 
-        if (!req.session.currentUser) {
+        if (!currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== deletedRecipe.author) {
+        if (String(currentUser.toLowerCase().trim()) !== deletedRecipe.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
