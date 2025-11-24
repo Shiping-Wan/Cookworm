@@ -4,7 +4,7 @@ const Schema = mongoose.Schema;
 
 const textSchema = new Schema({
     "_textId" : {type: Number},
-    "textTitle" : { type: String, required: true},
+    "textTitle" : {type: String, required: true},
     "textBody" : {type: String, required: true},
     "textLength" : {type: Number},
     "releaseDate" : {type: Date, default: Date.now()},
