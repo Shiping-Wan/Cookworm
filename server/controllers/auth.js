@@ -52,15 +52,16 @@ router.post('/api/v1/users', async function(req, res, next) {
         const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
         const newUser = new User({
-            email: email,
-            password: hashedPassword,
-            username: username });
+            email : email,
+            password : hashedPassword,
+            username : username
+        });
         await newUser.save();
 
         // HTTP status code: 201 Created
         return res.status(201).json({
             message : 'User account registered',
-            email: email
+            email : email
         });
     } catch (err) {
         console.log(err.message);
@@ -105,13 +106,14 @@ router.post('/api/v1/users/login', async function(req, res, next) {
             return res.status(401).json({ error : 'Invalid credentials' });
         }
 
-        req.currentUser = user;
         // Updating session of user to register/save the now logged in state
-        req.session.currentUser = {
-            "currentUser": email,
-        }
+        req.session.currentUser = email;
 
-        return res.status(200).json({ message : 'Successfully logged in' });
+        return res.status(200).json({
+            message : 'Successfully logged in',
+            email : email
+        });
+
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);
@@ -145,16 +147,17 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
         const username = req.body.username;
 
         const updatedUser = await User.findOne({ email }).exec();
+        const currentUser = req.session.currentUser;
 
         if (!updatedUser) {
             return res.status(404).json({ error : 'User not found' });
         }
 
-        if (!req.session.currentUser) {
+        if (!currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== email) {
+        if (String(currentUser.toLowerCase().trim()) !== email) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
@@ -171,13 +174,16 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
         }
 
         const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
-        updatedUser.email = req.session.currentUser;
+        updatedUser.email = currentUser;
         updatedUser.password = hashedPassword;
         updatedUser.username = username;
 
         await updatedUser.save();
 
-        return res.status(200).json({ message : 'User information updated successfully' });
+        return res.status(200).json({
+            message : 'User information updated successfully',
+            author : updatedUser.email
+        });
     } catch (err) {
         console.log(err.message);
         console.log(err.stack);

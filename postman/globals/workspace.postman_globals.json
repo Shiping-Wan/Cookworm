@@ -1,0 +1,16 @@
+{
+  "id": "a09e8b6c-8947-44b7-ba6f-e348f4dfc316",
+  "name": "Globals",
+  "values": [
+    {
+      "key": "testText",
+      "value": "",
+      "enabled": true,
+      "type": "any",
+      "description": ""
+    }
+  ],
+  "_postman_variable_scope": "globals",
+  "_postman_exported_at": "2025-11-24T13:27:54.445Z",
+  "_postman_exported_using": "Postman/11.0.0"
+}

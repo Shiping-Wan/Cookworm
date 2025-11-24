@@ -3,8 +3,8 @@
 		"_postman_id": "529345bb-6a51-45db-b940-c0c1085c66db",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "50012783",
-		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50012783"
+		"_exporter_id": "50050601",
+		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50050601"
 	},
 	"item": [
 		{
@@ -30,9 +30,7 @@
 									"",
 									"pm.test(\"Email in response matches email in request\", function () {",
 									"    pm.expect(response.email).to.eql(requestBody.email);",
-									"});",
-									"",
-									"pm.globals.set(\"testEmail\", response.email);"
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -346,9 +344,9 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Response has correct message\", function () {",
+									"    pm.environment.set(\"currentUser\", response.email);",
 									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in\");",
-									"});",
-									""
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -356,6 +354,9 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
 					"request": {
 						"method": "POST",
 						"header": [
@@ -567,7 +568,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/example1@gmail.com",
 							"host": [
 								"{{host}}"
 							],
@@ -575,7 +576,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"example1@gmail.com"
 							],
 							"query": [
 								{
@@ -646,10 +647,15 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
+									"",
+									"pm.test(\"Author is logged in and correct\", function () {",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");",
+									"    pm.expect(response.author).to.eql(expectedAuthor);",
+									"});",
+									"",
 									"pm.test(\"Response has correct message\", function () {",
 									"    pm.expect(response).to.have.property(\"message\", \"User information updated successfully\");",
-									"});",
-									""
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -657,6 +663,9 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
 					"request": {
 						"method": "PUT",
 						"header": [
@@ -671,7 +680,7 @@
 							"raw": "{\n    \"password\" : \"put-new-password\",\n    \"username\" : \"put-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -679,7 +688,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -822,7 +831,7 @@
 							"raw": "{\n    \"username\" : \"put-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -830,7 +839,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -872,7 +881,7 @@
 							"raw": "{\n    \"password\" : \"short\",\n    \"username\" : \"put-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -880,7 +889,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -922,7 +931,7 @@
 							"raw": "{\n    \"password\" : \"put-new-password\",\n    \"username\" : \"putting-a-very-long-username\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -930,7 +939,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -973,7 +982,7 @@
 							"raw": "{\n    \"password\" : \"patch-new-password\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -981,7 +990,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1075,7 +1084,7 @@
 							"raw": "{\n    \"username\" : \"patch-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1083,7 +1092,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1121,7 +1130,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1129,7 +1138,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1222,7 +1231,7 @@
 							"raw": "{\n    \"password\" : \"short\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1230,7 +1239,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1272,7 +1281,7 @@
 							"raw": "{\n    \"username\" : \"patching-a-very-long-username\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1280,7 +1289,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1382,7 +1391,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1390,7 +1399,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1437,7 +1446,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1445,7 +1454,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1484,7 +1493,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"password\" : \"patch-new-password\"\n}",
+							"raw": "{\n    \"email\" : \"example1@gmail.com\",\n    \"password\" : \"patch-new-password\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1492,7 +1501,7 @@
 							}
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1500,7 +1509,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1584,16 +1593,17 @@
 									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.text.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(requestBody.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
-									"    pm.expect(response.text.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+									"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Texture tags are correct\", function () {\r",
-									"    pm.expect(response.text.textures).to.eql(requestBody.textures);\r",
+									"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1602,7 +1612,13 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -1613,7 +1629,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1667,7 +1683,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textBody\" : \"Sadly this text was too poor to afford a title.\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"salty\"],\r\n    \"textures\" : [\"crunchy\", \"chewy\"]\r\n}",
+							"raw": "{\r\n    \"textBody\" : \"Sadly this text was too poor to afford a title.\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"salty\"],\r\n    \"textures\" : [\"crunchy\", \"chewy\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1721,7 +1737,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"The empty story\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"tasteless\"],\r\n    \"textures\" : [\"textureless\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"The empty story\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"tasteless\"],\r\n    \"textures\" : [\"textureless\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1743,19 +1759,19 @@
 					"response": []
 				},
 				{
-					"name": "400 Missing author",
+					"name": "401 User not logged in",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
 									"});\r",
 									"\r",
 									"const response = pm.response.json();\r",
 									"pm.test(\"Error message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing the author of the text!\");\r",
+									"    pm.expect(response).to.have.property(\"error\", \"User is not logged in!\");\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1829,7 +1845,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"The flavorless tale\",\r\n    \"textBody\": \"It tastes kind of bland, doesnt it? - Said Margaret as she enjoyed her morning cup of books.\",\r\n    \"author\": \"{{testEmail}}\",\r\n    \"textures\" : [\"liquid\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"The flavorless tale\",\r\n    \"textBody\": \"It tastes kind of bland, doesnt it? - Said Margaret as she enjoyed her morning cup of books.\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"textures\" : [\"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1883,7 +1899,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"The textureless tale\",\r\n    \"textBody\": \"Life is like a box of chocolates, sometimes you accidentally leave the box empty because you forgot you already ate all the chocolates.\",\r\n    \"author\": \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"The textureless tale\",\r\n    \"textBody\": \"Life is like a box of chocolates, sometimes you accidentally leave the box empty because you forgot you already ate all the chocolates.\",\r\n    \"author\": \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2107,8 +2123,9 @@
 									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.text.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(requestBody.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
@@ -2136,7 +2153,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2186,7 +2203,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/9999999999",
@@ -2236,7 +2253,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/not-real-text",
@@ -2286,7 +2303,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2336,7 +2353,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2386,7 +2403,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2436,7 +2453,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2546,7 +2563,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/9999999999",
@@ -2596,7 +2613,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/not-real-text",
@@ -2879,8 +2896,9 @@
 									"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.recipe.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(requestBody.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
@@ -2908,7 +2926,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles\",\r\n    \"ingredients\" : [\"1 pack - Instant noodles\", \"350ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 3 minutes.\",\r\n    \"duration\" : 3,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles\",\r\n    \"ingredients\" : [\"1 pack - Instant noodles\", \"350ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 3 minutes.\",\r\n    \"duration\" : 3,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2962,7 +2980,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
+							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3016,7 +3034,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" :[\"air\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" :[\"air\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3070,7 +3088,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3124,7 +3142,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3146,19 +3164,19 @@
 					"response": []
 				},
 				{
-					"name": "400 Missing author",
+					"name": "401 User not logged in",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
+									"pm.test(\"Status code is 401\", function () {\r",
+									"    pm.response.to.have.status(401);\r",
 									"});\r",
 									"\r",
 									"const response = pm.response.json();\r",
 									"pm.test(\"Error message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing the author of the recipe!\");\r",
+									"    pm.expect(response).to.have.property(\"error\", \"User is not logged in!\");\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -3232,7 +3250,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3286,7 +3304,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3514,8 +3532,9 @@
 									"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.recipe.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(requestBody.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
@@ -3543,7 +3562,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" :[\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" :[\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3598,7 +3617,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3653,7 +3672,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3708,7 +3727,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
+							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3763,7 +3782,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" : [\"air\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" : [\"air\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3818,7 +3837,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3873,7 +3892,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3928,7 +3947,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3983,7 +4002,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"author\" : \"example1@gmail.com\",\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -4450,141 +4469,6 @@
 					"response": []
 				}
 			]
-		},
-		{
-			
-			"name": "flavors",
-			"item": [
-				{
-					"name": "200 Get flavor profile by name",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Success message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"Flavor profile found successfully!\");",
-									"});",
-									""
-								],
-								"type": "flavor/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "flavor"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"flavor\" : \"salty\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/flavors",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"flavors"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Get all flavor profiles",
-					"event": [
-						{
-							"listen": "flavor",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Response has correct property\", function () {\r",
-									"    pm.expect(response).to.have.property(\"texts\");\r",
-									"});",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/flavors",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"flavors"
-							]
-						}
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "GET /api",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							""
-						],
-						"type": "text/javascript"
-					}
-				}
-			],
-			"request": {
-				"method": "GET",
-				"header": [
-					{
-						"key": "Accept",
-						"value": "application/json",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "{{host}}/api",
-					"host": [
-						"{{host}}"
-					],
-					"path": [
-						"api"
-					]
-				}
-			},
-			"response": []
 		}
 	],
 	"event": [

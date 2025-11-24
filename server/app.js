@@ -9,7 +9,7 @@ var session = require('express-session');
 const textsController = require("./controllers/texts");
 const recipesController = require("./controllers/recipes");
 const flavorsController = require("./controllers/flavors");
-const textureController = require("./controllers/textures");
+const texturesController = require("./controllers/textures");
 const authController = require('./controllers/auth');
 
 // Variables
@@ -28,15 +28,15 @@ mongoose.connect(mongoURI).catch(function(err) {
 
 // Create Express app
 var app = express();
-// Use sessions
+// Set up express session
 app.use(session({
-    name: "sessionID",
-    secret: "super_secret",
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        httpOnly: true,
-        maxAge: MAX_AGE
+    name : "sessionID",
+    secret : "super_secret",
+    resave : false,
+    saveUninitialized : false,
+    cookie : {
+        httpOnly : true,
+        maxAge : MAX_AGE // The max duration until expiry is 1 hour long
     }
 }));
 // Parse requests of content-type 'application/json'
@@ -56,7 +56,7 @@ app.get('/api', function(req, res) {
 app.use(textsController);
 app.use(recipesController);
 app.use(flavorsController);
-app.use(textureController);
+app.use(texturesController);
 app.use(authController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)

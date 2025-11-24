@@ -112,16 +112,17 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         const textures =  req.body.textures;
 
         const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const currentUser = req.session.currentUser;
 
         if (!updatedRecipe) {
-            return res.status(404).json({error: "No literature found with that ID!"});
+            return res.status(404).json({error: "No recipe found with that ID!"});
         }
 
-        if (!req.session.currentUser) {
+        if (!currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== updatedRecipe.author) {
+        if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
@@ -154,7 +155,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         updatedRecipe.instructions = instructions;
         updatedRecipe.duration = duration;
         updatedRecipe.difficulty = req.body.difficulty;
-        updatedRecipe.author = req.session.currentUser;
+        updatedRecipe.author = currentUser;
         updatedRecipe.flavorProfiles = flavorProfiles;
         updatedRecipe.textures = textures;
 
@@ -255,7 +256,7 @@ router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== deletedText.author) {
+        if (req.session.currentUser !== deletedRecipe.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 

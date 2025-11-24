@@ -102,16 +102,17 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         const textures =  req.body.textures; 
 
         const updatedText = await Text.findOne({_textId : textId}).exec();
+        const currentUser = req.session.currentUser
 
         if (!updatedText) {
             return res.status(404).json({error: "No literature found with that ID!"});
         }
 
-        if (!req.session.currentUser) {
+        if (!currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== updatedText.author) {
+        if (String(currentUser.toLowerCase().trim()) !== updatedText.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
@@ -166,20 +167,21 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         const textures =  req.body.textures;
 
         const updatedText = await Text.findOne({_textId : textId}).exec();
+        const currentUser = req.session.currentUser;
 
         if (!updatedText) {
             return res.status(404).json({error: "No literature found with that ID!"});
         }
 
-        if (!req.session.currentUser) {
+        if (!currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== updatedText.author) {
+        if (String(currentUser.toLowerCase().trim()) !== updatedText.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
-        if (!textTitle && !textBody && !releaseDate && !flavorProfiles && !s) {
+        if (!textTitle && !textBody && !releaseDate && !flavorProfiles && !textures) {
             return res.status(400).json({error : "No data provided!"});
         }
 
@@ -193,7 +195,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         updatedText.textBody = (textBody || updatedText.textBody);
         updatedText.textLength = wordCount;
         updatedText.releaseDate = (releaseDate || updatedText.releaseDate);
-        updatedText.author = req.session.currentUser;
+        updatedText.author = currentUser;
         updatedText.flavorProfiles = (flavorProfiles || updatedText.flavorProfiles);
         updatedText.textures = (textures || updatedText.textures);
 
