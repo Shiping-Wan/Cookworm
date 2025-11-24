@@ -18,10 +18,6 @@ router.get("/api/v1/textures", async function(req, res, next) {
 // Get specific texture by name
 router.get("/api/v1/textures/:texture", async function(req, res, next) {
     const texture = req.params.texture;
-    if (typeof texture != String) {
-        // HTTP status code: 400 Malformed request syntax
-        return res.status(400).json({error : "The texture must be a string!"});
-    }
     
     try {
         var textureFound = await Texture.findOne({_texture : texture}).exec();
@@ -93,9 +89,6 @@ router.delete("/api/v1/textures", async function (req, res, next) {
 // Delete specific texture by name
 router.delete("/api/v1/textures/:texture", async function (req, res, next) {
     const texture = req.params.texture;
-    if (typeof texture != String) {
-        return res.status(400).json({error : "Texture must be a string!"});
-    }
 
     try {
         const deletedTexture = await Texture.findOne({_texture : texture}).exec();

@@ -73,8 +73,11 @@ router.post('/api/v1/users', async function(req, res, next) {
 // Endpoint for delete all users
 router.delete('/api/v1/users', async function(req, res, next) {
     try {
-        // For the future, add admin access to this endpoint, because it will not make sense for a user to have the
+        // For the future: Add admin access to this endpoint, because it will not make sense for a user to have the
         // absolute power to delete all users' accounts
+
+        // For future: Delete all sessions of the user accounts (that are currently active) this will delete
+
         await User.deleteMany({}).exec();
         return res.status(200).json({ message: 'All users deleted' });
     } catch (err) {
@@ -271,6 +274,13 @@ router.delete('/api/v1/users/:email', async function(req, res, next) {
         }
 
         await User.deleteOne({email}).exec();
+        // Deletes the user's current session
+        req.session.destroy( function(err) {
+            if (err) {
+                return res.status(500).json({error : "Session could not be destroyed!"});
+            };
+            res.clearCookie(req.sessionID);
+    });
 
         return res.status(200).json({ message : 'User deleted' });
     } catch (err) {

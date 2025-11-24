@@ -18,10 +18,6 @@ router.get("/api/v1/flavors", async function(req, res, next) {
 // Get specific flavor by name
 router.get("/api/v1/flavors/:flavor", async function(req, res, next) {
     const flavor = req.params.flavor;
-    if (typeof flavor !== "string") {
-        // HTTP status code: 400 Malformed request syntax
-        return res.status(400).json({error : "The flavor must be a string!"});
-    }
     
     try {
         var flavorFound = await Flavor.findOne({_flavor : flavor}).exec();
@@ -93,9 +89,6 @@ router.delete("/api/v1/flavors", async function (req, res, next) {
 // Delete specific flavor by name
 router.delete("/api/v1/flavors/:flavor", async function (req, res, next) {
     const flavor = req.params.flavor;
-    if (typeof flavor != String) {
-        return res.status(400).json({error : "Flavor must be a string!"});
-    }
 
     try {
         // For future implementation: Add admin role
