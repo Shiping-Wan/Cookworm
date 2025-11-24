@@ -9,8 +9,6 @@ router.get("/api/v1/flavors", async function(req, res, next) {
         const flavors = await Flavor.find();
         return res.status(200).json({flavors : flavors});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -19,7 +17,7 @@ router.get("/api/v1/flavors", async function(req, res, next) {
 router.get("/api/v1/flavors/:flavor", async function(req, res, next) {  
     try {
         const flavor = req.params.flavor.toLowerCase().trim();
-        var flavorFound = await Flavor.findOne({ flavor : flavor }).exec();
+        const flavorFound = await Flavor.findOne({ flavor : flavor }).exec();
 
         if (!flavorFound) {
             return res.status(404).json({error : "No flavor profile found by that name!"});
@@ -27,11 +25,9 @@ router.get("/api/v1/flavors/:flavor", async function(req, res, next) {
 
         return res.status(200).json({
             message : "Flavor profile found successfully!",
-            flavor : flavorFound.flavor
+            flavor : flavorFound.flavor // 'foundFlavor = "flavor" : "sweet"' [=> a key-value pair]
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -68,11 +64,9 @@ router.post("/api/v1/flavors", async function(req, res, next) {
         // HTTP status code: 201 Created
         return res.status(201).json({
             message : "Flavor profile created successfully!",
-            flavor : newFlavor.flavor
+            flavor : newFlavor.flavor // 'newFlavor = "flavor" : "sweet"' [=> a key-value pair]
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -88,10 +82,8 @@ router.delete("/api/v1/flavors", async function (req, res, next) {
         }
 
         await Flavor.deleteMany();
-        return res.status(200).json({message : "Collection deleted!"});
+        return res.status(200).json({message : "Collection of all flavor profiles deleted!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });
@@ -116,8 +108,6 @@ router.delete("/api/v1/flavors/:flavor", async function (req, res, next) {
         await Flavor.deleteOne({ flavor : flavor }).exec();
         return res.status(200).json({message : "Flavor profile deleted successfully!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });

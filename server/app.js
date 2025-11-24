@@ -15,6 +15,7 @@ const authController = require('./controllers/auth');
 // Variables
 const mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';
 const port = process.env.PORT || 3000;
+const secret = process.env.SESSION_SECRET;
 const MAX_AGE = 1000 * 60 * 60;  // in milliseconds => 1 hour long
 
 // Connect to MongoDB
@@ -31,9 +32,9 @@ var app = express();
 // Set up express session
 app.use(session({
     name : "sessionID",
-    secret : "super_secret",
-    resave : false,
-    saveUninitialized : false,
+    secret : secret,
+    resave : false, // Makes that the session is not saved when not modified
+    saveUninitialized : true, // Ensures that "unititialized" (= new but not modified) session is saved
     cookie : {
         httpOnly : true,
         maxAge : MAX_AGE // The max duration until expiry is 1 hour long

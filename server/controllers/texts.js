@@ -9,8 +9,6 @@ router.get("/api/v1/texts", async function(req, res, next) {
         const texts = await Text.find();
         return res.status(200).json({texts : texts});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -24,15 +22,13 @@ router.get("/api/v1/texts/:textId", async function(req, res, next) {
     }
     
     try {
-        var text = await Text.findOne({_textId : textId}).exec();
+        const text = await Text.findOne({_textId : textId}).exec();
         if (!text) {
             return res.status(404).json({error : "No literature found with that ID!"});
         }
 
         return res.status(200).json({message : "Literature found successfully!", text : text});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -85,8 +81,6 @@ router.post("/api/v1/texts", async function(req, res, next) {
             text : newText
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -152,8 +146,6 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
             text : updatedText
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -211,8 +203,6 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
             text : updatedText
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -226,8 +216,6 @@ router.delete("/api/v1/texts", async function (req, res, next) {
         await Text.deleteMany();
         return res.status(200).json({message : "Collection deleted!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });
@@ -258,8 +246,6 @@ router.delete("/api/v1/texts/:textId", async function (req, res, next) {
         await Text.deleteOne({_textId : textId}).exec();
         return res.status(200).json({message : "Literature deleted successfully!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });

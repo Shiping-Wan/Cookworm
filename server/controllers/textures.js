@@ -9,8 +9,6 @@ router.get("/api/v1/textures", async function(req, res, next) {
         const textures = await Texture.find();
         return res.status(200).json({textures : textures});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -19,7 +17,7 @@ router.get("/api/v1/textures", async function(req, res, next) {
 router.get("/api/v1/textures/:texture", async function(req, res, next) {
     try {
         const texture = req.params.texture.toLowerCase().trim();
-        var textureFound = await Texture.findOne({ texture : texture }).exec();
+        const textureFound = await Texture.findOne({ texture : texture }).exec();
 
         if (!textureFound) {
             return res.status(404).json({error : "No texture found by that name!"});
@@ -27,11 +25,9 @@ router.get("/api/v1/textures/:texture", async function(req, res, next) {
 
         return res.status(200).json({
             message : "Texture found successfully!",
-            texture : texture
+            texture : textureFound.texture // 'textureFound = "texture" : "crunchy"' [=> a key-value pair]
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -68,11 +64,9 @@ router.post("/api/v1/textures", async function(req, res, next) {
         // HTTP status code: 201 Created
         return res.status(201).json({
             message : "Texture created successfully!",
-            texture : newTexture.texture
+            texture : newTexture.texture // 'newTexture = "texture" : "crunchy"' [=> a key-value pair]
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -88,10 +82,8 @@ router.delete("/api/v1/textures", async function (req, res, next) {
         }
 
         await Texture.deleteMany();
-        return res.status(200).json({message : "Collection deleted!"});
+        return res.status(200).json({message : "Collection of all texture tags deleted!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });
@@ -116,8 +108,6 @@ router.delete("/api/v1/textures/:texture", async function (req, res, next) {
         await Texture.deleteOne({ texture : texture }).exec();
         return res.status(200).json({message : "Texture deleted successfully!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });
