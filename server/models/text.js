@@ -16,6 +16,6 @@ const textSchema = new Schema({
 
 // The plugin creates a new collection called counters, which keeps track of all the auto incrementing IDs we create.
 // When a new Recipe gets created the field "_textId" gets referenced and a field called "seq" gets incremented by 1.
-// This seq field has the value that "_textId" recieves.
+// This seq field has the value that "_textId" receives.
 textSchema.plugin(AutoIncrement, { inc_field: "_textId" });
 module.exports = mongoose.model("Text", textSchema);
