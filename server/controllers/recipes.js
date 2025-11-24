@@ -128,6 +128,21 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
         const flavorProfiles = req.body.flavorProfiles;
         const textures =  req.body.textures;
 
+        const updatedRecipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        const currentUser = req.session.currentUser;
+
+        if (!updatedRecipe) {
+            return res.status(404).json({error : "No recipe found with that ID!"});
+        }
+
+        if (!currentUser) {
+            return res.status(401).json({error : "User is not logged in!"});
+        }
+
+        if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
+            return res.status(403).json({error : "Incorrect user!"});
+        }
+
         if (!recipeTitle) {
             return res.status(400).json({error : "Missing the title of the recipe!"});
         }
