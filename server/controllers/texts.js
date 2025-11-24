@@ -23,8 +23,8 @@ router.get("/api/v1/texts", async function(req, res, next) {
             return res.status(200).json({texts : texts});
         }
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
+        // This function sends the error over to the error handler middleware in app.js, 
+        // which makes sure the server doesn't crash and the appropriate status code (default is 500 for a server error) and error message is posted.
         next(err);
     }
 });
@@ -45,8 +45,6 @@ router.get("/api/v1/texts/:textId", async function(req, res, next) {
 
         return res.status(200).json({message : "Literature found successfully!", text : text});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -96,8 +94,6 @@ router.post("/api/v1/texts", async function(req, res, next) {
         // HTTP status code: 201 Created
         return res.status(201).json({message : "Literature created successfully!", text : newText});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -149,8 +145,6 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
         await updatedText.save();
         return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -194,8 +188,6 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
         await updatedText.save();
         return res.status(200).json({message : "Literature updated successfully!", text : updatedText});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -206,8 +198,6 @@ router.delete("/api/v1/texts", async function (req, res, next) {
         await Text.deleteMany();
         return res.status(200).json({message : "Collection deleted!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });
@@ -228,8 +218,6 @@ router.delete("/api/v1/texts/:textId", async function (req, res, next) {
         await Text.deleteOne({_textId : textId}).exec();
         return res.status(200).json({message : "Literature deleted successfully!"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     } 
 });

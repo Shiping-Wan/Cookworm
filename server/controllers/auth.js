@@ -15,8 +15,8 @@ router.get("/api/v1/users", async function (req, res, next) {
         const users = await User.find();
         return res.status(200).json({users : users});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
+        // This function sends the error over to the error handler middleware in app.js, 
+        // which makes sure the server doesn't crash and the appropriate status code (default is 500 for a server error) and error message is posted.
         next(err);
     }
 });
@@ -63,8 +63,6 @@ router.post("/api/v1/users", async function(req, res, next) {
             email: email
         });
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -77,8 +75,6 @@ router.delete("/api/v1/users", async function(req, res, next) {
         await User.deleteMany({}).exec();
         return res.status(200).json({message : "All users deleted"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -107,8 +103,6 @@ router.post("/api/v1/users/login", async function(req, res, next) {
 
         return res.status(200).json({message : "Successfully logged in"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -125,8 +119,6 @@ router.get("/api/v1/users/:email", async function(req, res, next) {
 
         return res.status(200).json({message : "User found with the provided email"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -163,8 +155,6 @@ router.put("/api/v1/users/:email", async function(req, res, next) {
 
         return res.status(200).json({message : "User information updated successfully"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -203,8 +193,6 @@ router.patch("/api/v1/users/:email", async function(req, res, next) {
 
         return res.status(200).json({message : "User information updated successfully"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
@@ -234,8 +222,6 @@ router.delete("/api/v1/users/:email", async function(req, res, next) {
 
         return res.status(200).json({message : "User deleted"});
     } catch (err) {
-        console.log(err.message);
-        console.log(err.stack);
         next(err);
     }
 });
