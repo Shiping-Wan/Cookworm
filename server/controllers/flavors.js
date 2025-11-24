@@ -16,10 +16,9 @@ router.get("/api/v1/flavors", async function(req, res, next) {
 });
 
 // Get specific flavor by name
-router.get("/api/v1/flavors/:flavor", async function(req, res, next) {
-    const flavor = req.params.flavor.toLowerCase().trim();
-    
+router.get("/api/v1/flavors/:flavor", async function(req, res, next) {  
     try {
+        const flavor = req.params.flavor.toLowerCase().trim();
         var flavorFound = await Flavor.findOne({ flavor : flavor }).exec();
 
         if (!flavorFound) {
@@ -43,7 +42,12 @@ router.post("/api/v1/flavors", async function(req, res, next) {
         // For future implementation: Add admin role
         // Only the admin is allowed to post a new flavor profile
 
-        const flavorRequest = req.body.flavor;
+        let flavorRequest = req.body.flavor;
+
+        if (flavorRequest) {
+            flavorRequest = flavorRequest.toLowerCase().trim();
+        }
+
         const existingFlavor = await Flavor.findOne({ flavor : flavorRequest }).exec();
 
         if (!req.session.currentUser) {
@@ -58,7 +62,7 @@ router.post("/api/v1/flavors", async function(req, res, next) {
             return res.status(409).json({error : "Flavor profile already exists!"});
         }
 
-        const newFlavor = new Flavor({ flavor : flavorRequest.toLowerCase().trim() }); 
+        const newFlavor = new Flavor({ flavor : flavorRequest}); 
         await newFlavor.save();
 
         // HTTP status code: 201 Created
@@ -94,12 +98,11 @@ router.delete("/api/v1/flavors", async function (req, res, next) {
 
 // Delete specific flavor by name
 router.delete("/api/v1/flavors/:flavor", async function (req, res, next) {
-    const flavor = req.params.flavor.toLowerCase().trim();
-
     try {
         // For future implementation: Add admin role
         // Only the admin is allowed to delete a flavor profile
 
+        const flavor = req.params.flavor.toLowerCase().trim();
         const deletedFlavor = await Flavor.findOne({ flavor : flavor }).exec();
 
         if (!deletedFlavor) {

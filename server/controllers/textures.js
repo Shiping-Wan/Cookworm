@@ -17,9 +17,8 @@ router.get("/api/v1/textures", async function(req, res, next) {
 
 // Get specific texture by name
 router.get("/api/v1/textures/:texture", async function(req, res, next) {
-    const texture = req.params.texture.toLowerCase().trim();
-    
     try {
+        const texture = req.params.texture.toLowerCase().trim();
         var textureFound = await Texture.findOne({ texture : texture }).exec();
 
         if (!textureFound) {
@@ -43,7 +42,12 @@ router.post("/api/v1/textures", async function(req, res, next) {
         // For future implementation: Add admin role
         // Only the admin is allowed to post a new texture
 
-        const texture = req.body.texture;
+        let texture = req.body.texture;
+
+        if (texture) {
+            texture = texture.toLowerCase().trim();
+        }
+
         const existingTexture = await Texture.findOne({ texture : texture }).exec();
 
         if (!req.session.currentUser) {
@@ -58,7 +62,7 @@ router.post("/api/v1/textures", async function(req, res, next) {
             return res.status(409).json({error : "Texture already exists!"});
         }
 
-        const newTexture = new Texture({ texture : texture.toLowerCase().trim() }); 
+        const newTexture = new Texture({ texture : texture }); 
         await newTexture.save();
 
         // HTTP status code: 201 Created
@@ -94,9 +98,8 @@ router.delete("/api/v1/textures", async function (req, res, next) {
 
 // Delete specific texture by name
 router.delete("/api/v1/textures/:texture", async function (req, res, next) {
-    const texture = req.params.texture.toLowerCase().trim();
-
     try {
+        const texture = req.params.texture.toLowerCase().trim();
         const deletedTexture = await Texture.findOne({ texture : texture }).exec();
 
         // For future implementation: Add admin role

@@ -1326,15 +1326,6 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"does-not-exist@gmail.com\",\n    \"password\" : \"does-not-exist\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
 							"raw": "{{host}}/api/v1/users/does-not-exist@gmail.com",
 							"host": [
@@ -1345,216 +1336,6 @@
 								"v1",
 								"users",
 								"does-not-exist@gmail.com"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Missing credentials",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", function () {",
-									"    pm.response.to.have.status(400);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"example1@gmail.com\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users/{{currentUser}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{currentUser}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "401 Invalid credentials",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 401\", function () {",
-									"    pm.response.to.have.status(401);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Invalid credentials\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"example1@gmail.com\",\n    \"password\" : \"wrong-password\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users/{{currentUser}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{currentUser}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Delete user by email",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User deleted\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"example1@gmail.com\",\n    \"password\" : \"patch-new-password\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users/{{currentUser}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{currentUser}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Delete all users",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"All users deleted\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{host}}/api/v1/users",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users"
 							]
 						}
 					},
@@ -1900,6 +1681,58 @@
 								"api",
 								"v1",
 								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get all search results for \"story\"",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Response has correct property\", function () {\r",
+									"    pm.expect(response).to.have.property(\"texts\");\r",
+									"});\r",
+									"\r",
+									"const searchPrompt = \"story\";\r",
+									"pm.test(\"All returned text titles contain search prompt\", function () {\r",
+									"    response.texts.forEach(result => {\r",
+									"        pm.expect(result.textTitle.toLowerCase()).to.include(searchPrompt.toLowerCase());\r",
+									"    });\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/texts?search=story",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "story"
+								}
 							]
 						}
 					},
@@ -3257,6 +3090,58 @@
 					"response": []
 				},
 				{
+					"name": "200 Get all search results for \"noodle\"",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Response has correct property\", function () {\r",
+									"    pm.expect(response).to.have.property(\"recipes\");\r",
+									"});\r",
+									"\r",
+									"const searchPrompt = \"noodles\";\r",
+									"pm.test(\"All recipe titles contain search prompt\", function () {\r",
+									"    response.recipes.forEach(result => {\r",
+									"        pm.expect(result.recipeTitle.toLowerCase()).to.include(searchPrompt.toLowerCase());\r",
+									"    });\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/recipes?search=noodle",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "noodle"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "200 Get recipe by ID",
 					"event": [
 						{
@@ -4428,19 +4313,19 @@
 					"response": []
 				},
 				{
-					"name": "200 Get flavor profile by name",
+					"name": "409 Flavor already exists",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
+									"pm.test(\"Status code is 409\", function () {\r",
+									"    pm.response.to.have.status(409);\r",
 									"});\r",
 									"\r",
 									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Flavor profile found successfully!\");\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Flavor profile already exists!\");\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -4450,7 +4335,61 @@
 						}
 					],
 					"request": {
-						"method": "GET",
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"flavor\" : \"sweet\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Missing flavor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the flavor tag!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
 						"header": [
 							{
 								"key": "Content-Type",
@@ -4459,15 +4398,14 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/flavors/{{testFlavor}}",
+							"raw": "{{host}}/api/v1/flavors",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"flavors",
-								"{{testFlavor}}"
+								"flavors"
 							]
 						}
 					},
@@ -4508,6 +4446,104 @@
 								"api",
 								"v1",
 								"flavors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get flavor profile by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Flavor profile found successfully!\");\r",
+									"});\r",
+									"\r",
+									"const testFlavor = pm.variables.get(\"testFlavor\");\r",
+									"pm.test(\"Flavor found is correct\", function () {\r",
+									"    pm.expect(testFlavor).to.eql(response.flavor);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors/{{testFlavor}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors",
+								"{{testFlavor}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Flavor not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"No flavor profile found by that name!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors/Sour",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors",
+								"Sour"
 							]
 						}
 					},
@@ -4706,7 +4742,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"texture\" : \"Crunchy\"\n}",
+							"raw": "{\n    \"texture\" : \"crunchy\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -4760,7 +4796,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"texture\" : \"Crunchy\"\r\n}",
+							"raw": "{\r\n    \"texture\" : \"crunchy\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -4893,6 +4929,11 @@
 									"",
 									"pm.test(\"Success message is correct\", function () {",
 									"    pm.expect(response).to.have.property(\"message\", \"Texture found successfully!\");",
+									"});",
+									"",
+									"const testTexture = pm.variables.get(\"testTexture\");",
+									"pm.test(\"Texture found is correct\", function () {",
+									"    pm.expect(testTexture).to.eql(response.texture);",
 									"});"
 								],
 								"type": "text/javascript",
@@ -4901,9 +4942,6 @@
 							}
 						}
 					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
 					"request": {
 						"method": "GET",
 						"header": [
@@ -4913,15 +4951,6 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"texture\" : \"Crunchy\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
 							"raw": "{{host}}/api/v1/textures/{{testTexture}}",
 							"host": [
@@ -5121,6 +5150,97 @@
 					"response": []
 				}
 			]
+		},
+		{
+			"name": "200 Delete user by email",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const response = pm.response.json();",
+							"pm.test(\"Response has correct message\", function () {",
+							"    pm.expect(response).to.have.property(\"message\", \"User deleted\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{host}}/api/v1/users/{{currentUser}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"{{currentUser}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "200 Delete all users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const response = pm.response.json();",
+							"pm.test(\"Response has correct message\", function () {",
+							"    pm.expect(response).to.have.property(\"message\", \"All users deleted\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{host}}/api/v1/users",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users"
+					]
+				}
+			},
+			"response": []
 		}
 	],
 	"event": [

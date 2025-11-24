@@ -248,8 +248,6 @@ router.patch('/api/v1/users/:email', async function(req, res, next) {
 router.delete('/api/v1/users/:email', async function(req, res, next) {
     try {
         const email = req.params.email.toLowerCase().trim();
-        const password = req.body.password;
-
         const user = await User.findOne({ email : email }).exec();
 
         if (!user) {
@@ -264,24 +262,13 @@ router.delete('/api/v1/users/:email', async function(req, res, next) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
-        if (!email || !password) {
-            return res.status(400).json({ error : 'Missing email or password' });
-        }
-
-        // Make sure only the actual owner of this account can delete the account
-        const match = await bcrypt.compare(password, user.password);
-        if (!match) {
-            return res.status(401).json({ error : 'Invalid credentials' });
-        }
-
         await User.deleteOne({email}).exec();
         // Deletes the user's current session
         req.session.destroy( function(err) {
             if (err) {
                 return res.status(500).json({error : "Session could not be destroyed!"});
-            };
-            res.clearCookie(req.sessionID);
-    });
+            }
+        });
 
         return res.status(200).json({ message : 'User deleted' });
     } catch (err) {
