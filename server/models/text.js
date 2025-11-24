@@ -1,8 +1,8 @@
-var mongoose = require("mongoose");
+const mongoose = require("mongoose");
 const AutoIncrement = require('mongoose-sequence')(mongoose);
-var Schema = mongoose.Schema;
+const Schema = mongoose.Schema;
 
-var textSchema = new Schema({
+const textSchema = new Schema({
     "_textId" : {type: Number},
     "textTitle" : { type: String, required: true},
     "textBody" : {type: String, required: true},

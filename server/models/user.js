@@ -1,5 +1,5 @@
-var mongoose = require('mongoose');
-var Schema = mongoose.Schema;
+const mongoose = require('mongoose');
+const Schema = mongoose.Schema;
 
 const MAX_LENGTH = Number(process.env.MAX_LENGTH) || 20;
 const MIN_LENGTH = Number(process.env.MIN_LENGTH) || 8;

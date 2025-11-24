@@ -1,8 +1,8 @@
-var mongoose = require("mongoose");
+const mongoose = require("mongoose");
 const AutoIncrement = require('mongoose-sequence')(mongoose);
-var Schema = mongoose.Schema;
+const Schema = mongoose.Schema;
 
-var recipeSchema = new Schema({
+const recipeSchema = new Schema({
     "_recipeId" : {type: Number},
     "recipeTitle" : {type: String, required: true},
     "ingredients" : [{type: String, required: true}],
