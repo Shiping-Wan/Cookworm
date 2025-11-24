@@ -73,6 +73,29 @@ Our goal is to develop a web application about a recipe and text searching websi
 
 ![ER Diagram](./images/er_diagram.png)
 
+### Advanced feature
+
+A voting system on the tags for flavor/texture on a specific text or recipe.
+
+##### Scenario
+
+A user would click into a text/recipe; the voting window will be displayed below the content. The voting window contains a question such as “What flavor fits this text best?” or “What texture fits this recipe best?”, and the answer options below will be a list of either flavors or textures that users can choose only one from each.
+Gathered from all the votes, the top three flavor/texture tags and their percentage will be displayed alongside the author’s originally assigned tags.
+
+The voting results will be consistently updating in real time for all clients. When a new vote gets added, the vote is stored in the backend and the new calculated percentage shows up immediately on the frontend for all users without the need to refresh the page.
+We plan to ensure real time updates by implementing a Node.js native WebSocket module that can send information between frontend and backend.
+
+_Backend:_
+- Extend the schema for recipes and texts with a key-value dictionary (key: flavor or texture; value: number of votes for that tag)
+- Authors must add at least one initial flavor and texture tag to post their new content. They are able to update their tags, however, it does not affect the user voting and its results.
+- Automatically updates the tags of a content when a new vote comes in.
+
+_Frontend:_
+- A voting window that prompts the user to vote for one flavor and one texture tag
+- Use the GET endpoints from flavors/textures to get the current list of available flavors/textures
+- Calculates the voting results in percentage
+- The original assigned tags from the author will still be displayed, the voting results (i.e. the top three flavor and texture tags of that content) will be displayed alongside with the author’s tags.
+
 ## Teaser (MS3)
 
 ![Teaser](./images/teaser.png)
