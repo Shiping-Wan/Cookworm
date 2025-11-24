@@ -41,7 +41,8 @@ router.post('/api/v1/users', async function(req, res, next) {
             return res.status(400).json({ error : 'Username cannot be longer than 20 characters' });
         }
 
-        const existing = await User.findOne({ email }).exec();
+        const existing = await User.findOne({ email : email }).exec();
+
         if (existing) {
             // HTTP status code: 409 Conflict
             return res.status(409).json({ error : 'User already exists' });
@@ -60,7 +61,8 @@ router.post('/api/v1/users', async function(req, res, next) {
 
         // HTTP status code: 201 Created
         return res.status(201).json({
-            message : 'User account registered'
+            message : "User account registered!",
+            email : email
         });
     } catch (err) {
         console.log(err.message);
@@ -96,7 +98,7 @@ router.post('/api/v1/users/login', async function(req, res, next) {
             return res.status(400).json({ error : 'Missing email or password' });
         }
 
-        const user = await User.findOne({ email }).exec();
+        const user = await User.findOne({ email : email }).exec();
         if (!user) {
             return res.status(404).json({ error : 'User does not exist' });
         }
@@ -128,7 +130,7 @@ router.get('/api/v1/users/:email', async function(req, res, next) {
     try {
         const email = req.params.email.toLowerCase().trim();
 
-        const user = await User.findOne({ email }).exec();
+        const user = await User.findOne({ email : email }).exec();
         if (!user) {
             return res.status(404).json({ error : 'User not found' });
         }
@@ -148,7 +150,7 @@ router.put('/api/v1/users/:email', async function(req, res, next) {
         const password = req.body.password;
         const username = req.body.username;
 
-        const updatedUser = await User.findOne({ email }).exec();
+        const updatedUser = await User.findOne({ email : email }).exec();
         const currentUser = req.session.currentUser;
 
         if (!updatedUser) {
@@ -200,7 +202,7 @@ router.patch('/api/v1/users/:email', async function(req, res, next) {
         const password = req.body.password;
         const username = req.body.username;
 
-        const updatedUser = await User.findOne({ email }).exec();
+        const updatedUser = await User.findOne({ email : email }).exec();
 
         if (!updatedUser) {
             return res.status(404).json({ error : 'User not found' });
@@ -248,7 +250,7 @@ router.delete('/api/v1/users/:email', async function(req, res, next) {
         const email = req.params.email.toLowerCase().trim();
         const password = req.body.password;
 
-        const user = await User.findOne({ email }).exec();
+        const user = await User.findOne({ email : email }).exec();
 
         if (!user) {
             return res.status(404).json({ error : 'User not found' });

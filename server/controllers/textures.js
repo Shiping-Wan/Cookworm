@@ -43,12 +43,8 @@ router.post("/api/v1/textures", async function(req, res, next) {
         // For future implementation: Add admin role
         // Only the admin is allowed to post a new texture
 
-        const texture = req.body.texture.toLowerCase().trim();
+        const texture = req.body.texture;
         const existingTexture = await Texture.findOne({ texture : texture }).exec();
-        
-        if (existingTexture) {
-            return res.status(409).json({error : "Texture already exists!"});
-        }
 
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
@@ -57,14 +53,18 @@ router.post("/api/v1/textures", async function(req, res, next) {
         if (!texture) {
             return res.status(400).json({error : "Missing the texture name!"});
         }
+        
+        if (existingTexture) {
+            return res.status(409).json({error : "Texture already exists!"});
+        }
 
-        const newTexture = new Texture({ texture : texture }); 
+        const newTexture = new Texture({ texture : texture.toLowerCase().trim() }); 
         await newTexture.save();
 
         // HTTP status code: 201 Created
         return res.status(201).json({
             message : "Texture created successfully!",
-            texture : texture
+            texture : newTexture.texture
         });
     } catch (err) {
         console.log(err.message);

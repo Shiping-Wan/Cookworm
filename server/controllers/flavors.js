@@ -43,7 +43,7 @@ router.post("/api/v1/flavors", async function(req, res, next) {
         // For future implementation: Add admin role
         // Only the admin is allowed to post a new flavor profile
 
-        const flavorRequest = req.body.flavor.toLowerCase().trim();
+        const flavorRequest = req.body.flavor;
         const existingFlavor = await Flavor.findOne({ flavor : flavorRequest }).exec();
 
         if (!req.session.currentUser) {
@@ -58,13 +58,13 @@ router.post("/api/v1/flavors", async function(req, res, next) {
             return res.status(409).json({error : "Flavor profile already exists!"});
         }
 
-        const newFlavor = new Flavor({ flavor : flavorRequest }); 
+        const newFlavor = new Flavor({ flavor : flavorRequest.toLowerCase().trim() }); 
         await newFlavor.save();
 
         // HTTP status code: 201 Created
         return res.status(201).json({
             message : "Flavor profile created successfully!",
-            flavor : flavorRequest
+            flavor : newFlavor.flavor
         });
     } catch (err) {
         console.log(err.message);
