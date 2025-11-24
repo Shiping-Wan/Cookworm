@@ -80,6 +80,14 @@ router.delete('/api/v1/users', async function(req, res, next) {
         // For future: Delete all sessions of the user accounts (that are currently active) this will delete
 
         await User.deleteMany({}).exec();
+
+        // Removing all sessions
+        req.sessionStore.clear( function(err) {
+            if (err) {
+                return res.status(500).json({error : "All sessions could not be deleted!"});
+            }
+        });
+
         return res.status(200).json({ message: 'All users deleted' });
     } catch (err) {
         console.log(err.message);
