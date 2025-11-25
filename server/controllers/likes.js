@@ -17,30 +17,26 @@ router.patch("/api/v1/texts/:contentId/likes", async function(req, res, next){
         }
 
         const likedText = await Text.findOne({_textId : contentId}).exec();
-        const email = req.body.user;
-        const user = await User.findOne({ email }).exec();
+        const user = req.session.currentUser;
 
         if (!likedText) {
             return res.status(404).json({error: "No content found with that ID!"});
         }
 
-        if (!email) {
-            return res.status(400).json({error: "Missing email!"});
-        }
-
         if (!user) {
-            return res.status(404).json({error: "User not found!"});
+            // HTTP status code: 401 Unauthorized
+            return res.status(401).json({error: "User not logged in!"});
         }
 
         const likes = likedText.likedBy;
-        if (!likes.includes(user.email)) {
-            likes.push(user.email);
+        if (!likes.includes(user)) {
+            likes.push(user);
             likedText.likedBy = likes;
             await likedText.save();
             return res.status(200).json({message : "Like successfully added!"});
         }
         else {
-            const index = likes.indexOf(user.email);
+            const index = likes.indexOf(user);
             likes.splice(index, 1);
             likedText.likedBy = likes;
             await likedText.save();
@@ -62,30 +58,25 @@ router.patch("/api/v1/recipes/:contentId/likes", async function(req, res, next){
         }
 
         const likedRecipe = await Recipe.findOne({_recipeId : contentId}).exec();
-        const email = req.body.user;
-        const user = await User.findOne({ email }).exec();
+        const user = req.session.currentUser;
 
         if (!likedRecipe) {
             return res.status(404).json({error: "No content found with that ID!"});
         }
 
-        if (!email) {
-            return res.status(400).json({error: "Missing email!"});
-        }
-
         if (!user) {
-            return res.status(404).json({error: "User not found!"});
+            return res.status(401).json({error: "User not logged in!"});
         }
 
         const likes = likedRecipe.likedBy;
-        if (!likes.includes(user.email)) {
-            likes.push(user.email);
+        if (!likes.includes(user)) {
+            likes.push(user);
             likedRecipe.likedBy = likes;
             await likedRecipe.save();
             return res.status(200).json({message : "Like successfully added!"});
         }
         else {
-            const index = likes.indexOf(user.email);
+            const index = likes.indexOf(user);
             likes.splice(index, 1);
             likedRecipe.likedBy = likes;
             await likedRecipe.save();
