@@ -3,8 +3,8 @@
 		"_postman_id": "529345bb-6a51-45db-b940-c0c1085c66db",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "50012783",
-		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50012783"
+		"_exporter_id": "50050601",
+		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50050601"
 	},
 	"item": [
 		{
@@ -24,15 +24,13 @@
 									"const requestBody = JSON.parse(pm.request.body.raw);",
 									"const response = pm.response.json();",
 									"",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User account registered\");",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"User account registered!\");",
 									"});",
 									"",
 									"pm.test(\"Email in response matches email in request\", function () {",
-									"    pm.expect(response.email).to.eql(requestBody.email);",
-									"});",
-									"",
-									"pm.globals.set(\"testEmail\", response.email);"
+									"    pm.expect(requestBody.email).to.eql(response.email);",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -85,7 +83,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -139,7 +137,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Password must be at least 8 characters long\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Password must be at least 8 characters long!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -193,7 +191,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Username cannot be longer than 20 characters\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Username cannot be longer than 20 characters!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -247,7 +245,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"User already exists\");",
+									"    pm.expect(response).to.have.property(\"error\", \"User already exists!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -345,10 +343,10 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in\");",
-									"});",
-									""
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.environment.set(\"currentUser\", response.email);",
+									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -356,6 +354,9 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
 					"request": {
 						"method": "POST",
 						"header": [
@@ -397,7 +398,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -447,7 +448,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"User does not exist\");",
+									"    pm.expect(response).to.have.property(\"error\", \"User does not exist!\");",
 									"});",
 									""
 								],
@@ -498,7 +499,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Invalid credentials\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Invalid credentials!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -547,8 +548,8 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User found with the provided email\");",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"User found with the provided email!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -567,7 +568,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -575,7 +576,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							],
 							"query": [
 								{
@@ -601,7 +602,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"User not found\");",
+									"    pm.expect(response).to.have.property(\"error\", \"User not found!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -646,10 +647,14 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User information updated successfully\");",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"User information updated successfully!\");",
 									"});",
-									""
+									"",
+									"pm.test(\"User is logged in and correct\", function () {",
+									"    const expectedUser = pm.environment.get(\"currentUser\");",
+									"    pm.expect(response.user).to.eql(expectedUser);",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -657,6 +662,9 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
 					"request": {
 						"method": "PUT",
 						"header": [
@@ -671,7 +679,7 @@
 							"raw": "{\n    \"password\" : \"put-new-password\",\n    \"username\" : \"put-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -679,7 +687,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -697,8 +705,8 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in\");",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
 									"});",
 									""
 								],
@@ -749,7 +757,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"User not found\");",
+									"    pm.expect(response).to.have.property(\"error\", \"User not found!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -799,7 +807,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing password or username\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing password or username!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -822,7 +830,7 @@
 							"raw": "{\n    \"username\" : \"put-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -830,7 +838,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -849,7 +857,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Password must be at least 8 characters long\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Password must be at least 8 characters long!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -872,7 +880,7 @@
 							"raw": "{\n    \"password\" : \"short\",\n    \"username\" : \"put-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -880,7 +888,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -899,7 +907,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Username cannot be longer than 20 characters\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Username cannot be longer than 20 characters!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -922,7 +930,7 @@
 							"raw": "{\n    \"password\" : \"put-new-password\",\n    \"username\" : \"putting-a-very-long-username\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -930,7 +938,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -948,10 +956,9 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User information updated successfully\");",
-									"});",
-									""
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"User information updated successfully!\");",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -973,7 +980,7 @@
 							"raw": "{\n    \"password\" : \"patch-new-password\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -981,7 +988,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -999,8 +1006,8 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in\");",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
 									"});",
 									""
 								],
@@ -1050,10 +1057,9 @@
 									"});",
 									"",
 									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User information updated successfully\");",
-									"});",
-									""
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"User information updated successfully!\");",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -1075,7 +1081,7 @@
 							"raw": "{\n    \"username\" : \"patch-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1083,7 +1089,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1102,7 +1108,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing either password or username\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing either password or username!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1121,7 +1127,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1129,7 +1135,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1148,7 +1154,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"User not found\");",
+									"    pm.expect(response).to.have.property(\"error\", \"User not found!\");",
 									"});",
 									""
 								],
@@ -1199,7 +1205,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Password must be at least 8 characters long\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Password must be at least 8 characters long!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1222,7 +1228,7 @@
 							"raw": "{\n    \"password\" : \"short\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1230,7 +1236,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1249,7 +1255,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Username cannot be longer than 20 characters\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Username cannot be longer than 20 characters!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1272,7 +1278,7 @@
 							"raw": "{\n    \"username\" : \"patching-a-very-long-username\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
+							"raw": "{{host}}/api/v1/users/{{currentUser}}",
 							"host": [
 								"{{host}}"
 							],
@@ -1280,7 +1286,7 @@
 								"api",
 								"v1",
 								"users",
-								"{{testEmail}}"
+								"{{currentUser}}"
 							]
 						}
 					},
@@ -1299,7 +1305,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"User not found\");",
+									"    pm.expect(response).to.have.property(\"error\", \"User not found!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -1317,15 +1323,6 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"does-not-exist@gmail.com\",\n    \"password\" : \"does-not-exist\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
 						"url": {
 							"raw": "{{host}}/api/v1/users/does-not-exist@gmail.com",
 							"host": [
@@ -1336,216 +1333,6 @@
 								"v1",
 								"users",
 								"does-not-exist@gmail.com"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Missing credentials",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", function () {",
-									"    pm.response.to.have.status(400);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"example1@gmail.com\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{testEmail}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "401 Invalid credentials",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 401\", function () {",
-									"    pm.response.to.have.status(401);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Invalid credentials\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"example1@gmail.com\",\n    \"password\" : \"wrong-password\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{testEmail}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Delete user by email",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User deleted\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"password\" : \"patch-new-password\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users/{{testEmail}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"{{testEmail}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Delete all users",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Response has correct message\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"All users deleted\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Accept",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{host}}/api/v1/users",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users"
 							]
 						}
 					},
@@ -1567,14 +1354,12 @@
 									"    pm.response.to.have.status(201);\r",
 									"});\r",
 									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
-									"pm.globals.set(\"testText\", response.text._textId);\r",
 									"\r",
 									"pm.test(\"Success message is correct\", function () {\r",
 									"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
 									"});\r",
-									"\r",
-									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"\r",
 									"pm.test(\"Title is correct\", function () {\r",
 									"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
@@ -1584,17 +1369,20 @@
 									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.text.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
-									"    pm.expect(response.text.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+									"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Texture tags are correct\", function () {\r",
-									"    pm.expect(response.text.textures).to.eql(requestBody.textures);\r",
-									"});"
+									"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+									"});\r",
+									"\r",
+									"pm.globals.set(\"testText\", response.text._textId);"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -1602,7 +1390,13 @@
 							}
 						}
 					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
 					"request": {
+						"auth": {
+							"type": "noauth"
+						},
 						"method": "POST",
 						"header": [
 							{
@@ -1613,7 +1407,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1667,7 +1461,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textBody\" : \"Sadly this text was too poor to afford a title.\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"salty\"],\r\n    \"textures\" : [\"crunchy\", \"chewy\"]\r\n}",
+							"raw": "{\r\n    \"textBody\" : \"Sadly this text was too poor to afford a title.\",\r\n    \"flavorProfiles\" : [\"salty\"],\r\n    \"textures\" : [\"crunchy\", \"chewy\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1721,61 +1515,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"The empty story\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"tasteless\"],\r\n    \"textures\" : [\"textureless\"]\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Missing author",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Error message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing the author of the text!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"The story no one wrote\",\r\n    \"textBody\": \"It all began on a sunny summer day, when sadly no one was writing this book. But then how does it exist?\",\r\n    \"flavorProfiles\" : [\"otherwordly\", \"bizzare\"],\r\n    \"textures\" : [\"ghostly\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"The empty story\",\r\n    \"flavorProfiles\" : [\"tasteless\"],\r\n    \"textures\" : [\"textureless\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1829,7 +1569,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"The flavorless tale\",\r\n    \"textBody\": \"It tastes kind of bland, doesnt it? - Said Margaret as she enjoyed her morning cup of books.\",\r\n    \"author\": \"{{testEmail}}\",\r\n    \"textures\" : [\"liquid\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"The flavorless tale\",\r\n    \"textBody\": \"It tastes kind of bland, doesnt it? - Said Margaret as she enjoyed her morning cup of books.\",\r\n    \"textures\" : [\"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -1883,7 +1623,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"The textureless tale\",\r\n    \"textBody\": \"Life is like a box of chocolates, sometimes you accidentally leave the box empty because you forgot you already ate all the chocolates.\",\r\n    \"author\": \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\"]\r\n}",
+							"raw": "{\r\n    \"textTitle\" : \"The textureless tale\",\r\n    \"textBody\": \"Life is like a box of chocolates, sometimes you accidentally leave the box empty because you forgot you already ate all the chocolates.\",\r\n    \"flavorProfiles\" : [\"sweet\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -2144,12 +1884,12 @@
 									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
+									"\r",
 									"pm.test(\"Success message is correct\", function () {\r",
 									"    pm.expect(response).to.have.property(\"message\", \"Literature updated successfully!\");\r",
 									"});\r",
-									"\r",
-									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"\r",
 									"pm.test(\"Title is correct\", function () {\r",
 									"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
@@ -2159,8 +1899,9 @@
 									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.text.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
@@ -2188,7 +1929,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2238,7 +1979,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/9999999999",
@@ -2288,7 +2029,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/not-real-text",
@@ -2338,7 +2079,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2388,7 +2129,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2438,7 +2179,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2488,7 +2229,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/{{testText}}",
@@ -2516,12 +2257,17 @@
 									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
+									"\r",
 									"pm.test(\"Success message is correct\", function () {\r",
 									"    pm.expect(response).to.have.property(\"message\", \"Literature updated successfully!\");\r",
 									"});\r",
 									"\r",
-									"const requestBody = JSON.parse(pm.request.body.raw);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+									"});\r",
 									"\r",
 									"pm.test(\"Content is correct\", function () {\r",
 									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
@@ -2598,7 +2344,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/9999999999",
@@ -2648,7 +2394,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
+							"raw": "{\r\n    \"textTitle\" : \"A NEW story about examples\",\r\n    \"textBody\" : \"This is such a good new story!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}"
 						},
 						"url": {
 							"raw": "{{host}}/api/v1/texts/not-real-text",
@@ -2862,7 +2608,7 @@
 									"\r",
 									"const response = pm.response.json();\r",
 									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Collection deleted!\");\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Collection of all texts deleted!\");\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -2910,14 +2656,12 @@
 									"    pm.response.to.have.status(201);\r",
 									"});\r",
 									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
-									"pm.globals.set(\"testRecipe\", response.recipe._recipeId);\r",
 									"\r",
 									"pm.test(\"Success message is correct\", function () {\r",
 									"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
 									"});\r",
-									"\r",
-									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"\r",
 									"pm.test(\"Title is correct\", function () {\r",
 									"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
@@ -2931,8 +2675,9 @@
 									"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.recipe.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
@@ -2941,7 +2686,9 @@
 									"\r",
 									"pm.test(\"Texture tags are correct\", function () {\r",
 									"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
-									"});"
+									"});\r",
+									"\r",
+									"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -2960,7 +2707,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles\",\r\n    \"ingredients\" : [\"1 pack - Instant noodles\", \"350ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 3 minutes.\",\r\n    \"duration\" : 3,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles\",\r\n    \"ingredients\" : [\"1 pack - Instant noodles\", \"350ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 3 minutes.\",\r\n    \"duration\" : 3,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3014,7 +2761,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
+							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3068,7 +2815,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" :[\"air\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" :[\"air\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3122,7 +2869,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3176,61 +2923,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Missing author",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Error message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing the author of the recipe!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The authorless soup\",\r\n    \"ingredients\" : [\"whatever you find in the pantry\"],\r\n    \"instructions\" : \"Just let your mom make this one, you aren't ready for the improvisation!\",\r\n    \"duration\" : 120,\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3284,7 +2977,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3338,7 +3031,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3599,12 +3292,12 @@
 									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
+									"\r",
 									"pm.test(\"Success message is correct\", function () {\r",
 									"    pm.expect(response).to.have.property(\"message\", \"Recipe updated successfully!\");\r",
 									"});\r",
-									"\r",
-									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"\r",
 									"pm.test(\"Title is correct\", function () {\r",
 									"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
@@ -3618,8 +3311,9 @@
 									"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
 									"});\r",
 									"\r",
-									"pm.test(\"Author is correct\", function () {\r",
-									"    pm.expect(response.recipe.author).to.eql(requestBody.author);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
 									"});\r",
 									"\r",
 									"pm.test(\"Flavor tags are correct\", function () {\r",
@@ -3647,7 +3341,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" :[\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" :[\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3702,7 +3396,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3757,7 +3451,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles doubled\",\r\n    \"ingredients\" : [\"2 pack - Instant noodles\", \"700ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 5 minutes.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3812,7 +3506,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
+							"raw": "{\r\n    \"ingredients\" : \"1 pinch - Uncertainty\",\r\n    \"instructions\" : \"I don't even know what we are making man!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"flavorProfiles\" : [\"questionable\"],\r\n    \"textures\" : [\"mysterious\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3867,7 +3561,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" : [\"air\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The nothing burger\",\r\n    \"instructions\" : \"Take your nothing and sandwich it between two slices of nothing. Bon apetit!\",\r\n    \"duration\" : 60,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"air\"],\r\n    \"textures\" : [\"air\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3922,7 +3616,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The DIY steak\",\r\n    \"ingredients\" : [\"300G - Beef tenderloin\", \"50G - Butter\", \"1 sprig - Thyme\", \"1 sprig - Rosemary\", \"Salt and pepper to taste\"],\r\n    \"duration\" : 30,\r\n    \"difficulty\" : \"good luck\",\r\n    \"flavorProfiles\" : [\"hopefully not burnt\"],\r\n    \"textures\" : [\"depends how well you make it\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -3977,7 +3671,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"duration\" : \"infinity\",\r\n    \"difficulty\" : \"?\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -4032,7 +3726,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The flavorless quiche\",\r\n    \"ingredients\" : [\"4 - Eggs\", \"1tbps - Butter\", \"no - Salt\"],\r\n    \"instructions\" : \"Just make a quiche, but don't you dare use any spices!!!\",\r\n    \"duration\" : 15,\r\n    \"difficulty\" : \"easy\",\r\n    \"textures\" : [\"fatty\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -4087,7 +3781,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
+							"raw": "{\r\n    \"recipeTitle\" : \"The textureless aerogel\",\r\n    \"ingredients\" : [\"A lot of - Hydrogen\"],\r\n    \"instructions\" : \"Follow that NileRed video about how to make aerogel.\",\r\n    \"duration\" : 10000,\r\n    \"difficulty\" : \"hard\",\r\n    \"flavorProfiles\" : [\"bland\"]\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -4120,12 +3814,17 @@
 									"    pm.response.to.have.status(200);\r",
 									"});\r",
 									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
+									"\r",
 									"pm.test(\"Success message is correct\", function () {\r",
 									"    pm.expect(response).to.have.property(\"message\", \"Recipe updated successfully!\");\r",
 									"});\r",
 									"\r",
-									"const requestBody = JSON.parse(pm.request.body.raw);\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+									"});\r",
 									"\r",
 									"pm.test(\"Ingredients are correct\", function () {\r",
 									"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
@@ -4521,7 +4220,7 @@
 									"\r",
 									"const response = pm.response.json();\r",
 									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Collection deleted!\");\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Collection of all recipes deleted!\");\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -4556,319 +4255,695 @@
 			]
 		},
 		{
-			"name": "likes",
+			"name": "flavors",
 			"item": [
 				{
-					"name": "201 Create account for testing likes",
+					"name": "201 Create a new flavor profile",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"const requestBody = JSON.parse(pm.request.body.raw);",
+									"",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Flavor profile created successfully!\");",
+									"});",
+									"",
+									"pm.test(\"Flavor profile is correct\", function () {",
+									"    pm.expect(response.flavor).to.eql(requestBody.flavor);",
+									"});",
+									"",
+									"pm.globals.set(\"testFlavor\", response.flavor);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"flavor\" : \"sweet\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "409 Flavor already exists",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 409\", function () {\r",
+									"    pm.response.to.have.status(409);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Flavor profile already exists!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"flavor\" : \"sweet\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Missing flavor",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the flavor tag!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get all flavor profiles",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Response has correct property\", function () {\r",
+									"    pm.expect(response).to.have.property(\"flavors\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get flavor profile by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Flavor profile found successfully!\");\r",
+									"});\r",
+									"\r",
+									"const testFlavor = pm.variables.get(\"testFlavor\");\r",
+									"pm.test(\"Flavor found is correct\", function () {\r",
+									"    pm.expect(testFlavor).to.eql(response.flavor);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors/{{testFlavor}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors",
+								"{{testFlavor}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Flavor not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"No flavor profile found by that name!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors/Sour",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors",
+								"Sour"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Flavor profile not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"No flavor profile found by that name!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors/this-flavor-profile-does-not-exist",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors",
+								"this-flavor-profile-does-not-exist"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Delete a flavor profile by name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Flavor profile deleted successfully!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"flavor\" : \"sweet\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/flavors/{{testFlavor}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors",
+								"{{testFlavor}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Delete all flavor profiles",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Collection of all flavor profiles deleted!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/flavors",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"flavors"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "textures",
+			"item": [
+				{
+					"name": "201 Create a new texture",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"const requestBody = JSON.parse(pm.request.body.raw);",
+									"",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Texture created successfully!\");",
+									"});",
+									"",
+									"pm.test(\"Texture is correct\", function () {",
+									"    pm.expect(response.texture).to.eql(requestBody.texture);",
+									"});",
+									"",
+									"pm.globals.set(\"testTexture\", response.texture);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"texture\" : \"crunchy\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/textures",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"textures"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "409 Texture already exists",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 409\", function () {\r",
+									"    pm.response.to.have.status(409);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Error message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Texture already exists!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"texture\" : \"crunchy\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/textures",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"textures"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "400 Missing texture",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing the texture name!\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/textures",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"textures"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get all textures",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Response has correct property\", function () {",
+									"    pm.expect(response).to.have.property(\"textures\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/textures",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"textures"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get a texture by name",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
 									"const response = pm.response.json();",
-									"pm.globals.set(\"testEmail\", response.email);"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"example1@gmail.com\",\n    \"password\" : \"1234-abcd\",\n    \"username\": \"test-user1\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "201 Create 2nd account for testing likes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									""
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"email\" : \"ilikestuff@gmail.com\",\n    \"password\" : \"password123\",\n    \"username\": \"like-user\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/users",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "201 New recipe for testing likes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"const response = pm.response.json();\r",
-									"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles\",\r\n    \"ingredients\" : [\"1 pack - Instant noodles\", \"350ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 3 minutes.\",\r\n    \"duration\" : 3,\r\n    \"difficulty\" : \"easy\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "201 New text for testing likes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"const response = pm.response.json();\r",
-									"pm.globals.set(\"testText\", response.text._textId);"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"author\" : \"{{testEmail}}\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Like recipe",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Like successfully added!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"{{testRecipe}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Like recipe 2nd",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Like successfully added!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"ilikestuff@gmail.com\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"{{testRecipe}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Count recipe likes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Like count is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"likes\", 2);\r",
+									"",
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Texture found successfully!\");",
+									"});",
+									"",
+									"const testTexture = pm.variables.get(\"testTexture\");",
+									"pm.test(\"Texture found is correct\", function () {",
+									"    pm.expect(testTexture).to.eql(response.texture);",
 									"});"
 								],
 								"type": "text/javascript",
@@ -4879,47 +4954,6 @@
 					],
 					"request": {
 						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"{{testRecipe}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Unlike recipe",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Like successfully removed!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
 						"header": [
 							{
 								"key": "Content-Type",
@@ -4927,44 +4961,35 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
 						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
+							"raw": "{{host}}/api/v1/textures/{{testTexture}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"recipes",
-								"{{testRecipe}}",
-								"likes"
+								"textures",
+								"{{testTexture}}"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "200 Count recipe likes after unlike",
+					"name": "404 Texture not found",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Like count is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"likes\", 1);\r",
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"No texture found by that name!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -4975,443 +5000,6 @@
 					],
 					"request": {
 						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"{{testRecipe}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Like text",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Like successfully added!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"{{testText}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Like text 2nd",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Like successfully added!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"ilikestuff@gmail.com\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"{{testText}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Count text likes",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Like count is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"likes\", 2);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"{{testText}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Unlike text",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Like successfully removed!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"{{testText}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Count text likes after unlike",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Likes successfully counted!\");\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Like count is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"likes\", 1);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"{{testText}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "404 No content found",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"No content found with that ID!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/999999999999999999/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"999999999999999999",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "404 No user found",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"User not found!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"idontexist@nothing.com\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"{{testRecipe}}",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Incorrect ID format",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"ID must be a number!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts/not-real-content/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"not-real-content",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Missing email",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing email!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
 						"header": [
 							{
 								"key": "Content-Type",
@@ -5420,137 +5008,35 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/likes",
+							"raw": "{{host}}/api/v1/textures/this-texture-does-not-exist",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"texts",
-								"{{testText}}",
-								"likes"
+								"textures",
+								"this-texture-does-not-exist"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "404 No content found",
+					"name": "404 Texture not found",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"Response status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"No content found with that ID!\");\r",
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Error message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"error\", \"No texture found by that name!\");",
 									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/recipes/999999999999999999/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recipes",
-								"999999999999999999",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "400 Incorrect ID format",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 400\", function () {\r",
-									"    pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"ID must be a number!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"protocolProfileBehavior": {
-						"disableBodyPruning": true
-					},
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
-						"url": {
-							"raw": "{{host}}/api/v1/texts/not-real-content/likes",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts",
-								"not-real-content",
-								"likes"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Delete likes recipe",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									""
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -5568,28 +5054,35 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}",
+							"raw": "{{host}}/api/v1/textures/this-texture-does-not-exist",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"recipes",
-								"{{testRecipe}}"
+								"textures",
+								"this-texture-does-not-exist"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "200 Delete likes text",
+					"name": "200 Delete a texture by name",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									""
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Texture deleted successfully!\");",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -5607,28 +5100,35 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}",
+							"raw": "{{host}}/api/v1/textures/{{testTexture}}",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"texts",
-								"{{testText}}"
+								"textures",
+								"{{testTexture}}"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "200 Delete likes users",
+					"name": "200 Delete all textures",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									""
+									"pm.test(\"Response status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"const response = pm.response.json();",
+									"pm.test(\"Success message is correct\", function () {",
+									"    pm.expect(response).to.have.property(\"message\", \"Collection of all texture tags deleted!\");",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -5640,20 +5140,20 @@
 						"method": "DELETE",
 						"header": [
 							{
-								"key": "Accept",
+								"key": "Content-Type",
 								"value": "application/json",
 								"type": "text"
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/users",
+							"raw": "{{host}}/api/v1/textures",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"users"
+								"textures"
 							]
 						}
 					},
@@ -5662,20 +5162,75 @@
 			]
 		},
 		{
-			"name": "GET /api",
+			"name": "200 Delete user by email",
 			"event": [
 				{
-					"listen": "prerequest",
+					"listen": "test",
 					"script": {
 						"exec": [
-							""
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const response = pm.response.json();",
+							"pm.test(\"Success message is correct\", function () {",
+							"    pm.expect(response).to.have.property(\"message\", \"User deleted!\");",
+							"});"
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
 					}
 				}
 			],
 			"request": {
-				"method": "GET",
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{host}}/api/v1/users/{{currentUser}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"api",
+						"v1",
+						"users",
+						"{{currentUser}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "200 Delete all users",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"const response = pm.response.json();",
+							"pm.test(\"Success message is correct\", function () {",
+							"    pm.expect(response).to.have.property(\"message\", \"All users deleted!\");",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
 				"header": [
 					{
 						"key": "Accept",
@@ -5684,12 +5239,14 @@
 					}
 				],
 				"url": {
-					"raw": "{{host}}/api",
+					"raw": "{{host}}/api/v1/users",
 					"host": [
 						"{{host}}"
 					],
 					"path": [
-						"api"
+						"api",
+						"v1",
+						"users"
 					]
 				}
 			},

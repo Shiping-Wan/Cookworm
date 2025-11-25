@@ -1,18 +1,24 @@
-var express = require('express');
-var mongoose = require('mongoose');
-var morgan = require('morgan');
-var path = require('path');
-var cors = require('cors');
-var history = require('connect-history-api-fallback');
+require("dotenv").config();
+const express = require("express");
+const mongoose = require("mongoose");
+const morgan = require("morgan");
+const path = require("path");
+const cors = require("cors");
+const history = require("connect-history-api-fallback");
+const session = require("express-session");
 
 const textsController = require("./controllers/texts")
 const recipesController = require("./controllers/recipes")
 const authController = require('./controllers/auth');
 const likesController = require("./controllers/likes");
+const flavorsController = require("./controllers/flavors");
+const texturesController = require("./controllers/textures");
 
 // Variables
-var mongoURI = process.env.MONGODB_URI || 'mongodb://localhost:27017/CookwormDB';
-var port = process.env.PORT || 3000;
+const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
+const port = process.env.PORT || 3000;
+const secret = process.env.SESSION_SECRET;
+const MAX_AGE = 1000 * 60 * 60;  // in milliseconds => 1 hour long
 
 // Connect to MongoDB
 mongoose.connect(mongoURI).catch(function(err) {
@@ -24,51 +30,66 @@ mongoose.connect(mongoURI).catch(function(err) {
 });
 
 // Create Express app
-var app = express();
-// Parse requests of content-type 'application/json'
+const app = express();
+
+// Set up express session
+app.use(session({
+    name : "sessionID",
+    secret : secret || "super_secret_key_alternative",
+    resave : false, // Ensures that the session is not saved when it has not been modified
+    saveUninitialized : true, // Ensures that "un-initialized" (= new but not modified) session is not saved
+    cookie : {
+        httpOnly : true,
+        maxAge : MAX_AGE // The max duration until expiry is 1 hour long
+    }
+}));
+
+// Parse requests of content-type "application/json"
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
-app.use(morgan('dev'));
+app.use(morgan("dev"));
 // Enable cross-origin resource sharing for frontend must be registered before api
-app.options('*', cors());
+app.options("*", cors());
 app.use(cors());
 
 // Import routes
-app.get('/api', function(req, res) {
-    res.json({'message': 'Welcome to your DIT342 backend ExpressJS project!'});
+app.get("/api", function(req, res) {
+    res.json({message : "Welcome to your DIT342 backend ExpressJS project!"});
 });
 
 app.use(textsController);
 app.use(recipesController);
+app.use(flavorsController);
+app.use(texturesController);
 app.use(authController);
 app.use(likesController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
-app.use('/api/*', function (req, res) {
-    res.status(404).json({ 'message': 'Not Found' });
+app.use("/api/*", function (req, res) {
+    res.status(404).json({message : "Not Found"});
 });
 
 // Configuration for serving frontend in production mode
-// Support Vuejs HTML 5 history mode
+// Support Vue.js HTML 5 history mode
 app.use(history());
 // Serve static assets
-var root = path.normalize(__dirname + '/..');
-var client = path.join(root, 'client', 'dist');
+const root = path.normalize(__dirname + "/..");
+const client = path.join(root, "client", "dist");
 app.use(express.static(client));
 
 // Error handler (i.e., when exception is thrown) must be registered last
-var env = app.get('env');
+const env = app.get("env");
 // eslint-disable-next-line no-unused-vars
 app.use(function(err, req, res, next) {
     console.error(err.stack);
-    var err_res = {
-        'message': err.message,
-        'error': {}
+    const err_res = {
+        message : err.message,
+        error : {}
     };
-    if (env === 'development') {
+    if (env === "development") {
         // Return sensitive stack trace only in dev mode
-        err_res['error'] = err.stack;
+        err_res["error"] = err.stack;
     }
     res.status(err.status || 500);
     res.json(err_res);
