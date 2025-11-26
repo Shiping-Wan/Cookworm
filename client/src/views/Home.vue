@@ -2,6 +2,7 @@
   <h1 class="display-5 fw-bold">Cookworm</h1>
   <p class="fs-4">Welcome to Cookworm, your recipes and reading website</p>
 
+  <!-- Large search bar -->
   <b-nav-form class="w-50 mx-auto">
     <b-form-input size="lg" class="mx-sm-2" placeholder="search"></b-form-input>
     <b-button to="/search" size="lg" class="my-2 my-sm-0" type="submit">enter</b-button>
