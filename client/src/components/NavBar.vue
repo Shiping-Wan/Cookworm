@@ -5,7 +5,7 @@
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
       <b-collapse id="nav-collapse" is-nav>
 
-      <b-navbar-nav class="ml-auto">
+      <b-navbar-nav class="ms-auto">
         <b-nav-item to="/profile">My profile</b-nav-item>
 
         <b-button-group>
@@ -14,9 +14,10 @@
         </b-button-group>
 
         <b-nav-form>
-          <b-form-input size="sm" class="mr-sm-2" placeholder="search"></b-form-input>
-          <b-button to="/search" size="sm" class="my-2 my-sm-0" type="submit">search</b-button>
+          <b-form-input size="sm" class="mx-sm-2" placeholder="search"></b-form-input>
+          <b-button to="/search" size="sm" class="my-2 my-sm-0" type="submit">enter</b-button>
         </b-nav-form>
+        
       </b-navbar-nav>
 
       </b-collapse>
