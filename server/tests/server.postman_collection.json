@@ -4264,7 +4264,20 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									""
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"User account registered!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Email in response matches email in request\", function () {\r",
+									"    pm.expect(requestBody.email).to.eql(response.email);\r",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -4311,7 +4324,42 @@
 							"listen": "test",
 							"script": {
 								"exec": [
+									"pm.test(\"Response status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Title is correct\", function () {\r",
+									"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Ingredients are correct\", function () {\r",
+									"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Instructions are correct\", function () {\r",
+									"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Flavor tags are correct\", function () {\r",
+									"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Texture tags are correct\", function () {\r",
+									"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+									"});\r",
+									"\r",
 									"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
 								],
 								"type": "text/javascript",
@@ -4359,7 +4407,38 @@
 							"listen": "test",
 							"script": {
 								"exec": [
+									"pm.test(\"Response status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
 									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Title is correct\", function () {\r",
+									"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Content is correct\", function () {\r",
+									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Flavor tags are correct\", function () {\r",
+									"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Texture tags are correct\", function () {\r",
+									"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+									"});\r",
+									"\r",
 									"pm.globals.set(\"testText\", response.text._textId);"
 								],
 								"type": "text/javascript",
@@ -4431,10 +4510,6 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
 						"url": {
 							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/likes",
 							"host": [
@@ -5098,10 +5173,6 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n    \"user\" : \"{{testEmail}}\"\r\n}"
-						},
 						"url": {
 							"raw": "{{host}}/api/v1/recipes/999999999999999999/likes",
 							"host": [
@@ -5280,7 +5351,14 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									""
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Recipe deleted successfully!\");\r",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -5319,7 +5397,14 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									""
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Literature deleted successfully!\");\r",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
