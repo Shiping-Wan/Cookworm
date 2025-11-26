@@ -1,9 +1,10 @@
+<script>
+import NavBar from './components/NavBar.vue'
+</script>
+
 <template>
   <div id="app">
-    <div id="nav">
-      <router-link to="/">Home</router-link>
-    </div>
-    <!-- Render the content of the current page view -->
+    <NavBar/>
     <router-view/>
   </div>
 </template>

@@ -1,37 +1,24 @@
 <template>
-  <div>
-    <b-container fluid>
-      <h1 class="display-5 fw-bold">DIT342 Frontend</h1>
-      <p class="fs-4">Welcome to your DIT342 Frontend Vue.js App</p>
-      <b-button class="btn_message" variant="primary" v-on:click="getMessage()" >Get Message from Server</b-button>
-      <p class="col-xl-9">Message from the server:<br/>
-      {{ message }}</p>
-    </b-container>
-  </div>
+  <h1 class="display-5 fw-bold">Cookworm</h1>
+  <p class="fs-4">Welcome to Cookworm, your recipes and reading website</p>
+
+  <!-- Large search bar -->
+  <b-nav-form class="w-50 mx-auto">
+    <b-form-input size="lg" class="mx-sm-2" placeholder="search"></b-form-input>
+    <b-button to="/search" size="lg" class="my-2 my-sm-0" type="submit">enter</b-button>
+  </b-nav-form>
+
+  <b-card title="About us" style="max-width: 40rem;" class="w-50 my-2 mx-auto">
+    <b-card-text>
+      Cooking and reading to your heart's content.<br/>
+      Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
+    </b-card-text>
+  </b-card>
 </template>
 
 <script>
-// @ is an alias to /src
-import { Api } from '@/Api'
-
 export default {
-  name: 'home',
-  data() {
-    return {
-      message: 'none'
-    }
-  },
-  methods: {
-    getMessage() {
-      Api.get('/')
-        .then(response => {
-          this.message = response.data.message
-        })
-        .catch(error => {
-          this.message = error
-        })
-    }
-  }
+  name: 'home'
 }
 </script>
 
