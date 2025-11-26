@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-var flavorSchema = new Schema({
+const flavorSchema = new Schema({
     "flavor" : {type: String, required: true, ref: "Flavor"}
 });
 

@@ -1,7 +1,7 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 
-var textureSchema = new Schema({
+const textureSchema = new Schema({
     "texture" : {type: String, required: true, ref: "Texture"}
 });
 
