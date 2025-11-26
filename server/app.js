@@ -9,9 +9,10 @@ const session = require("express-session");
 
 const textsController = require("./controllers/texts")
 const recipesController = require("./controllers/recipes")
+const authController = require('./controllers/auth');
+const likesController = require("./controllers/likes");
 const flavorsController = require("./controllers/flavors");
 const texturesController = require("./controllers/textures");
-const authController = require("./controllers/auth");
 
 // Variables
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
@@ -62,6 +63,7 @@ app.use(recipesController);
 app.use(flavorsController);
 app.use(texturesController);
 app.use(authController);
+app.use(likesController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use("/api/*", function (req, res) {
