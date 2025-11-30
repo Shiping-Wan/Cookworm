@@ -14,16 +14,23 @@ import { Api } from '@/Api'
 export default {
   name: 'contents',
   data() {
-    Api.get('/texts')
-      .then(response => {
-        this.texts = response.data.texts
-      })
-      .catch(error => {
-        this.texts = error.response
-      })
     return {
-      texts: this.texts
+      texts: ''
     }
+  },
+  methods: {
+    async getTexts() {
+      await Api.get('/texts')
+        .then(response => {
+          this.texts = response.data.texts
+        })
+        .catch(error => {
+          this.texts = error.response
+        })
+    }
+  },
+  beforeMount() {
+    this.getTexts()
   }
 }
 </script>
