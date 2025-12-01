@@ -5,7 +5,7 @@ import Profile from './views/Profile.vue'
 import Search from './views/Search.vue'
 import SignUp from './views/SignUp.vue'
 import LogIn from './views/LogIn.vue'
-import Content from './views/Content.vue'
+import Text from './views/Text.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
@@ -13,7 +13,7 @@ const routes = [
   { path: '/search', name: 'search', component: Search },
   { path: '/signup', name: 'signup', component: SignUp },
   { path: '/login', name: 'login', component: LogIn },
-  { path: '/content', name: 'contents', component: Content }
+  { path: '/texts/:textId', name: 'text_content', component: Text }
 ]
 
 const router = createRouter({
