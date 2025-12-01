@@ -6,9 +6,8 @@
     <!-- Email input -->
     <b-form-group
       id="emailInput"
-      class="mx-5 my-2"
-      description="Please input a valid email"
-      label="Enter your email"
+      class="mx-5 my-4"
+      label="Please input a valid email"
       label-for="input-email"
       valid-feedback="Thank you!"
       :invalid-feedback="invalidFeedback"
@@ -19,9 +18,8 @@
     <!-- Password input -->
     <b-form-group
       id="passwordInput"
-      class="mx-5 my-2"
-      description="Please input a password that at least 8 characters long"
-      label="Enter your password"
+      class="mx-5 my-4"
+      label="Please input a password that at least 8 characters long"
       label-for="input-password"
       valid-feedback="Thank you!"
       :invalid-feedback="invalidFeedback"
@@ -32,9 +30,8 @@
     <!-- Username input -->
     <b-form-group
       id="usernameInput"
-      class="mx-5 my-2"
-      description="Please input your desired username"
-      label="Enter your username"
+      class="mx-5 my-4"
+      label="Please input your desired username"
       label-for="input-username"
       valid-feedback="Thank you!"
       :invalid-feedback="invalidFeedback"
