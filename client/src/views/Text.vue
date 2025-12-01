@@ -1,6 +1,6 @@
 <template>
     <div>
-        <h1 class="display-5 fw-bold">Content test</h1>
+        <h1 class="display-5 fw-bold">Text content test</h1>
         <p class="fs-4">Here is the text with ID {{ this.$route.params.textId }}:<br/>
             {{ text_content }}
         </p>
