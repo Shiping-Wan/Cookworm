@@ -131,7 +131,10 @@ router.get("/api/v1/users/:email", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        return res.status(200).json({message : "User found with the provided email!"});
+        return res.status(200).json({
+            message : "User found with the provided email!",
+            username : user.username
+        });
     } catch (err) {
         next(err);
     }
