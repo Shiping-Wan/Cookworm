@@ -3,26 +3,44 @@
   <p class="fs-4">Please enter your credentials to sign up</p>
 
   <div>
-    <b-form-input v-model="email" placeholder="email"></b-form-input>
-    <div class="mb-4">Enter your email address</div>
-    <b-form-input v-model="password" placeholder="password" type="password"></b-form-input>
-    <div class="mb-4">Enter your password. It must be min. 8 and max. 20 char. long</div>
-    <b-form-input v-model="username" placeholder="username"></b-form-input>
-    <div class="mb-4">Enter your desired username</div>
+    <b-form-group
+      id="emailInput"
+      description="Please input a valid email"
+      label="Enter your email"
+      label-for="input-email"
+      valid-feedback="Thank you!"
+      :invalid-feedback="invalidFeedback"
+      :state="state"
+    >
+      <b-form-input id="input-email" v-model="email" placeholder="email" :state="state"></b-form-input>
+    </b-form-group>
+
+    <b-form-group
+      id="passwordInput"
+      description="Please input a password that is between 8 - 20 characters long"
+      label="Enter your password"
+      label-for="input-password"
+      valid-feedback="Thank you!"
+      :invalid-feedback="invalidFeedback"
+      :state="state"
+    >
+      <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="state"></b-form-input>
+    </b-form-group>
+
+    <b-form-group
+      id="usernameInput"
+      description="Please input your desired username"
+      label="Enter your username"
+      label-for="input-username"
+      valid-feedback="Thank you!"
+      :invalid-feedback="invalidFeedback"
+      :state="state"
+    >
+      <b-form-input id="input-username" v-model="username" placeholder="username" :state="state"></b-form-input>
+    </b-form-group>
   </div>
 
   <b-button variant="info" class="mx-1" @click="postUser">Enter</b-button>
-
-  <div>
-    <b-alert v-if="verified" variant="success" show>You have been successfully signed up</b-alert>
-    <b-alert v-else-if="verified === false && message" variant="danger" show>
-      <h4 class="alert-heading">Sign up denied</h4>
-      <p show>
-        {{ message }}
-      </p>
-    </b-alert>
-  </div>
-
 </template>
 
 <script>
@@ -53,6 +71,16 @@ export default {
       } catch(error) {
           this.message = error.response?.data?.error
           this.verified = false
+      }
+    }
+  },
+  computed: {
+    state() {
+      return this.verified
+    },
+    invalidFeedback() {
+      if (this.verified === false && this.message) {
+        return this.message
       }
     }
   }
