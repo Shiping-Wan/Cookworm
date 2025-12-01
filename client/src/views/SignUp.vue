@@ -13,8 +13,9 @@
       :invalid-feedback="invalidFeedback"
       :state="state"
     >
-      <b-form-input id="input-email" size="5" v-model="email" placeholder="email" :state="state"></b-form-input>
+      <b-form-input id="input-email" v-model="email" placeholder="email" :state="state"></b-form-input>
     </b-form-group>
+
     <!-- Password input -->
     <b-form-group
       id="passwordInput"
@@ -27,6 +28,7 @@
     >
       <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="state"></b-form-input>
     </b-form-group>
+
     <!-- Username input -->
     <b-form-group
       id="usernameInput"
@@ -40,6 +42,7 @@
       <b-form-input id="input-username" v-model="username" placeholder="username" :state="state"></b-form-input>
     </b-form-group>
   </div>
+
   <!-- To click when finished inputting credentials -->
   <b-button variant="info" class="mx-1 my-2" @click="postUser">Enter</b-button>
 
@@ -74,12 +77,12 @@ export default {
 
         this.verified = true
       } catch(error) {
-          this.message = error.response?.data?.error
+          this.message = error.response.data.error
           this.verified = false
       }
     }
   },
-  // Checks for if correct input
+  // Checks if input is correct
   computed: {
     state() {
       return this.verified
