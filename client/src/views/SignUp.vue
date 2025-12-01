@@ -11,18 +11,23 @@
     <div class="mb-4">Enter your desired username</div>
   </div>
 
-  <b-button variant="info" class="mx-1">Enter</b-button>
+  <b-button variant="info" class="mx-1" @click="postUser">Enter</b-button>
 
   <div>
     <b-alert show>Default Alert</b-alert>
-    <b-alert variant="success" show>Success Alert</b-alert>
-    <b-alert variant="warning" show>Warning Alert</b-alert>
+    <b-alert v-if=success variant="success" show>You have been successfully signed up</b-alert>
+    <b-alert v-else variant="danger" show>
+      <h4 class="alert-heading">Sign up denied</h4>
+      <p>
+        {{ message }}
+      </p>
+    </b-alert>
   </div>
 
 </template>
 
 <script>
-import api from '../Api.js';
+import api from '../Api.js'
 
 export default {
   name: 'signup',
@@ -31,20 +36,25 @@ export default {
       email: '',
       password: '',
       username: '',
-      message: ''
+      message: '',
+      success: false
     }
   },
   methods: {
     async postUser() {
-    await api.post('/users')
-      .then(response => {
-        this.email = response.data.email,
-        this.password = response.data.password,
-        this.username = response.data.username
+      await api.post('/users', {
+        email: this.email,
+        password: this.password,
+        username: this.username
       })
-      .catch(error => {
-        this.user = error.response
-      })
+        .then(response => {
+          this.message = response.data.message,
+          this.success = true
+        })
+        .catch(error => {
+          this.message = error.response.data.message,
+          this.success = false
+        })
     }
   }
 }
