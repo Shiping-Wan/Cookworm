@@ -6,7 +6,7 @@
     <!-- Email input -->
     <b-form-group
       id="emailInput"
-      class="mx-5 my-4"
+      class="mx-5 my-3"
       label="Please input a valid email"
       label-for="input-email"
       valid-feedback="Thank you!"
@@ -18,7 +18,7 @@
     <!-- Password input -->
     <b-form-group
       id="passwordInput"
-      class="mx-5 my-4"
+      class="mx-5 my-3"
       label="Please input a password that at least 8 characters long"
       label-for="input-password"
       valid-feedback="Thank you!"
@@ -30,7 +30,7 @@
     <!-- Username input -->
     <b-form-group
       id="usernameInput"
-      class="mx-5 my-4"
+      class="mx-5 my-3"
       label="Please input your desired username"
       label-for="input-username"
       valid-feedback="Thank you!"
@@ -41,7 +41,11 @@
     </b-form-group>
   </div>
   <!-- To click when finished inputting credentials -->
-  <b-button variant="info" class="mx-1" @click="postUser">Enter</b-button>
+  <b-button variant="info" class="mx-1 my-2" @click="postUser">Enter</b-button>
+
+  <div>
+    <b-link to="/login" target="_self">Already signed up? Click here to log in</b-link>
+  </div>
 </template>
 
 <script>
