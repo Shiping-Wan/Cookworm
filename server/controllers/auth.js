@@ -28,9 +28,19 @@ router.post("/api/v1/users", async function(req, res, next) {
         const username = req.body.username;
         const regex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/; // To check if email is valid
 
-        if (!email || !password) {
+        if (!email) {
             // HTTP status code: 400 Malformed request syntax
-            return res.status(400).json({error : "Missing email or password!"});
+            return res.status(400).json({error : "Missing email!"});
+        }
+
+        if (!password) {
+            // HTTP status code: 400 Malformed request syntax
+            return res.status(400).json({error : "Missing password!"});
+        }
+
+        if (!username) {
+            // HTTP status code: 400 Malformed request syntax
+            return res.status(400).json({error : "Missing username!"});
         }
 
         if (!regex.test(email)) {

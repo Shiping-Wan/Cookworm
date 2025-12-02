@@ -2,18 +2,18 @@
   <h1 class="display-5 fw-bold">Log In</h1>
   <p class="fs-4">Please input your credentials to log in</p>
 
-  <div>
+  <b-form>
     <!-- Email input -->
     <b-form-group
       id="emailInput"
       class="mx-5 my-3"
       label="Please input your email"
       label-for="input-email"
-      valid-feedback="Thank you!"
+      valid-feedback="Thank you, you have been successfully logged in!"
       :invalid-feedback="invalidFeedback"
       :state="state"
     >
-      <b-form-input id="input-email" v-model="email" placeholder="email" :state="state"></b-form-input>
+      <b-form-input id="input-email" v-model="email" placeholder="email" type="email" :state="state"></b-form-input>
     </b-form-group>
 
     <!-- Password input -->
@@ -22,16 +22,18 @@
       class="mx-5 my-3"
       label="Please input your password"
       label-for="input-password"
-      valid-feedback="Thank you!"
+      valid-feedback="Thank you, you have been successfully logged in!"
       :invalid-feedback="invalidFeedback"
       :state="state"
     >
       <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="state"></b-form-input>
     </b-form-group>
-  </div>
 
-  <!-- To click when finished inputting credentials -->
-  <b-button variant="info" class="mx-1 my-2" @click="postUser">Enter</b-button>
+    <!-- To click when finished inputting credentials -->
+    <b-button variant="info" class="mx-1 my-2" @click="postUser">Enter</b-button>
+  </b-form>
+
+  
 
   <div>
     <b-link to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
@@ -48,7 +50,7 @@ export default {
       email: '',
       password: '',
       message: '', // The error message
-      verified: false // The check if the user has been successfully added
+      verified: null // The check if the user has been successfully added
     }
   },
   methods: {
