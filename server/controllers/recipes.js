@@ -3,25 +3,46 @@ const router = express.Router();
 
 const Recipe = require("../models/recipe");
 
-// Get all recipes
-// If a search prompt is present (e.g. "/api/v1/recipes?search=burger"), then return all recipes with "burger" keyword
-// in the title. If there is no search prompt, then return all documents.
+// Get all recipes (with filtering and pagination)
 router.get("/api/v1/recipes", async function(req, res, next) {
     try {
-        // Query parameters are key-value pairs that comes after the "?" symbol in the URL,
+        // Query parameters are the key-value pairs that comes after the "?" symbol in the URL,
         // and they are separated by the "&" symbol.
         const searchPrompt = req.query.search || "";
 
+        // Pagination: parse the page number from the query. If not specified, then default to page 1.
+        const page = parseInt(req.query.page) || 1;
+
+        // Each page can display max 5 contents.
+        const LIMIT =  5;
+
+        // Return corresponding results depending on which page the user is currently on,
+        // if the user is on page 3, then skip the contents for the first two pages.
+        const SKIP = (page - 1) * LIMIT;
+
+        let searchQuery = {};
         if (searchPrompt) {
-            // Use regex to find all the recipe titles that CONTAINS the search prompt
+            // Use regex to find all the text titles that CONTAINS the search prompt
             // $options: "i" means the search should be case-insensitive
-            const searchQuery = { recipeTitle: { $regex: searchPrompt, $options: "i" } };
-            const searchResult = await Recipe.find(searchQuery);
-            return res.status(200).json({recipes : searchResult});
-        } else {
-            const recipes = await Recipe.find();
-            return res.status(200).json({recipes : recipes});
+            searchQuery = { recipeTitle: { $regex: searchPrompt, $options: "i" } };
         }
+
+        // Get total count of contents
+        const totalCount = await Recipe.countDocuments(searchQuery);
+
+        // Get paginated results based on limit and skipped contents
+        const searchResults = await Recipe.find(searchQuery)
+            .skip(SKIP)
+            .limit(LIMIT);
+
+        return res.status(200).json({
+            page: page,
+            limit: LIMIT,
+            totalPages: Math.ceil(totalCount / LIMIT), // Calculate the total page number
+            totalCount: totalCount,
+            recipes: searchResults
+        });
+
     } catch (err) {
         // This function sends the error over to the error handler middleware in app.js,
         // which makes sure the server doesn't crash and the appropriate status code (default is 500 for a server error) and error message is posted.
