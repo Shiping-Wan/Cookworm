@@ -1,6 +1,7 @@
 <template>
     <div>
-      <b-container class="text-auxiliary-data my-2 border border-2" v-show="show">
+      <!--Information panel-->
+      <b-container class="recipe-auxiliary-data my-2 border border-2" v-show="show">
         <b-row class="mx-auto my-2 border">
           <b-col cols="6" class="mx-auto my-2" align-self="center">Recommendations placeholder</b-col>
           <b-col>
@@ -25,12 +26,14 @@
         </b-row>
       </b-container>
 
+      <!--Titles-->
       <hr class="border-3">
       <!-- This title only shows up if there is an error, displaying the status code and message -->
       <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
       <h1 class="display-5 fw-bold">{{ title }}</h1>
       <hr class="border-3">
 
+      <!--Content-->
       <b-container class="text-start">
         <b-row>
             <b-col cols="4" class="mx-auto my-2">
@@ -97,9 +100,3 @@ export default {
   }
 }
 </script>
-
-<style>
-.btn_message {
-  margin-bottom: 1em;
-}
-</style>
