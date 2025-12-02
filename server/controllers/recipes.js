@@ -22,7 +22,7 @@ router.get("/api/v1/recipes", async function(req, res, next) {
 
         let searchQuery = {};
         if (searchPrompt) {
-            // Use regex to find all the text titles that CONTAINS the search prompt
+            // Use regex to find all the recipe titles that CONTAINS the search prompt
             // $options: "i" means the search should be case-insensitive
             searchQuery = { recipeTitle: { $regex: searchPrompt, $options: "i" } };
         }
