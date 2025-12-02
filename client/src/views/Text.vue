@@ -8,8 +8,12 @@
           <b-list-group-item>Length: {{ length }} words</b-list-group-item>
           <b-list-group-item>Release date: {{ date }}</b-list-group-item>
           <b-list-group-item>Author: {{ author }}</b-list-group-item>
-          <b-list-group-item>Flavors: {{ flavors }}</b-list-group-item>
-          <b-list-group-item>Textures: {{ textures }}</b-list-group-item>
+          <b-list-group-item>Flavors:
+            <b-list-group-item v-for="flavor in this.flavors" :key="flavor"> {{ flavor }} </b-list-group-item>
+          </b-list-group-item>
+          <b-list-group-item>Textures:
+            <b-list-group-item v-for="texture in this.textures" :key="texture"> {{ texture }} </b-list-group-item>
+          </b-list-group-item>
         </b-list-group>
   </div>
 </template>
