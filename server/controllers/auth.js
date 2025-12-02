@@ -34,12 +34,10 @@ router.post("/api/v1/users", async function(req, res, next) {
         }
 
         if (!password) {
-            // HTTP status code: 400 Malformed request syntax
             return res.status(400).json({error : "Missing password!"});
         }
 
         if (!username) {
-            // HTTP status code: 400 Malformed request syntax
             return res.status(400).json({error : "Missing username!"});
         }
 
@@ -108,8 +106,12 @@ router.post("/api/v1/users/login", async function(req, res, next) {
         const email = req.body.email.toLowerCase().trim();
         const password = req.body.password;
 
-        if (!email || !password) {
-            return res.status(400).json({error : "Missing email or password!"});
+        if (!email) {
+            return res.status(400).json({error : "Missing email!"});
+        }
+
+        if (!password) {
+            return res.status(400).json({error : "Missing password!"});
         }
 
         const user = await User.findOne({ email : email }).exec();

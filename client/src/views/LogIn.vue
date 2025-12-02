@@ -9,11 +9,11 @@
       class="mx-5 my-3"
       label="Please input your email"
       label-for="input-email"
-      valid-feedback="Thank you, you have been successfully logged in!"
-      :invalid-feedback="invalidFeedback"
-      :state="state"
+      valid-feedback="Correct!"
+      :invalid-feedback="invalidFeedbackEmail"
+      :state="stateEmail"
     >
-      <b-form-input id="input-email" v-model="email" placeholder="email" type="email" :state="state"></b-form-input>
+      <b-form-input id="input-email" v-model="email" placeholder="email" type="email" :state="stateEmail"></b-form-input>
     </b-form-group>
 
     <!-- Password input -->
@@ -23,10 +23,10 @@
       label="Please input your password"
       label-for="input-password"
       valid-feedback="Thank you, you have been successfully logged in!"
-      :invalid-feedback="invalidFeedback"
-      :state="state"
+      :invalid-feedback="invalidFeedbackPassword"
+      :state="statePassword"
     >
-      <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="state"></b-form-input>
+      <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="statePassword"></b-form-input>
     </b-form-group>
 
     <!-- To click when finished inputting credentials -->
@@ -50,7 +50,10 @@ export default {
       email: '',
       password: '',
       message: '', // The error message
-      verified: null // The check if the user has been successfully added
+
+      // The check if the user has been successfully added
+      verifiedEmail: null,
+      verifiedPassword: null
     }
   },
   methods: {
@@ -62,22 +65,45 @@ export default {
           password: this.password
         })
 
-        this.verified = true
+        this.verifiedEmail = true
+        this.verifiedPassword = true
       } catch(error) {
-          this.message = error.response.data.error
-          this.verified = false
+        this.message = error.response.data.error
       }
     }
   },
   // Checks if input is correct
   computed: {
-    state() {
-      return this.verified
+    stateEmail() {
+      if (this.message === "Missing email!" || this.message === "User does not exist!") {
+        this.verifiedEmail = false
+      } else if (this.verifiedEmail !== true) {
+        this.verifiedEmail = null
+      }
+
+      return this.verifiedEmail
     },
-    invalidFeedback() {
-      if (this.verified === false && this.message) {
+    statePassword() {
+      if (this.message === "Missing password!" || this.message === "Invalid credentials!") {
+        this.verifiedPassword = false
+      } else if (this.verifiedEmail !== true) {
+        this.verifiedPassword = null
+      }
+      
+      return this.verifiedPassword
+    },
+
+    invalidFeedbackEmail() {
+      if (this.verifiedEmail === false && this.message) {
         return this.message
       }
+      return null
+    },
+    invalidFeedbackPassword() {
+      if (this.verifiedPassword === false && this.message) {
+        return this.message
+      }
+      return null
     }
   }
 }
