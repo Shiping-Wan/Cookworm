@@ -1,6 +1,6 @@
 <template>
     <div>
-      // This title only shows up if there is an error, displaying the status code and message
+      <!-- This title only shows up if there is an error, displaying the status code and message -->
       <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
 
       <b-container class="text-auxiliary-data my-2 border border-2" v-show="show">
