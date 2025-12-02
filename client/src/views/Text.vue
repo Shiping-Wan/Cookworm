@@ -1,6 +1,9 @@
 <template>
     <div>
-      <b-container class="text-auxiliary-data my-2 border border-2">
+      // This title only shows up if there is an error, displaying the status code and message
+      <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
+
+      <b-container class="text-auxiliary-data my-2 border border-2" v-show="show">
         <b-row>
           <b-col cols="6" class="mx-auto my-2 border">Recommendations placeholder</b-col>
           <b-col class="mx-auto my-2 border">Length: {{ length }} words</b-col>
@@ -36,7 +39,10 @@ export default {
       date: '',
       author: '',
       flavors: '',
-      textures: ''
+      textures: '',
+      error: '',
+      status: '',
+      show: true // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
     }
   },
   methods: {
@@ -59,6 +65,9 @@ export default {
         })
         .catch(error => {
           console.error(error.response)
+          this.error = error.response.data.error
+          this.status = error.response.status
+          this.show = false
         })
     }
   },
