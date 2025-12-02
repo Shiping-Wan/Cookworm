@@ -1,20 +1,24 @@
 <template>
     <div>
-        <h1 class="display-5 fw-bold">Text content test</h1>
-        <p class="fs-4">Here is the text with ID {{ this.$route.params.textId }}:</p>
-        <b-list-group>
-          <b-list-group-item>Title: {{ title }}</b-list-group-item>
-          <b-list-group-item>Body: {{ body }}</b-list-group-item>
-          <b-list-group-item>Length: {{ length }} words</b-list-group-item>
-          <b-list-group-item>Release date: {{ date }}</b-list-group-item>
-          <b-list-group-item>Author: {{ author }}</b-list-group-item>
-          <b-list-group-item>Flavors:
-            <b-list-group-item v-for="flavor in this.flavors" :key="flavor"> {{ flavor }} </b-list-group-item>
-          </b-list-group-item>
-          <b-list-group-item>Textures:
-            <b-list-group-item v-for="texture in this.textures" :key="texture"> {{ texture }} </b-list-group-item>
-          </b-list-group-item>
-        </b-list-group>
+      <b-container class="text-auxiliary-data my-2 border border-2">
+        <b-row>
+          <b-col cols="6" class="mx-auto my-2 border">Recommendations placeholder</b-col>
+          <b-col class="mx-auto my-2 border">Length: {{ length }} words</b-col>
+          <b-col class="mx-auto my-2 border">Release date: {{ date }}</b-col>
+          <b-col class="mx-auto my-2 border">Author: {{ author }}</b-col>
+        </b-row>
+        <b-row>
+          <b-col class="mx-auto my-2 border">Flavors:
+            <div v-for="flavor in this.flavors" :key="flavor">{{ flavor }}</div>
+          </b-col>
+          <b-col class="mx-auto my-2 border">Textures:
+            <div v-for="texture in this.textures" :key="texture"> {{ texture }}</div>
+          </b-col>
+        </b-row>
+      </b-container>
+
+      <h1 class="display-5 fw-bold">{{ title }}</h1>
+      <b-container class="text-start">{{ body }}</b-container>
   </div>
 </template>
 
@@ -65,7 +69,7 @@ export default {
 }
 </script>
 
-<style>
+<style >
 .btn_message {
   margin-bottom: 1em;
 }
