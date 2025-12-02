@@ -72,7 +72,6 @@ export default {
   methods: {
     // To create a new user with the input
     async postUser() {
-      console.log(this.email)
       try {
         await Api.post('/users', {
           email: this.email,
@@ -85,7 +84,6 @@ export default {
         this.verifiedPassword = true
         this.verifiedUsername = true
       } catch(error) {
-        console.log(error)
         this.message = error.response.data.error
       }
     }
