@@ -1,24 +1,46 @@
 <template>
     <div>
-        <h1 class="display-5 fw-bold">Recipe content test</h1>
-        <p class="fs-4">Here is the recipe with ID {{ this.$route.params.recipeId }}:<br/>
-        <b-list-group>
-          <b-list-group-item>Title: {{ title }}</b-list-group-item>
-          <b-list-group-item>Ingredients:
-            <b-list-group-item v-for="ingredient in this.ingredients" :key="ingredient"> {{ ingredient }} </b-list-group-item>
-          </b-list-group-item>
-          <b-list-group-item>Instructions: {{ instructions }}</b-list-group-item>
-          <b-list-group-item>Duration: {{ duration }} minutes</b-list-group-item>
-          <b-list-group-item>Difficulty: {{ difficulty }}</b-list-group-item>
-          <b-list-group-item>Author: {{ author }}</b-list-group-item>
-          <b-list-group-item>Flavors:
-            <b-list-group-item v-for="flavor in this.flavors" :key="flavor"> {{ flavor }} </b-list-group-item>
-          </b-list-group-item>
-          <b-list-group-item>Textures:
-            <b-list-group-item v-for="texture in this.textures" :key="texture"> {{ texture }} </b-list-group-item>
-          </b-list-group-item>
-        </b-list-group>
-        </p>
+      <b-container class="text-auxiliary-data my-2 border border-2" v-show="show">
+        <b-row class="mx-auto my-2 border">
+          <b-col cols="6" class="mx-auto my-2" align-self="center">Recommendations placeholder</b-col>
+          <b-col>
+            <b-row>
+                <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
+            </b-row>
+            <b-row>
+                <b-col class="mx-auto my-2">Difficulty: {{ difficulty }}</b-col>
+            </b-row>
+            <b-row>
+                <b-col class="mx-auto my-2">Author: {{ author }}</b-col>
+            </b-row>
+          </b-col>
+        </b-row>
+        <b-row class="mx-auto my-2 border">
+          <b-col class="mx-auto my-2">Flavors:
+            <div v-for="flavor in this.flavors" :key="flavor">{{ flavor }}</div>
+          </b-col>
+          <b-col class="mx-auto my-2">Textures:
+            <div v-for="texture in this.textures" :key="texture"> {{ texture }}</div>
+          </b-col>
+        </b-row>
+      </b-container>
+
+      <hr class="border-3">
+      <!-- This title only shows up if there is an error, displaying the status code and message -->
+      <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
+      <h1 class="display-5 fw-bold">{{ title }}</h1>
+      <hr class="border-3">
+
+      <b-container class="text-start">
+        <b-row>
+            <b-col cols="4" class="mx-auto my-2">
+                <ul class="list-group">
+                    <li v-for="ingredient in this.ingredients" :key="ingredient" class="list-group-item"> {{ ingredient }}</li>
+                </ul>
+            </b-col>
+            <b-col cols="8" class="mx-auto my-2">{{ instructions }}</b-col>
+        </b-row>
+       </b-container>
   </div>
 </template>
 
@@ -37,7 +59,10 @@ export default {
       difficulty: '',
       author: '',
       flavors: '',
-      textures: ''
+      textures: '',
+      error: '',
+      status: '',
+      show: true // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
     }
   },
   methods: {
@@ -60,6 +85,9 @@ export default {
         })
         .catch(error => {
           console.error(error.response)
+          this.error = error.response.data.error
+          this.status = error.response.status
+          this.show = false
         })
     }
   },

@@ -20,7 +20,10 @@
         </b-row>
       </b-container>
 
+      <hr class="border-3">
       <h1 class="display-5 fw-bold">{{ title }}</h1>
+      <hr class="border-3">
+
       <b-container class="text-start">{{ body }}</b-container>
   </div>
 </template>
