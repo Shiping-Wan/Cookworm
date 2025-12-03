@@ -3,8 +3,8 @@
 		"_postman_id": "529345bb-6a51-45db-b940-c0c1085c66db",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "50050601",
-		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50050601"
+		"_exporter_id": "50012783",
+		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50012783"
 	},
 	"item": [
 		{
@@ -6346,13 +6346,526 @@
 			]
 		},
 		{
+			"name": "recommendations",
+			"item": [
+				{
+					"name": "201 Recommendations text 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Title is correct\", function () {\r",
+									"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Content is correct\", function () {\r",
+									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Flavor tags are correct\", function () {\r",
+									"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Texture tags are correct\", function () {\r",
+									"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+									"});\r",
+									"\r",
+									"pm.globals.set(\"testText\", response.text._textId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"The sheathed scarlet\",\r\n    \"textBody\" : \"That night the baroness went straight to her room after dinner, taking little time for the lady to fall asleep. The maids in the dining room were cleaning away the cutlery and getting the castle cleaned up for the night. Suddenly a scream could be heard coming from the baroness' room. As the house's head butler rushed to the room he carefully opened the door and stepped inside. The room was dark and he noticed the window was left ajar, the curtains blowing in the wind. As he looked to the bed he saw the lady's body lying there in a pool of her own blood - she had been murdered.\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "201 Recommendations recipe 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Title is correct\", function () {\r",
+									"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Ingredients are correct\", function () {\r",
+									"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Instructions are correct\", function () {\r",
+									"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Flavor tags are correct\", function () {\r",
+									"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Texture tags are correct\", function () {\r",
+									"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+									"});\r",
+									"\r",
+									"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"recipeTitle\" : \"Cheese sauce\",\r\n    \"ingredients\" : [\"750ml - Milk\", \"6Tbsp - Flour\", \"50g - Butter\", \"150g - Shredded hard or semi-hard cheese, like cheddar or emmental\", \"1 big pinch - Salt and pepper\", \"1Tsp - Grated nutmeg\"],\r\n    \"instructions\" : \"Add the butter, flour and milk to a pan and turn the heat on to medium. Whisk the ingredients together until the flour has combined with the milk. Whisk continously until the butter has melted and once the sauce starts bubbling add the spices. Cook while whisking for another 2-3 minutes, the sauce should become thick and creamy. After the sauce has fully cooked add the shredded cheese and immediately turn off the heat, whisking into the cheese into the still warm sauce.\",\r\n    \"duration\" : 15,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/recipes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Find matching recipes for a text",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Here is a list of recipes that match this literature:\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/texts/{{testText}}/recipes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"{{testText}}",
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "201 Recommendations text 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Title is correct\", function () {\r",
+									"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Content is correct\", function () {\r",
+									"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Flavor tags are correct\", function () {\r",
+									"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Texture tags are correct\", function () {\r",
+									"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+									"});\r",
+									"\r",
+									"pm.globals.set(\"testText\", response.text._textId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableCookies": false
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "201 Recommendations recipe 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"const requestBody = JSON.parse(pm.request.body.raw);\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Title is correct\", function () {\r",
+									"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Ingredients are correct\", function () {\r",
+									"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Instructions are correct\", function () {\r",
+									"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Author is logged in and correct\", function () {\r",
+									"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+									"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Flavor tags are correct\", function () {\r",
+									"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Texture tags are correct\", function () {\r",
+									"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+									"});\r",
+									"\r",
+									"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles\",\r\n    \"ingredients\" : [\"1 pack - Instant noodles\", \"350ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 3 minutes.\",\r\n    \"duration\" : 3,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{host}}/api/v1/recipes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 No matching recipes found for text",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Sadly we couldn't find any matching recipes for this literature!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/texts/{{testText}}/recipes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts",
+								"{{testText}}",
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Delete all texts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Collection of all texts deleted!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Delete all recipes",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Collection of all recipes deleted!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/api/v1/recipes",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "website content",
 			"item": [
 				{
 					"name": "texts",
 					"item": [
 						{
-							"name": "Text 1 - Short example",
+							"name": "Text 1 - Story 1",
 							"event": [
 								{
 									"listen": "test",
@@ -6415,7 +6928,7 @@
 								],
 								"body": {
 									"mode": "raw",
-									"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+									"raw": "{\r\n    \"textTitle\" : \"StOry\",\r\n    \"textBody\" : \"The title is not having a stroke! Hopefully :)\",\r\n    \"flavorProfiles\" : [\"bitter\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
@@ -6437,7 +6950,7 @@
 							"response": []
 						},
 						{
-							"name": "Text 2 - Mystery excerpt",
+							"name": "Text 2 - Actual Text",
 							"event": [
 								{
 									"listen": "test",
@@ -6501,6 +7014,771 @@
 								"body": {
 									"mode": "raw",
 									"raw": "{\r\n    \"textTitle\" : \"The sheathed scarlet\",\r\n    \"textBody\" : \"That night the baroness went straight to her room after dinner, taking little time for the lady to fall asleep. The maids in the dining room were cleaning away the cutlery and getting the castle cleaned up for the night. Suddenly a scream could be heard coming from the baroness' room. As the house's head butler rushed to the room he carefully opened the door and stepped inside. The room was dark and he noticed the window was left ajar, the curtains blowing in the wind. As he looked to the bed he saw the lady's body lying there in a pool of her own blood - she had been murdered.\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 3 - Story 2",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"This is another story\",\r\n    \"textBody\" : \"It should be a very sad story\",\r\n    \"flavorProfiles\" : [\"bitter\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 4 - Story 3",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"A sweet and spicy story\",\r\n    \"textBody\" : \"Are you over 18? This content is only for adults!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"spicy\"],\r\n    \"textures\" : [\"crunchy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 5 - Time 1",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"About Time\",\r\n    \"textBody\" : \"The clock is ticking, tick-tock, tick-tock, tick-tock, tick-tock\",\r\n    \"flavorProfiles\" : [\"bitter\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 6 - Time 2",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"More TIME\",\r\n    \"textBody\" : \"I NEED MORE\",\r\n    \"flavorProfiles\" : [\"spicy\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 7 - Never 1",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"Never enough\",\r\n    \"textBody\" : \"I'm trying to hold my breathe\",\r\n    \"flavorProfiles\" : [\"sweet\", \"bitter\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 8 - Never 2",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"Never say never\",\r\n    \"textBody\" : \"Why?\",\r\n    \"flavorProfiles\" : [\"sour\"],\r\n    \"textures\" : [\"crunchy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 9 - Not in a category",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"I am tired\",\r\n    \"textBody\" : \"Running out of words\",\r\n    \"flavorProfiles\" : [\"sour\", \"tasteless\"],\r\n    \"textures\" : [\"crunchy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 10 - Last 1",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"Last one\",\r\n    \"textBody\" : \"Finally\",\r\n    \"flavorProfiles\" : [\"sweet\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 11 - Last 2",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"Super Junior The Last Man Standing\",\r\n    \"textBody\" : \"Hahaha bonus!\",\r\n    \"flavorProfiles\" : [\"spicy\", \"salty\"],\r\n    \"textures\" : [\"crunchy\"]\r\n}",
 									"options": {
 										"raw": {
 											"language": "json"
