@@ -6558,6 +6558,47 @@
 					"response": []
 				},
 				{
+					"name": "200 Find matching texts for a recipe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Here is a list of literature that match this recipe:\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"{{testRecipe}}",
+								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "201 Recommendations text 2",
 					"event": [
 						{
@@ -6761,6 +6802,47 @@
 								"texts",
 								"{{testText}}",
 								"recipes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 No matching texts found for recipe",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Sadly we couldn't find any matching literature for this recipe!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recipes",
+								"{{testRecipe}}",
+								"texts"
 							]
 						}
 					},
