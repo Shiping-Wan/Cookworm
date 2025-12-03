@@ -6542,14 +6542,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/recipes",
+							"raw": "{{host}}/api/v1/recommendations/{{testText}}/recipes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"texts",
+								"recommendations",
 								"{{testText}}",
 								"recipes"
 							]
@@ -6583,16 +6583,96 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/texts",
+							"raw": "{{host}}/api/v1/recommendations/{{testRecipe}}/texts",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"recipes",
+								"recommendations",
 								"{{testRecipe}}",
 								"texts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get recipe-text pair",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"message\", \"Pair found successfully!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/recommendations/{{testRecipe}}-{{testText}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recommendations",
+								"{{testRecipe}}-{{testText}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "404 Pair not found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 404\", function () {\r",
+									"    pm.response.to.have.status(404);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Success message is correct\", function () {\r",
+									"    pm.expect(response).to.have.property(\"error\", \"Pair not found, either the recipe or text does not exist!\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/recommendations/999999999-88888888",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"recommendations",
+								"999999999-88888888"
 							]
 						}
 					},
@@ -6792,14 +6872,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/v1/texts/{{testText}}/recipes",
+							"raw": "{{host}}/api/v1/recommendations/{{testText}}/recipes",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"texts",
+								"recommendations",
 								"{{testText}}",
 								"recipes"
 							]
@@ -6833,14 +6913,14 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{host}}/api/v1/recipes/{{testRecipe}}/texts",
+							"raw": "{{host}}/api/v1/recommendations/{{testRecipe}}/texts",
 							"host": [
 								"{{host}}"
 							],
 							"path": [
 								"api",
 								"v1",
-								"recipes",
+								"recommendations",
 								"{{testRecipe}}",
 								"texts"
 							]
