@@ -20,8 +20,8 @@ router.get("/api/v1/recommendations/:textId/recipes", async function(req, res, n
 
         const recipes = await Recipe.find({ flavorProfiles : text.flavorProfiles, textures : text.textures})
         if (!recipes.length) {
-            // Using a 200 status code here, because it is not an error if a content has no matches,
-            // the message will be displated in the recommendations window in the frontend instead.
+            // Using a 200 status code here, because it is not an error if a content has no matches.
+            // The message will be displayed in the recommendations window in the frontend instead.
             return res.status(200).json({message : "Sadly we couldn't find any matching recipes for this literature!"});
         }
         else {
@@ -58,7 +58,7 @@ router.get("/api/v1/recommendations/:recipeId/texts", async function(req, res, n
 });
 
 // Get a specific recipe-text pair
-// For request parameters you can seperate multiple with either a "." or "-" without it counting as regex, so I decided to use a "-" here
+// For request parameters you can seperate multiple parameters with either a "." or "-" without it counting as regex, so I decided to use a "-" here
 router.get("/api/v1/recommendations/:recipeId-:textId", async function(req, res, next) {
     try {
         const recipeId = req.params.recipeId;
