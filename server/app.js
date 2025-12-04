@@ -6,7 +6,7 @@ const path = require("path");
 const cors = require("cors");
 const history = require("connect-history-api-fallback");
 const session = require("express-session");
-const MongoStore = require('connect-mongo');
+const MongoStore = require("connect-mongo").default;
 
 const textsController = require("./controllers/texts")
 const recipesController = require("./controllers/recipes")
@@ -37,7 +37,10 @@ const app = express();
 app.use(session({
     name : "sessionID",
     secret : secret || "super_secret_key_alternative",
-    store : MongoStore.create(options),
+    store : MongoStore.create({
+        mongoUrl : process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB",
+        ttl: 14 * 24 * 60 * 60 // = 14 days. Default
+    }),
     resave : false, // Ensures that the session is not saved when it has not been modified
     saveUninitialized : false, // Ensures that "un-initialized" (= new but not modified) session is not saved
     cookie : {
@@ -54,7 +57,10 @@ app.use(express.json());
 app.use(morgan("dev"));
 // Enable cross-origin resource sharing for frontend must be registered before api
 app.options("*", cors());
-app.use(cors());
+app.use(cors({
+    origin: ["http://localhost:5173", "http://localhost:5173"], // For future: Please fix
+    credentials : true
+}));
 
 // Import routes
 app.get("/api", function(req, res) {

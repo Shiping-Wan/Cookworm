@@ -8,8 +8,17 @@
     <h1 class="display-5 fw-bold">401 Unauthorized</h1>
     <p class="fs-4">Please log in before you can access your profile page</p>
 
-    <b-link to="/login" target="_self">Click here to log in</b-link>
-    <b-link to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
+    <div>
+      <b-link to="/login" target="_self" class="fs-2">Click here to log in</b-link>
+    </div>
+    <div>
+      <b-link to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
+    </div>
+  </div>
+
+  <div v-else>
+    <h1 class="display-5 fw-bold">My profile</h1>
+    <p class="fs-4">Loading</p>
   </div>
 </template>
 
