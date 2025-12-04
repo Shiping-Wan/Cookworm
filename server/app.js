@@ -45,7 +45,7 @@ app.use(session({
     saveUninitialized : false, // Ensures that "un-initialized" (= new but not modified) session is not saved
     cookie : {
         path : "/",
-        httpOnly : false,
+        httpOnly : true,
         maxAge : MAX_AGE // The max duration until expiry is 1 hour long
     }
 }));

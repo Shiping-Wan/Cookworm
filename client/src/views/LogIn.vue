@@ -86,7 +86,7 @@ export default {
     statePassword() {
       if (this.message === 'Missing password!' || this.message === 'Invalid credentials!') {
         this.verifiedPassword = false
-      } else if (this.verifiedEmail !== true) {
+      } else if (this.verifiedPassword !== true) {
         this.verifiedPassword = null
       }
 

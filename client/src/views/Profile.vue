@@ -42,18 +42,17 @@ export default {
           withCredentials: true
         })
         this.email = res.data.user
-        console.log(this.email)
 
         const resUser = await Api.get('users/' + this.email)
         this.username = resUser.data.username
-        console.log(this.username)
       } catch (error) {
         this.message = error.response.data.error
-        console.log(this.message)
       }
     }
   },
   beforeMount() {
+    this.email = ''
+    this.message = ''
     this.checkUser()
   }
 }
