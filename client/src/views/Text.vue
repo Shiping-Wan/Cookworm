@@ -5,8 +5,8 @@
         <b-row class="mx-auto my-2 border">
           <b-col cols="6" class="mx-auto my-2 table-responsive">
             <b-row class="mx-auto">{{ recommendationsMessage }}</b-row>
-            <b-row v-for="recipe in this.recipes" :key="recipe" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
-              {{ recipe.recipeTitle }}
+            <b-row v-for="recipe in this.recipes" :key="recipe" href="/test" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
+              <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + recipe._recipeId + '-' + this.$route.params.textId}">{{ recipe.recipeTitle }}</b-link>
             </b-row>
           </b-col>
           <b-col>
@@ -114,7 +114,13 @@ export default {
 
 <style scoped>
 .table-responsive {
-  max-height: 100px;
+  max-height: 6rem;
+}
+/*The deep selector here makes sure that the child component gets the css styling applied, without it for some reason didn't work when styling is scoped.
+Check this for more info: https://vuejs.org/api/sfc-css-features.html#child-component-root-elements*/
+#recommendation :deep(#recommendationLink) {
+  color: #2c3e50;
+  text-decoration: none;
 }
 #recommendation:hover{
   background-color:#adb5bd;
