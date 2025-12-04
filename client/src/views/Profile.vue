@@ -1,7 +1,17 @@
 <template>
   <div>
-    <h1 class="display-5 fw-bold">My profile</h1>
-    <p class="fs-4">Welcome to your profile page</p>
+    <div v-if="email">
+      <h1 class="display-5 fw-bold">My profile</h1>
+      <p class="fs-4">Welcome to your profile page</p>
+    </div>
+
+    <div v-else-if="message">
+      <h1 class="display-5 fw-bold">401 Unauthorized</h1>
+      <p class="fs-4">Please log in before you can access your profile page</p>
+
+      <b-link to="/login" target="_self">Click here to log in</b-link>
+      <b-link to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
+    </div>
   </div>
 </template>
 
