@@ -139,7 +139,7 @@ router.post("/api/v1/users/login", async function(req, res, next) {
 });
 
 // Endpoint for checking if the user if logged in
-router.get("/api/v1/users/auth", asyn function(req, res, next) {
+router.get("/api/v1/users/auth", async function(req, res, next) {
     try {
         if (req.session.currentUser) {
             return res.status(200).json({
@@ -155,7 +155,7 @@ router.get("/api/v1/users/auth", asyn function(req, res, next) {
 });
 
 // Endpoint for logging out a user
-router.post("/api/v1/users/logingout", asyn function(req, res, next) {
+router.post("/api/v1/users/logout", async function(req, res, next) {
     try {
         req.session.destroy(error => {
             if(error) {
@@ -165,6 +165,7 @@ router.post("/api/v1/users/logingout", asyn function(req, res, next) {
         });
     } catch (err) {
         next(err);
+    }
 });
 
 // Endpoint for getting a user by ID (unique email)
@@ -177,7 +178,10 @@ router.get("/api/v1/users/:email", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        return res.status(200).json({message : "User found with the provided email!"});
+        return res.status(200).json({
+            message : "User found with the provided email!",
+            username : user.username
+        });
     } catch (err) {
         next(err);
     }
