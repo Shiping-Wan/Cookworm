@@ -6,6 +6,7 @@ const path = require("path");
 const cors = require("cors");
 const history = require("connect-history-api-fallback");
 const session = require("express-session");
+const MongoStore = require('connect-mongo');
 
 const textsController = require("./controllers/texts")
 const recipesController = require("./controllers/recipes")
@@ -36,10 +37,12 @@ const app = express();
 app.use(session({
     name : "sessionID",
     secret : secret || "super_secret_key_alternative",
+    store : MongoStore.create(options),
     resave : false, // Ensures that the session is not saved when it has not been modified
-    saveUninitialized : true, // Ensures that "un-initialized" (= new but not modified) session is not saved
+    saveUninitialized : false, // Ensures that "un-initialized" (= new but not modified) session is not saved
     cookie : {
-        httpOnly : true,
+        path : "/",
+        httpOnly : false,
         maxAge : MAX_AGE // The max duration until expiry is 1 hour long
     }
 }));
