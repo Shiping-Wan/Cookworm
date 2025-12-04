@@ -1,16 +1,24 @@
 <template>
     <div>
-      <recipe-page></recipe-page>
-      <text-page></text-page>
+      <b-container>
+        <b-row>
+          <b-col>
+            <recipe-content></recipe-content>
+          </b-col>
+          <b-col>
+            <text-content></text-content>
+          </b-col>
+        </b-row>
+      </b-container>
     </div>
 </template>
 
 <script>
-import RecipePage from './Recipe.vue'
-import TextPage from './Text.vue'
+import RecipeContent from '../components/RecipeContent.vue'
+import TextContent from '../components/TextContent.vue'
 
 export default {
-  components: { RecipePage, TextPage },
+  components: { RecipeContent, TextContent },
   name: 'split'
 }
 </script>
