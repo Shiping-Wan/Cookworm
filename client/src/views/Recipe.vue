@@ -57,7 +57,7 @@
 import { Api } from '@/Api'
 
 export default {
-  name: 'recipe_content',
+  name: 'recipe_page',
   data() {
     return {
       title: '',
