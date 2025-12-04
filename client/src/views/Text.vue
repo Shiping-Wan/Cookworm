@@ -1,9 +1,14 @@
 <template>
     <div>
       <!--Information panel-->
-      <b-container class="text-auxiliary-data my-2 border border-2" v-show="show">
+      <b-container class="my-2 " v-show="show">
         <b-row class="mx-auto my-2 border">
-          <b-col cols="6" class="mx-auto my-2" align-self="center">Recommendations placeholder</b-col>
+          <b-col cols="6" class="mx-auto my-2 table-responsive">
+            <b-row class="mx-auto">{{ recommendationsMessage }}</b-row>
+            <b-row v-for="recipe in this.recipes" :key="recipe" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
+              {{ recipe.recipeTitle }}
+            </b-row>
+          </b-col>
           <b-col>
             <b-row>
                 <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
@@ -55,7 +60,9 @@ export default {
       textures: '',
       error: '',
       status: '',
-      show: true // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
+      show: true, // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
+      recommendationsMessage: '',
+      recipes: ''
     }
   },
   methods: {
@@ -82,11 +89,35 @@ export default {
           this.status = error.response.status
           this.show = false
         })
+    },
+    async getRecommendations() {
+      const textId = this.$route.params.textId
+      await Api.get('/recommendations/' + textId + '/recipes')
+        .then(async response => {
+          if (response.data.recipes) {
+            this.recipes = response.data.recipes
+          }
+          this.recommendationsMessage = response.data.message
+        })
+        .catch(error => {
+          console.error(error.response)
+        })
     }
   },
   // Before mount commands get executed once the website has built, but the components have not been loaded onto the browser yet
   beforeMount() {
     this.getText()
+    this.getRecommendations()
   }
 }
 </script>
+
+<style scoped>
+.table-responsive {
+  max-height: 100px;
+}
+#recommendation:hover{
+  background-color:#adb5bd;
+  cursor: pointer;
+}
+</style>
