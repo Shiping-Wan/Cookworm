@@ -2,10 +2,10 @@
     <div>
       <!--Information panel-->
       <b-container class="my-2 " v-show="show">
-        <b-row class="mx-auto my-2 border">
+        <b-row class="mx-auto my-2 border rounded">
           <b-col cols="6" class="mx-auto my-2 table-responsive">
             <b-row class="mx-auto">{{ recommendationsMessage }}</b-row>
-            <b-row v-for="recipe in this.recipes" :key="recipe" href="/test" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
+            <b-row v-for="recipe in this.recipes" :key="recipe" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
               <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + recipe._recipeId + '-' + this.$route.params.textId}">{{ recipe.recipeTitle }}</b-link>
             </b-row>
           </b-col>
@@ -21,7 +21,7 @@
             </b-row>
           </b-col>
         </b-row>
-        <b-row class="mx-auto my-2 border">
+        <b-row class="mx-auto my-2 border rounded">
           <b-col class="mx-auto my-2">Flavors:
             <div v-for="flavor in this.flavors" :key="flavor">{{ flavor }}</div>
           </b-col>

@@ -1,9 +1,14 @@
 <template>
     <div>
       <!--Information panel-->
-      <b-container class="recipe-auxiliary-data my-2 border border-2" v-show="show">
-        <b-row class="mx-auto my-2 border">
-          <b-col cols="6" class="mx-auto my-2" align-self="center">Recommendations placeholder</b-col>
+      <b-container class="recipe-auxiliary-data my-2" v-show="show">
+        <b-row class="mx-auto my-2 border rounded">
+          <b-col cols="6" class="mx-auto my-2 table-responsive">
+            <b-row class="mx-auto">{{ recommendationsMessage }}</b-row>
+            <b-row v-for="text in this.texts" :key="text" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
+              <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + this.$route.params.recipeId + '-' + text._textId}">{{ text.textTitle }}</b-link>
+            </b-row>
+          </b-col>
           <b-col>
             <b-row>
                 <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
@@ -16,7 +21,7 @@
             </b-row>
           </b-col>
         </b-row>
-        <b-row class="mx-auto my-2 border">
+        <b-row class="mx-auto my-2 border rounded">
           <b-col class="mx-auto my-2">Flavors:
             <div v-for="flavor in this.flavors" :key="flavor">{{ flavor }}</div>
           </b-col>
@@ -65,7 +70,9 @@ export default {
       textures: '',
       error: '',
       status: '',
-      show: true // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
+      show: true, // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
+      recommendationsMessage: '',
+      texts: ''
     }
   },
   methods: {
@@ -92,11 +99,41 @@ export default {
           this.status = error.response.status
           this.show = false
         })
+    },
+    async getRecommendations() {
+      const recipeId = this.$route.params.recipeId
+      await Api.get('/recommendations/' + recipeId + '/texts')
+        .then(async response => {
+          if (response.data.texts) {
+            this.texts = response.data.texts
+          }
+          this.recommendationsMessage = response.data.message
+        })
+        .catch(error => {
+          console.error(error.response)
+        })
     }
   },
   // Before mount commands get executed once the website has built, but the components have not been loaded onto the browser yet
   beforeMount() {
     this.getRecipe()
+    this.getRecommendations()
   }
 }
 </script>
+
+<style scoped>
+.table-responsive {
+  max-height: 6rem;
+}
+/*The deep selector here makes sure that the child component gets the css styling applied, without it for some reason didn't work when styling is scoped.
+Check this for more info: https://vuejs.org/api/sfc-css-features.html#child-component-root-elements*/
+#recommendation :deep(#recommendationLink) {
+  color: #2c3e50;
+  text-decoration: none;
+}
+#recommendation:hover{
+  background-color:#adb5bd;
+  cursor: pointer;
+}
+</style>
