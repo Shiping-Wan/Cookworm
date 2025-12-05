@@ -1645,45 +1645,6 @@
 					"response": []
 				},
 				{
-					"name": "200 Get all texts",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Response has correct property\", function () {\r",
-									"    pm.expect(response).to.have.property(\"texts\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/texts",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"texts"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "200 Get all search results for \"story\"",
 					"event": [
 						{
@@ -1730,6 +1691,45 @@
 									"key": "search",
 									"value": "story"
 								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "200 Get all texts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"const response = pm.response.json();\r",
+									"pm.test(\"Response has correct property\", function () {\r",
+									"    pm.expect(response).to.have.property(\"texts\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {},
+								"requests": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{host}}/api/v1/texts",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"texts"
 							]
 						}
 					},
@@ -5482,7 +5482,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"flavor\" : \"sweet\"\n}",
+							"raw": "{\n    \"flavor\" : \"test\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -5536,7 +5536,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"flavor\" : \"sweet\"\r\n}",
+							"raw": "{\r\n    \"flavor\" : \"test\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -5726,7 +5726,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/flavors/Sour",
+							"raw": "{{host}}/api/v1/flavors/this-flavor-does-not-exist",
 							"host": [
 								"{{host}}"
 							],
@@ -5734,7 +5734,7 @@
 								"api",
 								"v1",
 								"flavors",
-								"Sour"
+								"this-flavor-does-not-exist"
 							]
 						}
 					},
@@ -5932,7 +5932,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"texture\" : \"crunchy\"\n}",
+							"raw": "{\n    \"texture\" : \"test-texture\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -5986,7 +5986,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n    \"texture\" : \"crunchy\"\r\n}",
+							"raw": "{\r\n    \"texture\" : \"test-texture\"\r\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -6593,86 +6593,6 @@
 								"recommendations",
 								"{{testRecipe}}",
 								"texts"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "200 Get recipe-text pair",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 200\", function () {\r",
-									"    pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"message\", \"Pair found successfully!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/recommendations/{{testRecipe}}-{{testText}}",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recommendations",
-								"{{testRecipe}}-{{testText}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "404 Pair not found",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Response status code is 404\", function () {\r",
-									"    pm.response.to.have.status(404);\r",
-									"});\r",
-									"\r",
-									"const response = pm.response.json();\r",
-									"pm.test(\"Success message is correct\", function () {\r",
-									"    pm.expect(response).to.have.property(\"error\", \"Pair not found, either the recipe or text does not exist!\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{host}}/api/v1/recommendations/999999999-88888888",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"recommendations",
-								"999999999-88888888"
 							]
 						}
 					},
@@ -7960,6 +7880,91 @@
 								}
 							},
 							"response": []
+						},
+						{
+							"name": "Text 12 - Long text",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"Long lorem ipsum\",\r\n    \"textBody\" : \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur ultricies tempor eros sit amet viverra. Praesent scelerisque dui nulla, a semper justo porta sit amet. Nam tristique nunc eget sollicitudin mollis. Vivamus interdum mi at diam pretium, eu bibendum ex ullamcorper. Morbi ut nulla vestibulum, lobortis lacus at, hendrerit ligula. Phasellus at sem pharetra, interdum orci vitae, egestas nisl. Donec quis rhoncus lectus. Morbi rutrum libero sit amet nisl feugiat maximus. Fusce malesuada at urna nec tincidunt. Suspendisse id ante luctus, pharetra justo eget, laoreet ex. Nulla facilisi. Donec ornare porta nibh, id tincidunt libero efficitur id. Mauris scelerisque sapien quis tellus suscipit maximus. Vestibulum ipsum sem, lacinia ut lacus sed, convallis convallis sapien. Sed ultricies sollicitudin ornare. Duis tristique, turpis eget hendrerit semper, augue nisl placerat purus, non ultrices diam eros ut odio. Quisque vitae posuere lorem, sed tincidunt erat. Integer porta eget metus nec eleifend. Suspendisse venenatis lacus sit amet nulla ornare tincidunt. Nam enim nibh, ultricies in varius vitae, molestie eu tellus. Suspendisse aliquam porta ultricies. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Suspendisse auctor enim scelerisque, imperdiet nunc quis, mollis magna. Nullam in tincidunt diam. Integer quis fringilla augue. Vivamus viverra nisl tortor, quis ultricies tortor volutpat quis. Etiam vel porttitor massa, et consequat magna. Curabitur euismod turpis eget urna lacinia, vitae ullamcorper magna posuere. Curabitur semper nibh vitae magna egestas, at consectetur turpis interdum. Fusce ac magna luctus nisl vestibulum dapibus. Nunc pulvinar mi ac metus volutpat, in tristique nunc egestas. Nam odio turpis, commodo ac metus ac, laoreet sodales magna. Mauris interdum sem vitae purus accumsan, non tempus tellus hendrerit. Cras lobortis elit vel nisl pharetra elementum. Praesent ac tempus nulla. Curabitur vehicula placerat justo, ac ullamcorper libero porttitor vel. Morbi fringilla tellus a tincidunt fermentum. Aliquam consequat purus non mauris auctor, quis tempus enim condimentum. Fusce quis nisl id nunc lacinia elementum. Quisque pretium felis non sodales tincidunt. Vestibulum pulvinar purus non lectus egestas porttitor. Donec in lacinia nisi. Fusce venenatis neque eget nibh fringilla condimentum. In gravida at nulla a accumsan. In ac tortor et diam consequat mollis eu et est. Aenean pellentesque risus eu est placerat volutpat. Donec lacus velit, finibus vitae congue non, aliquet sit amet ex. Nullam eu justo malesuada, aliquam odio at, mattis neque. Duis rutrum mattis ipsum, eu aliquet magna sagittis quis. Vivamus vel leo ultrices, viverra odio eget, egestas justo. Nunc euismod mauris id odio aliquet, a condimentum ante tempus. Nam non hendrerit leo. Nam urna est, laoreet vitae tempor ut, mattis sit amet ante. Sed auctor, arcu sit amet vestibulum feugiat, lacus mi hendrerit ipsum, vitae tincidunt justo risus a metus. Ut eget vestibulum ante. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nullam tristique ante ut diam facilisis porttitor. Ut eu arcu pulvinar, elementum purus quis, gravida quam. Vestibulum rutrum quam id tristique fermentum. Nam fringilla volutpat vestibulum. Suspendisse eget mauris neque. Maecenas fermentum nunc vitae fermentum fermentum. Quisque leo elit, vestibulum eu dignissim vel, maximus eu arcu. Aliquam erat volutpat. Cras fermentum auctor facilisis. Pellentesque eu augue et sapien dapibus ultrices. Praesent rutrum velit eget magna gravida, ac vestibulum dolor varius. Ut tristique, libero at porta efficitur, nibh mi egestas dui, a tristique nulla sapien ut libero. Vivamus dapibus sem ac massa imperdiet sollicitudin. Ut nec dolor leo. Aliquam urna erat, pharetra finibus lobortis eu, egestas ut nibh. Mauris odio augue, fringilla vel dictum sit amet, posuere ut quam. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nulla tristique lacus nibh, id condimentum ipsum consectetur ut. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam egestas sapien augue. Ut imperdiet eros eu leo gravida rhoncus. Mauris quis sodales tellus. Integer et pulvinar elit, non facilisis mauris. Morbi leo ex, bibendum non consectetur sed, elementum eu orci. Nunc ornare iaculis magna id interdum. Sed elementum sodales massa vel efficitur. In aliquam ultricies odio, sed maximus sapien malesuada vitae. Phasellus malesuada sollicitudin facilisis. Quisque iaculis, lorem sed vestibulum viverra, erat tortor euismod mauris, non lacinia eros ligula id ante. Nunc id venenatis sapien, id efficitur dolor. Pellentesque commodo suscipit lacus nec sollicitudin. Nulla lobortis justo enim, sed consequat arcu facilisis et. Aliquam erat volutpat. Phasellus hendrerit diam turpis, ut imperdiet neque semper lacinia. Nullam semper consequat enim, sed condimentum turpis pellentesque et. Praesent ac orci eu lectus aliquet imperdiet. Donec velit magna, pretium quis hendrerit sed, congue vitae mauris. Aliquam lacinia, nunc a tincidunt suscipit, massa leo ornare nibh, eget suscipit orci justo non nunc. Mauris eu commodo mi, ac commodo est. Sed eu mattis mi. Etiam magna ligula, convallis condimentum dolor ac, placerat cursus nisi. Ut quis ante risus. Quisque velit diam, varius a scelerisque id, dictum id lectus. Mauris convallis sem nunc, blandit volutpat magna luctus sit amet. In pharetra metus nunc, ac luctus tellus tempor quis.\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
 						}
 					]
 				},
@@ -8459,6 +8464,760 @@
 										"api",
 										"v1",
 										"recipes"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "flavors",
+					"item": [
+						{
+							"name": "salty",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Flavor profile created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Flavor profile is correct\", function () {",
+											"    pm.expect(response.flavor).to.eql(requestBody.flavor);",
+											"});",
+											"",
+											"pm.globals.set(\"testFlavor\", response.flavor);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"flavor\" : \"salty\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/flavors",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flavors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "sweet",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Flavor profile created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Flavor profile is correct\", function () {",
+											"    pm.expect(response.flavor).to.eql(requestBody.flavor);",
+											"});",
+											"",
+											"pm.globals.set(\"testFlavor\", response.flavor);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"flavor\" : \"sweet\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/flavors",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flavors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "savory",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Flavor profile created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Flavor profile is correct\", function () {",
+											"    pm.expect(response.flavor).to.eql(requestBody.flavor);",
+											"});",
+											"",
+											"pm.globals.set(\"testFlavor\", response.flavor);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"flavor\" : \"savory\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/flavors",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flavors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "sour",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Flavor profile created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Flavor profile is correct\", function () {",
+											"    pm.expect(response.flavor).to.eql(requestBody.flavor);",
+											"});",
+											"",
+											"pm.globals.set(\"testFlavor\", response.flavor);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"flavor\" : \"sour\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/flavors",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flavors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "spicy",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Flavor profile created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Flavor profile is correct\", function () {",
+											"    pm.expect(response.flavor).to.eql(requestBody.flavor);",
+											"});",
+											"",
+											"pm.globals.set(\"testFlavor\", response.flavor);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"flavor\" : \"spicy\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/flavors",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flavors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "bitter",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Flavor profile created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Flavor profile is correct\", function () {",
+											"    pm.expect(response.flavor).to.eql(requestBody.flavor);",
+											"});",
+											"",
+											"pm.globals.set(\"testFlavor\", response.flavor);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"flavor\" : \"bitter\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/flavors",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"flavors"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "textures",
+					"item": [
+						{
+							"name": "creamy",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Texture created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Texture is correct\", function () {",
+											"    pm.expect(response.texture).to.eql(requestBody.texture);",
+											"});",
+											"",
+											"pm.globals.set(\"testTexture\", response.texture);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"texture\" : \"creamy\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/textures",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"textures"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "crunchy",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Texture created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Texture is correct\", function () {",
+											"    pm.expect(response.texture).to.eql(requestBody.texture);",
+											"});",
+											"",
+											"pm.globals.set(\"testTexture\", response.texture);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"texture\" : \"crunchy\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/textures",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"textures"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "fatty",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Texture created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Texture is correct\", function () {",
+											"    pm.expect(response.texture).to.eql(requestBody.texture);",
+											"});",
+											"",
+											"pm.globals.set(\"testTexture\", response.texture);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"texture\" : \"fatty\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/textures",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"textures"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "fluid",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Texture created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Texture is correct\", function () {",
+											"    pm.expect(response.texture).to.eql(requestBody.texture);",
+											"});",
+											"",
+											"pm.globals.set(\"testTexture\", response.texture);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"texture\" : \"fluid\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/textures",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"textures"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "chewy",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Texture created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Texture is correct\", function () {",
+											"    pm.expect(response.texture).to.eql(requestBody.texture);",
+											"});",
+											"",
+											"pm.globals.set(\"testTexture\", response.texture);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"texture\" : \"chewy\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/textures",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"textures"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "aerated",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {",
+											"    pm.response.to.have.status(201);",
+											"});",
+											"",
+											"const response = pm.response.json();",
+											"const requestBody = JSON.parse(pm.request.body.raw);",
+											"",
+											"pm.test(\"Success message is correct\", function () {",
+											"    pm.expect(response).to.have.property(\"message\", \"Texture created successfully!\");",
+											"});",
+											"",
+											"pm.test(\"Texture is correct\", function () {",
+											"    pm.expect(response.texture).to.eql(requestBody.texture);",
+											"});",
+											"",
+											"pm.globals.set(\"testTexture\", response.texture);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"texture\" : \"aerated\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/textures",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"textures"
 									]
 								}
 							},

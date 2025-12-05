@@ -57,29 +57,4 @@ router.get("/api/v1/recommendations/:recipeId/texts", async function(req, res, n
     }
 });
 
-// Get a specific recipe-text pair
-// For request parameters you can seperate multiple parameters with either a "." or "-" without it counting as regex, so I decided to use a "-" here
-router.get("/api/v1/recommendations/:recipeId-:textId", async function(req, res, next) {
-    try {
-        const recipeId = req.params.recipeId;
-        const textId = req.params.textId;
-        if (isNaN(recipeId) || isNaN(textId)) {
-            return res.status(400).json({error : "ID must be a number!"});
-        }
-
-        const recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
-        const text = await Text.findOne({_textId : textId}).exec();
-        if (!recipe || !text) {
-            return res.status(404).json({error : "Pair not found, either the recipe or text does not exist!"});
-        }
-
-        // I have decided to not do a check if the flavor and texture tags actually match, 
-        // because in the frontend the only way users can get to this endpoint is by following the recommendations, 
-        // but even if they type it into the url manually I don't want to limit the user by only allowing the display of matching recipes and texts.
-        return res.status(200).json({message : "Pair found successfully!", recipe : recipe, text : text});
-    } catch (err) {
-        next(err);
-    }
-});
-
 module.exports = router;

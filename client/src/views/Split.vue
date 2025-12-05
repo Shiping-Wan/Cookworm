@@ -32,10 +32,10 @@
             </b-row>
 
             <b-row class="mx-auto my-2 border rounded" v-show="showTextInfo">
-              <b-row v-show="durationExists">
+              <b-row>
                  <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
               </b-row>
-              <b-row v-show="difficultyExists">
+              <b-row>
                <b-col class="mx-auto my-2">Release date: {{ date }}</b-col>
               </b-row>
               <b-row>
