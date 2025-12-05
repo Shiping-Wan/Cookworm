@@ -73,8 +73,7 @@ router.post("/api/v1/users", async function(req, res, next) {
 
         // HTTP status code: 201 Created
         return res.status(201).json({
-            message : "User account registered!",
-            email: email
+            message : "User account registered!"
         });
     } catch (err) {
         next(err);
@@ -130,8 +129,7 @@ router.post("/api/v1/users/login", async function(req, res, next) {
         req.session.currentUser = email;
 
         return res.status(200).json({
-            message : "Successfully logged in!",
-            email : email
+            message : "Successfully logged in!"
         });
     } catch (err) {
         next(err);
@@ -141,10 +139,11 @@ router.post("/api/v1/users/login", async function(req, res, next) {
 // Endpoint for checking if the user if logged in
 router.get("/api/v1/users/auth", async function(req, res, next) {
     try {
-        if (req.session.currentUser) {
+        const user = req.sessionID;
+        if (user) {
             return res.status(200).json({
                 message : "User is logged in!",
-                user : req.session.currentUser
+                user : user
             });
         } else {
             return res.status(401).json({error : "User is not logged in!"});

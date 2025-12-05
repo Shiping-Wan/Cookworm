@@ -19,7 +19,7 @@ const texturesController = require("./controllers/textures");
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
 const port = process.env.PORT || 3000;
 const secret = process.env.SESSION_SECRET;
-const MAX_AGE = 1000 * 60 * 60;  // in milliseconds => 1 hour long
+const MAX_AGE = 1000 * 60 * 60;  // For future to add in cookies: in milliseconds => 1 hour long
 
 // Connect to MongoDB
 mongoose.connect(mongoURI).catch(function(err) {
@@ -35,18 +35,16 @@ const app = express();
 
 // Set up express session
 app.use(session({
-    name : "sessionID",
     secret : secret || "super_secret_key_alternative",
     store : MongoStore.create({
         mongoUrl : process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB",
         ttl: 14 * 24 * 60 * 60 // = 14 days. Default
     }),
-    resave : false, // Ensures that the session is not saved when it has not been modified
-    saveUninitialized : false, // Ensures that "un-initialized" (= new but not modified) session is not saved
+    resave : true, // Forces the session to be saved back to the session store, even if the session was never modified during the request.
+    saveUninitialized : true, // Forces a session that is “uninitialized” (= new but not modified) to be saved to the store.
     cookie : {
-        path : "/",
-        httpOnly : true,
-        maxAge : MAX_AGE // The max duration until expiry is 1 hour long
+        httpOnly : false,
+        secure : false
     }
 }));
 
@@ -57,10 +55,7 @@ app.use(express.json());
 app.use(morgan("dev"));
 // Enable cross-origin resource sharing for frontend must be registered before api
 app.options("*", cors());
-app.use(cors({
-    origin: ["http://localhost:5173", "http://localhost:5173"], // For future: Please fix
-    credentials : true
-}));
+app.use(cors());
 
 // Import routes
 app.get("/api", function(req, res) {
