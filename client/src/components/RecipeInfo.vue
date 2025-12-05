@@ -7,10 +7,10 @@
             <recipe-recommendations></recipe-recommendations>
           </b-col>
           <b-col>
-            <b-row>
+            <b-row v-show="durationExists">
                 <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
             </b-row>
-            <b-row>
+            <b-row v-show="difficultyExists">
                 <b-col class="mx-auto my-2">Difficulty: {{ difficulty }}</b-col>
             </b-row>
             <b-row>
@@ -45,7 +45,9 @@ export default {
       author: '',
       flavors: '',
       textures: '',
-      show: true // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
+      show: true, // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
+      durationExists: true,
+      difficultyExists: true
     }
   },
   methods: {
@@ -56,6 +58,13 @@ export default {
         .then(async response => {
           const author = response.data.recipe.author
           const user = await Api.get('/users/' + author)
+
+          if (!response.data.recipe.duration) {
+            this.durationExists = false
+          }
+          if (!response.data.recipe.difficulty) {
+            this.difficultyExists = false
+          }
 
           this.duration = response.data.recipe.duration
           this.difficulty = response.data.recipe.difficulty

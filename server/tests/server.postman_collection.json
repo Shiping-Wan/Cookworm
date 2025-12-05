@@ -8131,6 +8131,338 @@
 								}
 							},
 							"response": []
+						},
+						{
+							"name": "Recipe 3 - Gravy",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Ingredients are correct\", function () {\r",
+											"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Instructions are correct\", function () {\r",
+											"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"recipeTitle\" : \"Gravy\",\r\n    \"ingredients\" : [\"1 - Chicken stock cube\", \"1 - Beef stock cube\", \"550ml - Boiling water\", \"60g - unsalted butter\", \"4Tbsp - Flour\", \"1/2Tsp - Garlic powder\", \"1/4Tsp - Ground black pepper\"],\r\n    \"instructions\" : \"1. Crumble cubes into boiling water, mix to dissolve. 2. Melt butter in a saucepan over medium heat. 3. Add flour, garlic powder and pepper. Mix into butter with a wooden spoon or whisk. 4. While stirring, slowly pour in half the liquid. Once incorporated into the flour butter roux (it will thicken quickly), add remaining liquid and mix. 5. Stir for 1.5 – 2 minutes until it thickens to a gravy consistency (it's quick as water is already hot). Taste, add more salt and pepper if needed. 6. Serve over chops, steak, sausages, veggies, roast chicken, pork, beef, lamb.\",\r\n    \"duration\" : 5,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/recipes",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"recipes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Recipe 4 - Without duration",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Ingredients are correct\", function () {\r",
+											"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Instructions are correct\", function () {\r",
+											"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"recipeTitle\" : \"The infinity sushi\",\r\n    \"ingredients\" : [\"infinite - Salmon\", \"infinite - Rice\", \"infinite - Nori\"],\r\n    \"instructions\" : \"Keep rolling sushi until the heat death of the universe!\",\r\n    \"difficulty\" : \"impossible\",\r\n    \"flavorProfiles\" : [\"spicy\", \"salty\"],\r\n    \"textures\" : [\"crunchy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/recipes",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"recipes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Recipe 5 - Without difficulty",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Ingredients are correct\", function () {\r",
+											"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Instructions are correct\", function () {\r",
+											"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"recipeTitle\" : \"The sandwich\",\r\n    \"ingredients\" : [\"2 slices - any bread you have\", \"however much you want - sliced meat\", \"whatever amount of - veggies\", \"good amount of - sauce\"],\r\n    \"instructions\" : \"Just put it together, it's not rocket science!\",\r\n    \"duration\" : \"5\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/recipes",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"recipes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Recipe 6 - Without either",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Ingredients are correct\", function () {\r",
+											"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Instructions are correct\", function () {\r",
+											"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"recipeTitle\" : \"Fire\",\r\n    \"ingredients\" : [\"some - kindling\", \"a bundle of - sticks\", \"1 - rock that has metal in it so it can create sparks\"],\r\n    \"instructions\" : \"Just smash it together, it's not rocket science, but might take a while!\",\r\n    \"flavorProfiles\" : [\"sweet\", \"spicy\"],\r\n    \"textures\" : [\"crunchy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/recipes",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"recipes"
+									]
+								}
+							},
+							"response": []
 						}
 					]
 				}
