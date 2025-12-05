@@ -4,6 +4,10 @@
         <b-row>
           <!--Recipe column-->
           <b-col id="split" class="table-responsive">
+            <b-row v-show="showRecipeInfo">
+              <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
+            </b-row>
+
             <b-row class="mx-auto my-2 border rounded" v-show="showRecipeInfo">
               <b-row v-show="durationExists">
                 <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
@@ -15,6 +19,7 @@
                 <b-col class="mx-auto my-2">Author: {{ recipeAuthor }}</b-col>
               </b-row>
             </b-row>
+
             <b-row>
               <recipe-content></recipe-content>
             </b-row>
@@ -22,6 +27,10 @@
 
           <!--Text column-->
           <b-col id="split" class="table-responsive">
+            <b-row v-show="showTextInfo">
+              <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
+            </b-row>
+
             <b-row class="mx-auto my-2 border rounded" v-show="showTextInfo">
               <b-row v-show="durationExists">
                  <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
@@ -33,6 +42,7 @@
                 <b-col class="mx-auto my-2">Author: {{ textAuthor }}</b-col>
               </b-row>
             </b-row>
+
             <b-row>
               <text-content></text-content>
             </b-row>
@@ -101,7 +111,7 @@ export default {
           this.length = response.data.text.textLength
           // Using substring here to get only the year, month and day for the release date (YYYY-MM-DD)
           this.date = response.data.text.releaseDate.substring(0, 10)
-          this.author = user.data.username
+          this.textAuthor = user.data.username
         })
         .catch(error => {
           console.error(error.response)
@@ -119,7 +129,8 @@ export default {
 
 <style>
 #split{
-  /*Setting the height of the split screen */
+  /*Setting the height of the split screen to be the height of the page minus the navbar height + a little margin,
+  so the scroll bar shows up for both split screens before an outer scrollbar would show up for the whole page.*/
   max-height: calc(100vh - 76px);
 }
 </style>
