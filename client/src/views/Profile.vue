@@ -1,21 +1,13 @@
 <template>
   <!-- Page screen if user is logged in -->
   <div v-if="email.length">
-    <b-button v-b-toggle.ProfileSidebar class="m my-1">Toggle Sidebar Icon</b-button>
-    <b-sidebar id="ProfileSidebar" title="My profile" fluid="sm" bg-variant="secondary" shadow>
-      <div class="px-2 py-1">
-        <!-- For future: Add search bar for sidebar -->
-        <nav class="mb-3">
-          <b-nav vertical @click="hide">
-            <b-nav-item to="/profile/settings">Profile settings</b-nav-item>
-            <b-nav-item to="/profile/content">My creations</b-nav-item>
-            <b-nav-item>
-              <!-- To log out + alert -->
-            </b-nav-item>
-          </b-nav>
-        </nav>
-      </div>
-    </b-sidebar>
+
+    <ul class="nav nav-pills nav-stacked">
+      <li role="presentation" class="active"><a href="#">Home</a></li>
+      <li role="presentation"><a href="#">Profile</a></li>
+      <li role="presentation"><a href="#">Messages</a></li>
+    </ul>
+
   </div>
 
   <!-- Page screen if user is not logged in -->
