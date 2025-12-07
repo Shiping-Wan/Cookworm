@@ -10,7 +10,7 @@
 
     <b-row>
       <b-col cols="9" class="mx-auto">
-        <b-card
+        <b-card id="content-card"
           v-for="content in results"
           :key="content.type + '-' + content.id"
           class="mb-3 result-card"
@@ -159,8 +159,9 @@ export default {
 }
 </script>
 
-<style>
-.btn_message {
-  margin-bottom: 1em;
+<style scoped>
+#content-card:hover {
+  background-color: #b4b4b4;
+  cursor: pointer;
 }
 </style>
