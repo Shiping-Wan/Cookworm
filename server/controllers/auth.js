@@ -26,10 +26,23 @@ router.post("/api/v1/users", async function(req, res, next) {
         const email = req.body.email.toLowerCase().trim();
         const password = req.body.password;
         const username = req.body.username;
+        const regex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/; // To check if email is valid
 
-        if (!email || !password) {
+        if (!email) {
             // HTTP status code: 400 Malformed request syntax
-            return res.status(400).json({error : "Missing email or password!"});
+            return res.status(400).json({error : "Missing email!"});
+        }
+
+        if (!password) {
+            return res.status(400).json({error : "Missing password!"});
+        }
+
+        if (!username) {
+            return res.status(400).json({error : "Missing username!"});
+        }
+
+        if (!regex.test(email)) {
+            return res.status(400).json({error : "Invalid email!"});
         }
 
         if (password.length < MIN_LENGTH) {
@@ -93,8 +106,12 @@ router.post("/api/v1/users/login", async function(req, res, next) {
         const email = req.body.email.toLowerCase().trim();
         const password = req.body.password;
 
-        if (!email || !password) {
-            return res.status(400).json({error : "Missing email or password!"});
+        if (!email) {
+            return res.status(400).json({error : "Missing email!"});
+        }
+
+        if (!password) {
+            return res.status(400).json({error : "Missing password!"});
         }
 
         const user = await User.findOne({ email : email }).exec();
@@ -131,7 +148,12 @@ router.get("/api/v1/users/:email", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        return res.status(200).json({message : "User found with the provided email!"});
+        // We return the username because we use this endpoint to get the author's username when displaying content, 
+        // since displaying the email would be a security risk.
+        return res.status(200).json({
+            message : "User found with the provided email!",
+            username : user.username
+        });
     } catch (err) {
         next(err);
     }

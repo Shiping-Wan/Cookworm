@@ -3,8 +3,8 @@
 		"_postman_id": "529345bb-6a51-45db-b940-c0c1085c66db",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "50012783",
-		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50012783"
+		"_exporter_id": "50050601",
+		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50050601"
 	},
 	"item": [
 		{
@@ -83,7 +83,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password!\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing password!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -398,7 +398,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"Missing email or password!\");",
+									"    pm.expect(response).to.have.property(\"error\", \"Missing password!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -6342,6 +6342,357 @@
 						}
 					},
 					"response": []
+				}
+			]
+		},
+		{
+			"name": "website content",
+			"item": [
+				{
+					"name": "texts",
+					"item": [
+						{
+							"name": "Text 1 - Short example",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"A story about examples\",\r\n    \"textBody\" : \"There once lived a child who liked to set example text. The end.\",\r\n    \"flavorProfiles\" : [\"sweet\", \"sour\"],\r\n    \"textures\" : [\"smooth\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Text 2 - Mystery excerpt",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Literature created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.text.textTitle).to.eql(requestBody.textTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Content is correct\", function () {\r",
+											"    pm.expect(response.text.textBody).to.eql(requestBody.textBody);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.text.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.text.flavorProfile).to.eql(requestBody.flavorProfile);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.text.texture).to.eql(requestBody.texture);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testText\", response.text._textId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"protocolProfileBehavior": {
+								"disableCookies": false
+							},
+							"request": {
+								"auth": {
+									"type": "noauth"
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"textTitle\" : \"The sheathed scarlet\",\r\n    \"textBody\" : \"That night the baroness went straight to her room after dinner, taking little time for the lady to fall asleep. The maids in the dining room were cleaning away the cutlery and getting the castle cleaned up for the night. Suddenly a scream could be heard coming from the baroness' room. As the house's head butler rushed to the room he carefully opened the door and stepped inside. The room was dark and he noticed the window was left ajar, the curtains blowing in the wind. As he looked to the bed he saw the lady's body lying there in a pool of her own blood - she had been murdered.\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/texts",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"texts"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "recipes",
+					"item": [
+						{
+							"name": "Recipe 1 - Instant noodles",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Ingredients are correct\", function () {\r",
+											"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Instructions are correct\", function () {\r",
+											"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"recipeTitle\" : \"Instant noodles\",\r\n    \"ingredients\" : [\"1 pack - Instant noodles\", \"350ml - Water\"],\r\n    \"instructions\" : \"Put the pack of noodles and the contents of the seasoning packet into the boiling water and cook for 3 minutes.\",\r\n    \"duration\" : 3,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\"],\r\n    \"textures\" : [\"chewy\", \"liquid\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/recipes",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"recipes"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Recipe 2 - Cheese sauce",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"exec": [
+											"pm.test(\"Response status code is 201\", function () {\r",
+											"    pm.response.to.have.status(201);\r",
+											"});\r",
+											"\r",
+											"const requestBody = JSON.parse(pm.request.body.raw);\r",
+											"const response = pm.response.json();\r",
+											"\r",
+											"pm.test(\"Success message is correct\", function () {\r",
+											"    pm.expect(response).to.have.property(\"message\", \"Recipe created successfully!\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Title is correct\", function () {\r",
+											"    pm.expect(response.recipe.recipeTitle).to.eql(requestBody.recipeTitle);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Ingredients are correct\", function () {\r",
+											"    pm.expect(response.recipe.ingredients).to.eql(requestBody.ingredients);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Instructions are correct\", function () {\r",
+											"    pm.expect(response.recipe.instructions).to.eql(requestBody.instructions);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Author is logged in and correct\", function () {\r",
+											"    const expectedAuthor = pm.environment.get(\"currentUser\");\r",
+											"    pm.expect(response.recipe.author).to.eql(expectedAuthor);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Flavor tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.flavorProfiles).to.eql(requestBody.flavorProfiles);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Texture tags are correct\", function () {\r",
+											"    pm.expect(response.recipe.textures).to.eql(requestBody.textures);\r",
+											"});\r",
+											"\r",
+											"pm.globals.set(\"testRecipe\", response.recipe._recipeId);"
+										],
+										"type": "text/javascript",
+										"packages": {},
+										"requests": {}
+									}
+								}
+							],
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"recipeTitle\" : \"Cheese sauce\",\r\n    \"ingredients\" : [\"750ml - Milk\", \"6Tbsp - Flour\", \"50g - Butter\", \"150g - Shredded hard or semi-hard cheese, like cheddar or emmental\", \"1 big pinch - Salt and pepper\", \"1Tsp - Grated nutmeg\"],\r\n    \"instructions\" : \"Add the butter, flour and milk to a pan and turn the heat on to medium. Whisk the ingredients together until the flour has combined with the milk. Whisk continously until the butter has melted and once the sauce starts bubbling add the spices. Cook while whisking for another 2-3 minutes, the sauce should become thick and creamy. After the sauce has fully cooked add the shredded cheese and immediately turn off the heat, whisking into the cheese into the still warm sauce.\",\r\n    \"duration\" : 15,\r\n    \"difficulty\" : \"easy\",\r\n    \"flavorProfiles\" : [\"savory\", \"salty\"],\r\n    \"textures\" : [\"creamy\"]\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{host}}/api/v1/recipes",
+									"host": [
+										"{{host}}"
+									],
+									"path": [
+										"api",
+										"v1",
+										"recipes"
+									]
+								}
+							},
+							"response": []
+						}
+					]
 				}
 			]
 		},
