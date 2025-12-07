@@ -3,8 +3,11 @@
     <h1 class="display-5 fw-bold text-center">Search Results</h1>
     <p class="fs-4 text-center">Search results for: {{ searchPrompt || '' }}</p>
 
-    <b-nav-form class="w-50 mx-auto mb-4" @submit.prevent="combineResults">
-      <b-form-input v-model="searchPrompt" size="lg" placeholder="Search here" />
+    <b-nav-form class="w-50 mx-auto mb-4" @submit.prevent="handleSubmit">
+      <b-form-input
+        v-model="input"
+        size="lg"
+        placeholder="Search here" />
       <b-button size="lg" class="ml-2" type="submit">Enter</b-button>
     </b-nav-form>
 
@@ -44,6 +47,7 @@ export default {
   data() {
     return {
       searchPrompt: '',
+      input: '',
       currentPage: 1,
       limit: 5,
       totalCount: 0,
@@ -55,6 +59,13 @@ export default {
     }
   },
   methods: {
+    handleSubmit() {
+      this.searchPrompt = this.input.trim()
+      // Reset the page on a new search
+      this.currentPage = 1
+      this.combineResults()
+    },
+
     async getTexts() {
       try {
         const params = { search: this.searchPrompt }
