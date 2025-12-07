@@ -50,7 +50,7 @@ export default {
       totalPages: 0,
       // All results from the queries
       allResults: [],
-      // The currently visible slice of 'allResults' on a page based on the calculated offset
+      // The currently visible slice of 'allResults' on a specific page based on the calculated offset
       results: []
     }
   },
@@ -116,6 +116,11 @@ export default {
 
         // Combine two arrays into one
         this.allResults = [...texts, ...recipes]
+
+        // Sort the allResults array by alphabetical order of the title, using localCompare
+        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare
+        this.allResults.sort((a, b) => a.title.localeCompare(b.title))
+
         // Reset the page on a new search
         this.currentPage = 1
 
