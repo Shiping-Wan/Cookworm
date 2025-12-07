@@ -23,7 +23,7 @@
           <p class="text-muted mb-0">{{ content.preview }}...</p>
         </b-card>
 
-        <p v-if="results.length === 0" class="text-center text-muted">No results found.</p>
+        <p v-if="!results.length" class="text-center text-muted">No results found.</p>
 
         <b-pagination
           v-if="totalPages > 1"
@@ -131,9 +131,6 @@ export default {
         // Sort the allResults array by alphabetical order of the title, using localCompare
         // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare
         this.allResults.sort((a, b) => a.title.localeCompare(b.title))
-
-        // Reset the page on a new search
-        this.currentPage = 1
 
         this.totalCount = this.allResults.length
         this.totalPages = Math.ceil(this.totalCount / this.limit)
