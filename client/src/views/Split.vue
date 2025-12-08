@@ -1,55 +1,55 @@
 <template>
-    <div>
-      <b-container>
-        <b-row>
-          <!--Recipe column-->
-          <b-col id="split" class="table-responsive">
-            <b-row v-show="showRecipeInfo">
-              <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
-            </b-row>
+  <div>
+    <b-container>
+      <b-row>
+        <!--Recipe column-->
+        <b-col id="split" class="table-responsive">
+          <b-row v-show="showRecipeInfo">
+            <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
+          </b-row>
 
-            <b-row class="mx-auto my-2 border rounded" v-show="showRecipeInfo">
-              <b-row v-show="durationExists">
-                <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
-              </b-row>
-              <b-row v-show="difficultyExists">
-                <b-col class="mx-auto my-2">Difficulty: {{ difficulty }}</b-col>
-              </b-row>
-              <b-row>
-                <b-col class="mx-auto my-2">Author: {{ recipeAuthor }}</b-col>
-              </b-row>
+          <b-row class="mx-auto my-2 border rounded" v-show="showRecipeInfo">
+            <b-row v-show="durationExists">
+              <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
             </b-row>
-
+            <b-row v-show="difficultyExists">
+              <b-col class="mx-auto my-2">Difficulty: {{ difficulty }}</b-col>
+            </b-row>
             <b-row>
-              <recipe-content></recipe-content>
+              <b-col class="mx-auto my-2">Author: {{ recipeAuthor }}</b-col>
             </b-row>
-          </b-col>
+          </b-row>
 
-          <!--Text column-->
-          <b-col id="split" class="table-responsive">
-            <b-row v-show="showTextInfo">
-              <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
-            </b-row>
+          <b-row>
+            <recipe-content></recipe-content>
+          </b-row>
+        </b-col>
 
-            <b-row class="mx-auto my-2 border rounded" v-show="showTextInfo">
-              <b-row>
-                 <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
-              </b-row>
-              <b-row>
-               <b-col class="mx-auto my-2">Release date: {{ date }}</b-col>
-              </b-row>
-              <b-row>
-                <b-col class="mx-auto my-2">Author: {{ textAuthor }}</b-col>
-              </b-row>
-            </b-row>
+        <!--Text column-->
+        <b-col id="split" class="table-responsive">
+          <b-row v-show="showTextInfo">
+            <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
+          </b-row>
 
+          <b-row class="mx-auto my-2 border rounded" v-show="showTextInfo">
             <b-row>
-              <text-content></text-content>
+              <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
             </b-row>
-          </b-col>
-        </b-row>
-      </b-container>
-    </div>
+            <b-row>
+              <b-col class="mx-auto my-2">Release date: {{ date }}</b-col>
+            </b-row>
+            <b-row>
+              <b-col class="mx-auto my-2">Author: {{ textAuthor }}</b-col>
+            </b-row>
+          </b-row>
+
+          <b-row>
+            <text-content></text-content>
+          </b-row>
+        </b-col>
+      </b-row>
+    </b-container>
+  </div>
 </template>
 
 <script>

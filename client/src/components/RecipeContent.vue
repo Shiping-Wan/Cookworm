@@ -1,24 +1,24 @@
 <template>
-    <div>
-      <!--Titles-->
-      <hr class="border-3">
-      <!-- This title only shows up if there is an error, displaying the status code and message -->
-      <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
-      <h1 class="display-5 fw-bold">{{ title }}</h1>
-      <hr class="border-3">
+  <div>
+    <!--Titles-->
+    <hr class="border-3">
+    <!-- This title only shows up if there is an error, displaying the status code and message -->
+    <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
+    <h1 class="display-5 fw-bold">{{ title }}</h1>
+    <hr class="border-3">
 
-      <!--Content-->
-      <b-container class="text-start">
-        <b-row>
-            <b-col cols="4" class="mx-auto my-2">
-                <ul class="list-group">
-                    <li v-for="ingredient in this.ingredients" :key="ingredient" class="list-group-item"> {{ ingredient }}</li>
-                </ul>
-            </b-col>
-            <b-col cols="8" class="mx-auto my-2">{{ instructions }}</b-col>
-        </b-row>
-       </b-container>
-    </div>
+    <!--Content-->
+    <b-container class="text-start">
+      <b-row>
+          <b-col cols="4" class="mx-auto my-2">
+              <ul class="list-group">
+                <li v-for="ingredient in this.ingredients" :key="ingredient" class="list-group-item"> {{ ingredient }}</li>
+              </ul>
+          </b-col>
+          <b-col cols="8" class="mx-auto my-2">{{ instructions }}</b-col>
+      </b-row>
+      </b-container>
+  </div>
 </template>
 
 <script>

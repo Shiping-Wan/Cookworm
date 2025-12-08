@@ -1,7 +1,7 @@
 <template>
-    <div>
-      <text-info></text-info>
-      <text-content></text-content>
+  <div>
+    <text-info></text-info>
+    <text-content></text-content>
   </div>
 </template>
 

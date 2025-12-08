@@ -1,7 +1,7 @@
 <template>
-    <div>
-      <recipe-info></recipe-info>
-      <recipe-content></recipe-content>
+  <div>
+    <recipe-info></recipe-info>
+    <recipe-content></recipe-content>
   </div>
 </template>
 

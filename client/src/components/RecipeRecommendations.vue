@@ -1,10 +1,10 @@
 <template>
-    <div>
+  <div>
     <b-row class="mx-auto">{{ recommendationsMessage }}</b-row>
-            <b-row v-for="text in this.texts" :key="text" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
-              <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + this.$route.params.recipeId + '-' + text._textId}">{{ text.textTitle }}</b-link>
-            </b-row>
-    </div>
+    <b-row v-for="text in this.texts" :key="text" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
+      <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + this.$route.params.recipeId + '-' + text._textId}">{{ text.textTitle }}</b-link>
+    </b-row>
+  </div>
 </template>
 
 <script>

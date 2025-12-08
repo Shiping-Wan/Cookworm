@@ -1,15 +1,15 @@
 <template>
-    <div>
-      <!--Titles-->
-      <hr class="border-3">
-      <!-- This title only shows up if there is an error, displaying the status code and message -->
-      <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
-      <h1 class="display-5 fw-bold">{{ title }}</h1>
-      <hr class="border-3">
+  <div>
+    <!--Titles-->
+    <hr class="border-3">
+    <!-- This title only shows up if there is an error, displaying the status code and message -->
+    <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
+    <h1 class="display-5 fw-bold">{{ title }}</h1>
+    <hr class="border-3">
 
-      <!--Content-->
-      <b-container class="text-start">{{ body }}</b-container>
-    </div>
+    <!--Content-->
+    <b-container class="text-start">{{ body }}</b-container>
+  </div>
 </template>
 
 <script>

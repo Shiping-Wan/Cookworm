@@ -1,31 +1,31 @@
 <template>
-    <!--Information panel-->
-      <b-container class="my-2 " v-show="show">
-        <b-row class="mx-auto my-2 border rounded">
-          <b-col cols="6" class="mx-auto my-2 table-responsive">
-            <text-recommendations></text-recommendations>
-          </b-col>
-          <b-col>
-            <b-row>
-                <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
-            </b-row>
-            <b-row>
-                <b-col class="mx-auto my-2">Release date: {{ date }}</b-col>
-            </b-row>
-            <b-row>
-                <b-col class="mx-auto my-2">Author: {{ author }}</b-col>
-            </b-row>
-          </b-col>
+  <!--Information panel-->
+  <b-container class="my-2 " v-show="show">
+    <b-row class="mx-auto my-2 border rounded">
+      <b-col cols="6" class="mx-auto my-2 table-responsive">
+        <text-recommendations></text-recommendations>
+      </b-col>
+      <b-col>
+        <b-row>
+          <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
         </b-row>
-        <b-row class="mx-auto my-2 border rounded">
-          <b-col class="mx-auto my-2">Flavors:
-            <div v-for="flavor in this.flavors" :key="flavor">{{ flavor }}</div>
-          </b-col>
-          <b-col class="mx-auto my-2">Textures:
-            <div v-for="texture in this.textures" :key="texture"> {{ texture }}</div>
-          </b-col>
+        <b-row>
+          <b-col class="mx-auto my-2">Release date: {{ date }}</b-col>
         </b-row>
-      </b-container>
+        <b-row>
+          <b-col class="mx-auto my-2">Author: {{ author }}</b-col>
+        </b-row>
+      </b-col>
+    </b-row>
+    <b-row class="mx-auto my-2 border rounded">
+      <b-col class="mx-auto my-2">Flavors:
+        <div v-for="flavor in this.flavors" :key="flavor">{{ flavor }}</div>
+      </b-col>
+      <b-col class="mx-auto my-2">Textures:
+        <div v-for="texture in this.textures" :key="texture"> {{ texture }}</div>
+      </b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
