@@ -1,0 +1,110 @@
+<template>
+  <b-card header="Filters" class="mb-3">
+    <div>
+      <h5>Flavors</h5>
+      <b-form-checkbox-group v-model="selectedFlavors" stacked>
+        <b-form-checkbox
+          v-for="flavor in flavors"
+          :key="flavor._id"
+          :value="flavor.flavor"
+        >
+          {{ flavor.flavor }}
+        </b-form-checkbox>
+      </b-form-checkbox-group>
+    </div>
+
+    <div class="mt-3">
+      <h5>Textures</h5>
+      <b-form-checkbox-group v-model="selectedTextures" stacked>
+        <b-form-checkbox
+          v-for="texture in textures"
+          :key="texture._id"
+          :value="texture.texture"
+        >
+          {{ texture.texture }}
+        </b-form-checkbox>
+      </b-form-checkbox-group>
+    </div>
+
+    <div class="mt-3">
+      <h5>Content Types</h5>
+      <b-form-checkbox
+        value="text"
+        :disabled="selectedContent.includes('recipe')"
+      >
+        Texts
+      </b-form-checkbox>
+
+      <b-form-checkbox
+        value="recipe"
+        :disabled="selectedContent.includes('text')"
+      >
+        Recipes
+      </b-form-checkbox>
+    </div>
+  </b-card>
+</template>
+
+<script>
+import { Api } from '@/Api'
+
+export default {
+  name: 'FiltersSidebar',
+
+  data() {
+    return {
+      flavors: [],
+      textures: [],
+      selectedFlavors: [],
+      selectedTextures: [],
+      selectedContent: []
+    }
+  },
+
+  watch: {
+    selectedFlavors: 'emitFilters',
+    selectedTextures: 'emitFilters',
+    selectedContent: 'emitFilters'
+  },
+
+  methods: {
+    emitFilters() {
+      // This event will be received in Search.vue to update the content filtering
+      this.$emit('filtersChanged', {
+        flavors: this.selectedFlavors,
+        textures: this.selectedTextures,
+        contentTypes: this.selectedContent
+      })
+    },
+
+    async getFlavors() {
+      try {
+        const flavorResponse = await Api.get('/flavors')
+        this.flavors = flavorResponse.data.flavors
+      } catch (error) {
+        console.error(error.response)
+      }
+    },
+
+    async getTextures() {
+      try {
+        const textureResponse = await Api.get('/textures')
+        this.textures = textureResponse.data.textures
+      } catch (error) {
+        console.error(error.response)
+      }
+    }
+  },
+
+  beforeMount() {
+    this.getFlavors()
+    this.getTextures()
+  }
+}
+</script>
+
+<style scoped>
+h5 {
+  font-weight: 600;
+}
+</style>
