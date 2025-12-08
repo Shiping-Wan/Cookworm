@@ -8,10 +8,10 @@ const textSchema = new Schema({
     "textBody" : {type: String, required: true},
     "textLength" : {type: Number},
     "releaseDate" : {type: Date, default: Date.now()},
-    "author" : {type: String, immutable: true, required: true, ref: "User"},
-    "likedBy" : [{type: String, ref: "User"}],
-    "flavorProfiles" : [{type: String, required: true, ref: "Flavor"}],
-    "textures" : [{type: String, required: true, ref: "Texture"}]
+    "author" : {type: Schema.Types.ObjectId, immutable: true, required: true, ref: "User"},
+    "likedBy" : [{type: Schema.Types.ObjectId, ref: "User"}],
+    "flavorProfiles" : [{type: Schema.Types.ObjectId, required: true, ref: "Flavor"}],
+    "textures" : [{type: Schema.Types.ObjectId, required: true, ref: "Texture"}]
 });
 
 
