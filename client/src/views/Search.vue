@@ -77,6 +77,12 @@ export default {
       this.fetchResults()
     },
 
+    handleFiltersChanged(filters) {
+      this.activeFilters = filters
+      this.currentPage = 1
+      this.fetchResults()
+    },
+
     async fetchResults() {
       try {
         const params = {
@@ -84,18 +90,10 @@ export default {
           page: this.currentPage
         }
 
-        const types = this.activeFilters.contentTypes
+        const type = this.activeFilters.contentTypes
 
-        // If both types selected, display nothing. No item can be text and recipe simultaneously.
-        if (types.length === 2) {
-          this.results = []
-          this.totalCount = 0
-          this.totalPages = 0
-          return
-        }
-
-        if (types.length === 1) {
-          params.type = types[0]
+        if (type === 'text' || type === 'recipe') {
+          params.type = type
         }
 
         // Flavor filters
@@ -116,12 +114,6 @@ export default {
       } catch (error) {
         console.error(error)
       }
-    },
-
-    handleFiltersChanged(filters) {
-      this.activeFilters = filters
-      this.currentPage = 1
-      this.fetchResults()
     },
 
     goToContent(item) {

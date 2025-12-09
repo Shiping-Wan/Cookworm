@@ -28,19 +28,11 @@
 
     <div class="mt-3">
       <h5>Content Types</h5>
-      <b-form-checkbox
-        value="text"
-        :disabled="selectedContent.includes('recipe')"
-      >
-        Texts
-      </b-form-checkbox>
-
-      <b-form-checkbox
-        value="recipe"
-        :disabled="selectedContent.includes('text')"
-      >
-        Recipes
-      </b-form-checkbox>
+      <b-form-group v-slot="{ ariaDescribedby }">
+        <b-form-radio v-model="selectedContent" :aria-describedby="ariaDescribedby" value="text">Texts</b-form-radio>
+        <b-form-radio v-model="selectedContent" :aria-describedby="ariaDescribedby" value="recipe">Recipes</b-form-radio>
+        <b-form-radio v-model="selectedContent" :aria-describedby="ariaDescribedby" value="both">Both Content Types</b-form-radio>
+      </b-form-group>
     </div>
   </b-card>
 </template>
@@ -57,7 +49,7 @@ export default {
       textures: [],
       selectedFlavors: [],
       selectedTextures: [],
-      selectedContent: []
+      selectedContent: 'both'
     }
   },
 
