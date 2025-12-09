@@ -2,7 +2,6 @@ const express = require("express");
 const router = express.Router();
 
 const Text = require("../models/text");
-const Recipe = require("../models/recipe");
 const Flavor = require("../models/flavor");
 const Texture = require("../models/texture");
 
