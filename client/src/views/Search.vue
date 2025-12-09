@@ -117,11 +117,14 @@ export default {
     },
 
     goToContent(item) {
-      if (item.type === 'text') {
-        this.$router.push(`/texts/${item._textId}`)
-      } else if (item.type === 'recipe') {
-        this.$router.push(`/recipes/${item._recipeId}`)
+      if (!item.contentPageLink) {
+        console.error('Missing HATEOAS link: ', item)
+        return
       }
+
+      // Here, the content page URL comes already without the /api/v1 prefix, so it can be directly pushed.
+      const contentPageURL = item.contentPageLink
+      this.$router.push(contentPageURL)
     }
   },
 
