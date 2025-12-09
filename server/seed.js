@@ -132,11 +132,11 @@ async function seedTextsAndRecipes(users) {
             );
 
             const newRecipe = new Recipe({
-                recipeTitle: RECIPES[i]?.recipeTitle,
-                ingredients: RECIPES[i]?.ingredients,
-                instructions: RECIPES[i]?.instructions,
-                duration: RECIPES[i]?.duration || null,
-                difficulty: RECIPES[i]?.difficulty || null,
+                recipeTitle: RECIPES[i].recipeTitle,
+                ingredients: RECIPES[i].ingredients,
+                instructions: RECIPES[i].instructions,
+                duration: RECIPES[i].duration || null,
+                difficulty: RECIPES[i].difficulty || null,
                 author,
                 flavorProfiles: recipeFlavorIds,
                 textures: recipeTextureIds
