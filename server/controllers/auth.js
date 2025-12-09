@@ -127,7 +127,7 @@ router.post("/api/v1/users/login", async function(req, res, next) {
         }
 
         // Updating session of user to register/save the now logged in state
-        req.session.currentUser = _id;
+        req.session.currentUser = user._id;
 
         return res.status(200).json({
             message : "Successfully logged in!"
@@ -147,10 +147,9 @@ router.get("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        // We return the username because we use this endpoint to get the author's username when displaying content, 
-        // since displaying the email would be a security risk.
+        // We return the username because we use this endpoint to get the author's username when displaying content
         return res.status(200).json({
-            message : "User found with the provided email!",
+            message : "User found with the provided ID!",
             username : user.username
         });
     } catch (err) {
@@ -177,7 +176,7 @@ router.put("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser) !== email) {
+        if (String(currentUser) !== userID) {
             // HTTP status code: 403 Forbidden
             return res.status(403).json({error: "Incorrect user!"});
         }
@@ -227,7 +226,7 @@ router.patch("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(req.session.currentUser) !== email) {
+        if (String(req.session.currentUser) !== userID) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
@@ -271,7 +270,7 @@ router.delete("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(req.session.currentUser) !== email) {
+        if (String(req.session.currentUser) !== userID) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
