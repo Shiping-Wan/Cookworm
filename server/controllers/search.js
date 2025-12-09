@@ -136,12 +136,29 @@ router.get("/api/v1/search", async function (req, res, next) {
         // Extract the data from facet
         const results = facet.data || [];
 
+        // HATEOAS: Create succeeding link for each item to direct it to its content page
+        const HATEOASResults = results.map(item => {
+            let link;
+
+            if (item.type === "text") {
+                link = `/texts/${item.sourceId}`; // no /api/v1 prefix needed, because in frontend, that is already in our Api.vue
+            } else if (item.type === "recipe") {
+                link = `/recipes/${item.sourceId}`;
+            }
+
+            // Return everything else as it is, but add the `contentPageLink` field in the response
+            return {
+                ...item,
+                contentPageLink: link
+            };
+        });
+
         return res.status(200).json({
             page: page,
             limit: LIMIT,
             totalPages: Math.ceil(totalCount / LIMIT),
             totalCount: totalCount,
-            results: results
+            results: HATEOASResults
         });
     } catch (err) {
         next(err);
