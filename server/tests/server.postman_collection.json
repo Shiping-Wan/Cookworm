@@ -3,8 +3,8 @@
 		"_postman_id": "529345bb-6a51-45db-b940-c0c1085c66db",
 		"name": "server",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "50012783",
-		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50012783"
+		"_exporter_id": "50050601",
+		"_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-529345bb-6a51-45db-b940-c0c1085c66db?action=share&source=collection_link&creator=50050601"
 	},
 	"item": [
 		{
@@ -28,8 +28,8 @@
 									"    pm.expect(response).to.have.property(\"message\", \"User account registered!\");",
 									"});",
 									"",
-									"pm.test(\"Email in response matches email in request\", function () {",
-									"    pm.expect(requestBody.email).to.eql(response.email);",
+									"pm.test(\"Username in response matches username in request\", function () {",
+									"    pm.expect(requestBody.username).to.eql(response.username);",
 									"});"
 								],
 								"type": "text/javascript",
@@ -344,7 +344,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Success message is correct\", function () {",
-									"    pm.environment.set(\"currentUser\", response.email);",
+									"    pm.environment.set(\"currentUser\", response.user);",
 									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
 									"});"
 								],
@@ -537,7 +537,7 @@
 					"response": []
 				},
 				{
-					"name": "200 Get a user by email",
+					"name": "200 Get a user by ID",
 					"event": [
 						{
 							"listen": "test",
@@ -549,7 +549,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Success message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"message\", \"User found with the provided email!\");",
+									"    pm.expect(response).to.have.property(\"message\", \"User found with the provided ID!\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -621,7 +621,7 @@
 							}
 						],
 						"url": {
-							"raw": "{{host}}/api/v1/users/does-not-exist@gmail.com",
+							"raw": "{{host}}/api/v1/users/693824a90525417e13d50ab0",
 							"host": [
 								"{{host}}"
 							],
@@ -629,14 +629,14 @@
 								"api",
 								"v1",
 								"users",
-								"does-not-exist@gmail.com"
+								"693824a90525417e13d50ab0"
 							]
 						}
 					},
 					"response": []
 				},
 				{
-					"name": "200 Put user info by email",
+					"name": "200 Put user info by ID",
 					"event": [
 						{
 							"listen": "test",
@@ -706,6 +706,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Success message is correct\", function () {",
+									"    pm.environment.set(\"currentUser\", response.user);",
 									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
 									"});",
 									""
@@ -780,7 +781,7 @@
 							"raw": "{\n    \"password\" : \"put-new-password\",\n    \"username\" : \"put-new-name\"\n}"
 						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/does-not-exist@gmail.com",
+							"raw": "{{host}}/api/v1/users/693824a90525417e13d50ab0",
 							"host": [
 								"{{host}}"
 							],
@@ -788,7 +789,7 @@
 								"api",
 								"v1",
 								"users",
-								"does-not-exist@gmail.com"
+								"693824a90525417e13d50ab0"
 							]
 						}
 					},
@@ -945,7 +946,7 @@
 					"response": []
 				},
 				{
-					"name": "200 Patch password by email",
+					"name": "200 Patch password by ID",
 					"event": [
 						{
 							"listen": "test",
@@ -1007,6 +1008,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Success message is correct\", function () {",
+									"    pm.environment.set(\"currentUser\", response.user);",
 									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
 									"});",
 									""
@@ -1046,7 +1048,7 @@
 					"response": []
 				},
 				{
-					"name": "200 Patch username by email",
+					"name": "200 Patch username by ID",
 					"event": [
 						{
 							"listen": "test",
@@ -1155,8 +1157,7 @@
 									"const response = pm.response.json();",
 									"pm.test(\"Error message is correct\", function () {",
 									"    pm.expect(response).to.have.property(\"error\", \"User not found!\");",
-									"});",
-									""
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {},
@@ -1173,12 +1174,8 @@
 								"type": "text"
 							}
 						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n    \"username\" : \"patch-new-name\"\n}"
-						},
 						"url": {
-							"raw": "{{host}}/api/v1/users/does-not-exist@gmail.com",
+							"raw": "{{host}}/api/v1/users/693827f874e8bc73eb94c470",
 							"host": [
 								"{{host}}"
 							],
@@ -1186,7 +1183,7 @@
 								"api",
 								"v1",
 								"users",
-								"does-not-exist@gmail.com"
+								"693827f874e8bc73eb94c470"
 							]
 						}
 					},
@@ -1287,52 +1284,6 @@
 								"v1",
 								"users",
 								"{{currentUser}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "404 User not found",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 404\", function () {",
-									"    pm.response.to.have.status(404);",
-									"});",
-									"",
-									"const response = pm.response.json();",
-									"pm.test(\"Error message is correct\", function () {",
-									"    pm.expect(response).to.have.property(\"error\", \"User not found!\");",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"url": {
-							"raw": "{{host}}/api/v1/users/does-not-exist@gmail.com",
-							"host": [
-								"{{host}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"users",
-								"does-not-exist@gmail.com"
 							]
 						}
 					},
@@ -4276,7 +4227,7 @@
 									"});\r",
 									"\r",
 									"pm.test(\"Email in response matches email in request\", function () {\r",
-									"    pm.expect(requestBody.email).to.eql(response.email);\r",
+									"    pm.expect(requestBody.username).to.eql(response.username);\r",
 									"});"
 								],
 								"type": "text/javascript",
@@ -4586,7 +4537,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Success message is correct\", function () {",
-									"    pm.environment.set(\"currentUser\", response.email);",
+									"    pm.environment.set(\"currentUser\", response.user);",
 									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
 									"});"
 								],
@@ -4917,7 +4868,7 @@
 									"",
 									"const response = pm.response.json();",
 									"pm.test(\"Success message is correct\", function () {",
-									"    pm.environment.set(\"currentUser\", response.email);",
+									"    pm.environment.set(\"currentUser\", response.user);",
 									"    pm.expect(response).to.have.property(\"message\", \"Successfully logged in!\");",
 									"});"
 								],
