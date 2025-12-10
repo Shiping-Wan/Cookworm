@@ -5,8 +5,6 @@ const Text = require("../models/text");
 const Flavor = require("../models/flavor");
 const Texture = require("../models/texture");
 
-const PREVIEW_LENGTH = 120;
-
 async function tagsToIds(collection, fieldName, rawQuery) {
     // If there is no `req.query.textures` or `req.query.flavors`, i.e no raw query parameters, return empty array.
     if (!rawQuery) {
@@ -40,6 +38,7 @@ router.get("/api/v1/search", async function (req, res, next) {
         // Prevent negative page input from query
         const page = Math.max(1, parseInt(req.query.page) || 1);
 
+        const PREVIEW_LENGTH = 120;
         const LIMIT = 5;
         const SKIP = (page - 1) * LIMIT;
         const typeFilter = req.query.type;
