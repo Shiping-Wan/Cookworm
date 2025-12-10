@@ -8,7 +8,7 @@
           :key="flavor._id"
           :value="flavor.flavor"
         >
-          {{ flavor.flavor }}
+          {{ flavor.flavor.charAt(0).toUpperCase() + flavor.flavor.slice(1) }}
         </b-form-checkbox>
       </b-form-checkbox-group>
     </div>
@@ -21,7 +21,7 @@
           :key="texture._id"
           :value="texture.texture"
         >
-          {{ texture.texture }}
+          {{ texture.texture.charAt(0).toUpperCase() + texture.texture.slice(1) }}
         </b-form-checkbox>
       </b-form-checkbox-group>
     </div>
