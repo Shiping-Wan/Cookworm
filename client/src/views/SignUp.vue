@@ -103,7 +103,7 @@ export default {
     statePassword() {
       if (this.message === 'Missing password!' || this.message === 'Password must be at least 8 characters long!') {
         this.verifiedPassword = false
-      } else if (this.verifiedEmail !== true) {
+      } else if (this.verifiedPassword !== true) {
         this.verifiedPassword = null
       }
 
@@ -112,7 +112,7 @@ export default {
     stateUsername() {
       if (this.message === 'Missing username!' || this.message === 'Username cannot be longer than 20 characters!') {
         this.verifiedUsername = false
-      } else if (this.verifiedEmail !== true) {
+      } else if (this.verifiedUsername !== true) {
         this.verifiedUsername = null
       }
 
@@ -142,9 +142,3 @@ export default {
   }
 }
 </script>
-
-<style>
-.btn_message {
-  margin-bottom: 1em;
-}
-</style>

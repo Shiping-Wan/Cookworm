@@ -13,19 +13,19 @@ router.get("/api/v1/flavors", async function(req, res, next) {
     }
 });
 
-// Get specific flavor by name
-router.get("/api/v1/flavors/:flavor", async function(req, res, next) {  
+// Get specific flavor by ID
+router.get("/api/v1/flavors/:_id", async function(req, res, next) {
     try {
-        const flavor = req.params.flavor.toLowerCase().trim();
-        const flavorFound = await Flavor.findOne({ flavor : flavor }).exec();
+        const flavorID = req.params._id.trim();
+        const flavorFound = await Flavor.findOne({ _id : flavorID }).exec();
 
         if (!flavorFound) {
-            return res.status(404).json({error : "No flavor profile found by that name!"});
+            return res.status(404).json({error : "No flavor profile found with this ID!"});
         }
 
         return res.status(200).json({
             message : "Flavor profile found successfully!",
-            flavor : flavorFound.flavor // 'foundFlavor = "flavor" : "sweet"' [=> a key-value pair]
+            flavor : flavorFound
         });
     } catch (err) {
         next(err);
@@ -35,9 +35,6 @@ router.get("/api/v1/flavors/:flavor", async function(req, res, next) {
 // Post new flavor profile
 router.post("/api/v1/flavors", async function(req, res, next) {
     try {
-        // For future implementation: Add admin role
-        // Only the admin is allowed to post a new flavor profile
-
         let flavorRequest = req.body.flavor;
 
         if (flavorRequest) {
@@ -51,7 +48,7 @@ router.post("/api/v1/flavors", async function(req, res, next) {
         }
 
         if (!flavorRequest) {
-            return res.status(400).json({error : "Missing the flavor tag!"});
+            return res.status(400).json({error : "Missing the flavor name!"});
         }
 
         if (existingFlavor) {
@@ -64,7 +61,7 @@ router.post("/api/v1/flavors", async function(req, res, next) {
         // HTTP status code: 201 Created
         return res.status(201).json({
             message : "Flavor profile created successfully!",
-            flavor : newFlavor.flavor // 'newFlavor = "flavor" : "sweet"' [=> a key-value pair]
+            flavor : newFlavor
         });
     } catch (err) {
         next(err);
@@ -74,9 +71,6 @@ router.post("/api/v1/flavors", async function(req, res, next) {
 // Delete all flavors
 router.delete("/api/v1/flavors", async function (req, res, next) {
     try {
-        // For future implementation: Add admin role
-        // Only the admin is allowed to delete all flavor profiles
-
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
@@ -88,24 +82,21 @@ router.delete("/api/v1/flavors", async function (req, res, next) {
     } 
 });
 
-// Delete specific flavor by name
-router.delete("/api/v1/flavors/:flavor", async function (req, res, next) {
+// Delete specific flavor by ID
+router.delete("/api/v1/flavors/:_id", async function (req, res, next) {
     try {
-        // For future implementation: Add admin role
-        // Only the admin is allowed to delete a flavor profile
-
-        const flavor = req.params.flavor.toLowerCase().trim();
-        const deletedFlavor = await Flavor.findOne({ flavor : flavor }).exec();
+        const flavorID = req.params._id.trim();
+        const deletedFlavor = await Flavor.findOne({ _id : flavorID }).exec();
 
         if (!deletedFlavor) {
-            return res.status(404).json({error : "No flavor profile found by that name!"});
+            return res.status(404).json({error : "No flavor profile found with this ID!"});
         }
         
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        await Flavor.deleteOne({ flavor : flavor }).exec();
+        await Flavor.deleteOne({ _id : flavorID }).exec();
         return res.status(200).json({message : "Flavor profile deleted successfully!"});
     } catch (err) {
         next(err);

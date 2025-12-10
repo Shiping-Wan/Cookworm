@@ -13,19 +13,19 @@ router.get("/api/v1/textures", async function(req, res, next) {
     }
 });
 
-// Get specific texture by name
-router.get("/api/v1/textures/:texture", async function(req, res, next) {
+// Get specific texture by ID
+router.get("/api/v1/textures/:_id", async function(req, res, next) {
     try {
-        const texture = req.params.texture.toLowerCase().trim();
-        const textureFound = await Texture.findOne({ texture : texture }).exec();
+        const textureID = req.params._id.trim();
+        const textureFound = await Texture.findOne({ _id : textureID }).exec();
 
         if (!textureFound) {
-            return res.status(404).json({error : "No texture found by that name!"});
+            return res.status(404).json({error : "No texture found with this ID!"});
         }
 
         return res.status(200).json({
             message : "Texture found successfully!",
-            texture : textureFound.texture // 'textureFound = "texture" : "crunchy"' [=> a key-value pair]
+            texture : textureFound
         });
     } catch (err) {
         next(err);
@@ -35,9 +35,6 @@ router.get("/api/v1/textures/:texture", async function(req, res, next) {
 // Post new texture
 router.post("/api/v1/textures", async function(req, res, next) {
     try {
-        // For future implementation: Add admin role
-        // Only the admin is allowed to post a new texture
-
         let texture = req.body.texture;
 
         if (texture) {
@@ -64,7 +61,7 @@ router.post("/api/v1/textures", async function(req, res, next) {
         // HTTP status code: 201 Created
         return res.status(201).json({
             message : "Texture created successfully!",
-            texture : newTexture.texture // 'newTexture = "texture" : "crunchy"' [=> a key-value pair]
+            texture : newTexture
         });
     } catch (err) {
         next(err);
@@ -74,9 +71,6 @@ router.post("/api/v1/textures", async function(req, res, next) {
 // Delete all textures
 router.delete("/api/v1/textures", async function (req, res, next) {
     try {
-        // For future implementation: Add admin role
-        // Only the admin is allowed to delete all textures
-
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
@@ -88,24 +82,21 @@ router.delete("/api/v1/textures", async function (req, res, next) {
     } 
 });
 
-// Delete specific texture by name
-router.delete("/api/v1/textures/:texture", async function (req, res, next) {
+// Delete specific texture by ID
+router.delete("/api/v1/textures/:_id", async function (req, res, next) {
     try {
-        const texture = req.params.texture.toLowerCase().trim();
-        const deletedTexture = await Texture.findOne({ texture : texture }).exec();
-
-        // For future implementation: Add admin role
-        // Only the admin is allowed to delete a texture
+        const textureID = req.params._id.trim();
+        const deletedTexture = await Texture.findOne({ _id : textureID }).exec();
 
         if (!deletedTexture) {
-            return res.status(404).json({error : "No texture found by that name!"});
+            return res.status(404).json({error : "No texture found with this ID!"});
         }
 
         if (!req.session.currentUser) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        await Texture.deleteOne({ texture : texture }).exec();
+        await Texture.deleteOne({ _id : textureID }).exec();
         return res.status(200).json({message : "Texture deleted successfully!"});
     } catch (err) {
         next(err);

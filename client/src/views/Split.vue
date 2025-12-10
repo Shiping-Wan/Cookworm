@@ -81,9 +81,6 @@ export default {
       const recipeId = this.$route.params.recipeId
       await Api.get('/recipes/' + recipeId)
         .then(async response => {
-          const author = response.data.recipe.author
-          const user = await Api.get('/users/' + author)
-
           if (!response.data.recipe.duration) {
             this.durationExists = false
           }
@@ -93,7 +90,7 @@ export default {
 
           this.duration = response.data.recipe.duration
           this.difficulty = response.data.recipe.difficulty
-          this.recipeAuthor = user.data.username
+          this.recipeAuthor = response.data.recipe.author.username
         })
         .catch(error => {
           console.error(error.response)
@@ -105,13 +102,10 @@ export default {
       const textId = this.$route.params.textId
       await Api.get('/texts/' + textId)
         .then(async response => {
-          const author = response.data.text.author
-          const user = await Api.get('/users/' + author)
-
           this.length = response.data.text.textLength
           // Using substring here to get only the year, month and day for the release date (YYYY-MM-DD)
           this.date = response.data.text.releaseDate.substring(0, 10)
-          this.textAuthor = user.data.username
+          this.textAuthor = response.data.text.author.username
         })
         .catch(error => {
           console.error(error.response)

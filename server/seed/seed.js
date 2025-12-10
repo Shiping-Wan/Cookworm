@@ -2,11 +2,11 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const bcrypt = require("bcrypt");
 
-const User = require("./models/user");
-const Text = require("./models/text");
-const Recipe = require("./models/recipe");
-const Flavor = require("./models/flavor");
-const Texture = require("./models/texture");
+const User = require("../models/user");
+const Text = require("../models/text");
+const Recipe = require("../models/recipe");
+const Flavor = require("../models/flavor");
+const Texture = require("../models/texture");
 
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
 const SALT_ROUNDS = 10;
