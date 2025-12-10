@@ -19,10 +19,10 @@
     </b-row>
     <b-row class="mx-auto my-2 border rounded">
       <b-col class="mx-auto my-2">Flavors:
-        <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor }}</div>
+        <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor.charAt(0).toUpperCase() + flavor.flavor.slice(1) }}</div>
       </b-col>
       <b-col class="mx-auto my-2">Textures:
-        <div v-for="texture in this.textures" :key="texture._id"> {{ texture.texture }}</div>
+        <div v-for="texture in this.textures" :key="texture._id"> {{ texture.texture.charAt(0).toUpperCase() + texture.texture.slice(1) }}</div>
       </b-col>
     </b-row>
   </b-container>
@@ -41,8 +41,8 @@ export default {
       length: '',
       date: '',
       author: '',
-      flavors: '',
-      textures: '',
+      flavors: [],
+      textures: [],
       show: true // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
     }
   },
@@ -52,13 +52,10 @@ export default {
       const textId = this.$route.params.textId
       await Api.get('/texts/' + textId)
         .then(async response => {
-          const author = response.data.text.author
-          const user = await Api.get('/users/' + author)
-
           this.length = response.data.text.textLength
           // Using substring here to get only the year, month and day for the release date (YYYY-MM-DD)
           this.date = response.data.text.releaseDate.substring(0, 10)
-          this.author = user.data.username
+          this.author = response.data.text.author.username
           this.flavors = response.data.text.flavorProfiles
           this.textures = response.data.text.textures
         })

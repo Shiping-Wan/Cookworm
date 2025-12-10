@@ -20,10 +20,10 @@
       </b-row>
       <b-row class="mx-auto my-2 border rounded">
         <b-col class="mx-auto my-2">Flavors:
-          <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor }}</div>
+          <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor.charAt(0).toUpperCase() + flavor.flavor.slice(1) }}</div>
         </b-col>
         <b-col class="mx-auto my-2">Textures:
-          <div v-for="texture in this.textures" :key="texture._id"> {{ texture.texture }}</div>
+          <div v-for="texture in this.textures" :key="texture._id"> {{ texture.texture.charAt(0).toUpperCase() + texture.texture.slice(1) }}</div>
         </b-col>
       </b-row>
     </b-container>
@@ -43,8 +43,8 @@ export default {
       duration: '',
       difficulty: '',
       author: '',
-      flavors: '',
-      textures: '',
+      flavors: [],
+      textures: [],
       show: true, // This variable is in charge of the auxiliary data being shown, as it needs to be hidden in case there is an error.
       durationExists: true,
       difficultyExists: true
@@ -56,9 +56,6 @@ export default {
       const recipeId = this.$route.params.recipeId
       await Api.get('/recipes/' + recipeId)
         .then(async response => {
-          const author = response.data.recipe.author
-          const user = await Api.get('/users/' + author)
-
           if (!response.data.recipe.duration) {
             this.durationExists = false
           }
@@ -68,7 +65,7 @@ export default {
 
           this.duration = response.data.recipe.duration
           this.difficulty = response.data.recipe.difficulty
-          this.author = user.data.username
+          this.author = response.data.recipe.author.username
           this.flavors = response.data.recipe.flavorProfiles
           this.textures = response.data.recipe.textures
         })
