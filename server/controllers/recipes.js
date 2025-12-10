@@ -24,7 +24,15 @@ router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
             return res.status(400).json({error : "ID must be a number!"});
         }
 
-        const recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        // Populate: reference documents in other collections
+        // https://mongoosejs.com/docs/populate.html
+        // Get the specific fields that we are interested in: flavor, texture, and username.
+        const recipe = await Recipe.findOne({_recipeId : recipeId})
+            .populate("flavorProfiles", "flavor")
+            .populate("textures", "texture")
+            .populate("author", "username")
+            .exec();
+
         if (!recipe) {
             return res.status(404).json({error : "No recipe found with that ID!"});
         }

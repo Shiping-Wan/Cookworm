@@ -24,7 +24,15 @@ router.get("/api/v1/texts/:textId", async function(req, res, next) {
             return res.status(400).json({error : "ID must be a number!"});
         }
 
-        const text = await Text.findOne({_textId : textId}).exec();
+        // Populate: reference documents in other collections
+        // https://mongoosejs.com/docs/populate.html
+        // Get the specific fields that we are interested in: flavor, texture, and username.
+        const text = await Text.findOne({ _textId: textId })
+            .populate("flavorProfiles", "flavor")
+            .populate("textures", "texture")
+            .populate("author", "username")
+            .exec();
+
         if (!text) {
             return res.status(404).json({error : "No literature found with that ID!"});
         }
