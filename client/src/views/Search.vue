@@ -18,10 +18,10 @@
 
       <b-col cols="9">
         <b-card id="content-card"
-                v-for="content in results"
-                :key="content.type + '-' + content._id"
-                class="mb-3 result-card"
-                @click="goToContent(content)"
+            v-for="content in results"
+            :key="content.type + '-' + content._id"
+            class="mb-3 result-card"
+            @click="goToContent(content)"
         >
           <h5>{{ content.title }}</h5>
           <p class="text-muted mb-0">{{ content.preview }}...</p>
