@@ -1,0 +1,435 @@
+[
+  {
+    "recipeTitle": "Salted Caramel Cheesecake Bites",
+    "ingredients": ["cream cheese", "graham cracker crumbs", "butter", "sugar", "sea salt", "heavy cream"],
+    "instructions": "Step 1: Mix graham crumbs, butter, and a pinch of salt. Press into molds.\nStep 2: Beat cream cheese, sugar, and cream until smooth.\nStep 3: Layer cream mixture over crust. Chill. Top with thick caramel and sea salt flakes.",
+    "difficulty": "medium",
+    "flavorProfiles": ["salty", "sweet"],
+    "textures": ["creamy", "crunchy"]
+  },
+  {
+    "recipeTitle": "Prosciutto & Honey Crostini",
+    "ingredients": ["baguette", "prosciutto", "ricotta cheese", "honey", "fleur de sel"],
+    "instructions": "Step 1: Slice baguette, brush with oil, and toast until golden brown.\nStep 2: Spread ricotta cheese generously on each slice.\nStep 3: Top with a thin slice of prosciutto and drizzle with honey and a sprinkle of salt.",
+    "duration": 20,
+    "difficulty": "easy",
+    "flavorProfiles": ["salty", "sweet"],
+    "textures": ["creamy", "crunchy"]
+  },
+  {
+    "recipeTitle": "Savory Bacon Meringue",
+    "ingredients": ["egg whites", "caster sugar", "salt", "smoked paprika", "finely chopped bacon"],
+    "instructions": "Step 1: Bake bacon until crisp, then chop into fine bits.\nStep 2: Whip egg whites and sugar to stiff peaks. Fold in bacon and spices.\nStep 3: Pipe onto a tray and bake at a low temperature until crisp and fully dried out.",
+    "duration": 150,
+    "difficulty": "medium",
+    "flavorProfiles": ["salty", "sweet", "savory"],
+    "textures": ["creamy", "crunchy", "aerated"]
+  },
+  {
+    "recipeTitle": "Spicy Chewy Chili Soup",
+    "ingredients": ["vegetable broth", "chili paste", "star anise", "rice noodles", "tofu (pressed)"],
+    "instructions": "Step 1: Bring broth and chili paste to a rolling boil. Add star anise.\nStep 2: Add rice noodles and cook until soft and elastic.\nStep 3: Serve immediately. Garnish with a spoonful of aerated broth (made by immersion blending).",
+    "duration": 25,
+    "difficulty": "easy",
+    "flavorProfiles": ["spicy", "savory", "bitter"],
+    "textures": ["fluid", "chewy", "aerated"]
+  },
+  {
+    "recipeTitle": "Bitter Greens & Beef Stir-fry",
+    "ingredients": ["flank steak", "soy sauce", "mustard greens", "ginger", "chili oil", "sesame seeds"],
+    "instructions": "Step 1: Marinate sliced steak in soy sauce, ginger, and chili oil.\nStep 2: Quickly sear steak in a hot wok. Remove.\nStep 3: Add mustard greens (bitter element) to the wok. Deglaze with water, creating a fluid sauce. Add steak back and toss with noodles.",
+    "duration": 40,
+    "difficulty": "medium",
+    "flavorProfiles": ["spicy", "savory", "bitter"],
+    "textures": ["fluid", "chewy", "aerated"]
+  },
+  {
+    "recipeTitle": "Candied Walnut Fat Bombs",
+    "ingredients": ["coconut oil (solid)", "powdered sugar", "vanilla extract", "walnuts", "cocoa powder"],
+    "instructions": "Step 1: Candy the walnuts in a pan with a little sugar until crunchy.\nStep 2: Melt coconut oil. Mix with powdered sugar and vanilla.\nStep 3: Pour the mixture into small molds. Sprinkle with candied walnuts and chill until solidified and fatty.",
+    "duration": 60,
+    "difficulty": "easy",
+    "flavorProfiles": ["sweet", "savory"],
+    "textures": ["crunchy", "aerated", "fatty"]
+  },
+  {
+    "recipeTitle": "Vinegar-Braised Beef Cheeks",
+    "ingredients": ["beef cheeks", "red wine vinegar", "beef broth", "soy sauce", "bay leaf"],
+    "instructions": "Step 1: Sear beef cheeks until brown. Deglaze the pan with vinegar and broth.\nStep 2: Add soy sauce for savoriness and salt. Simmer low and slow until the meat is falling apart but still elastic/chewy.\nStep 3: Serve the thick, rich, salty liquid over the beef.",
+    "duration": 180,
+    "difficulty": "hard",
+    "flavorProfiles": ["sour", "savory", "salty"],
+    "textures": ["fluid", "chewy"]
+  },
+  {
+    "recipeTitle": "Pickled Herring in Cream Sauce",
+    "ingredients": ["herring fillets", "distilled white vinegar", "onions", "heavy cream", "salt", "sugar"],
+    "instructions": "Step 1: Quick-pickle the herring and onions in a brine of vinegar, water, and salt.\nStep 2: Prepare a simple sauce of heavy cream and a pinch of sugar.\nStep 3: Combine herring and cream sauce. The fish remains resilient and slightly chewy in the salty/sour/savory fluid.",
+    "duration": 480,
+    "difficulty": "medium",
+    "flavorProfiles": ["sour", "savory", "salty"],
+    "textures": ["fluid", "chewy"]
+  },
+  {
+    "recipeTitle": "Sauerbraten Gravy with Dumplings",
+    "ingredients": ["pot roast", "ginger snaps", "cider vinegar", "brown sugar", "salt", "flour"],
+    "instructions": "Step 1: Marinate roast in vinegar and spices. Sear and slow-cook in the marinade.\nStep 2: Thicken the resulting sour/savory liquid with crushed ginger snaps.\nStep 3: Serve with chewy bread dumplings.",
+    "duration": 600,
+    "difficulty": "hard",
+    "flavorProfiles": ["sour", "savory", "salty"],
+    "textures": ["fluid", "chewy"]
+  },
+  {
+    "recipeTitle": "Spicy Chocolate Mousse",
+    "ingredients": ["dark chocolate", "heavy cream", "butter", "egg yolks", "chili powder", "sugar"],
+    "instructions": "Step 1: Melt chocolate and butter (fatty base) with sugar and chili powder.\nStep 2: Whip heavy cream until aerated and light.\nStep 3: Fold the warm chocolate mixture into the cream until smooth and creamy.",
+    "duration": 45,
+    "difficulty": "medium",
+    "flavorProfiles": ["sweet", "savory", "spicy"],
+    "textures": ["fatty", "creamy", "aerated"]
+  },
+  {
+    "recipeTitle": "Curry Cream Doughnuts",
+    "ingredients": ["yeast dough", "sweetened pastry cream", "Madras curry powder", "sugar", "oil for frying"],
+    "instructions": "Step 1: Prepare yeast dough and let rise. Fry until golden.\nStep 2: Blend pastry cream with sugar and a pinch of curry powder (savory/spicy element).\nStep 3: Fill the doughnuts. The fried dough provides a fatty base for the aerated, creamy filling.",
+    "difficulty": "hard",
+    "flavorProfiles": ["sweet", "savory", "spicy"],
+    "textures": ["fatty", "creamy", "aerated"]
+  },
+  {
+    "recipeTitle": "Mexican Hot Chocolate Foam",
+    "ingredients": ["milk", "heavy cream", "sugar", "cinnamon", "cayenne pepper", "gelatin"],
+    "instructions": "Step 1: Dissolve gelatin in milk. Heat with sugar, cinnamon, and cayenne.\nStep 2: Whip heavy cream until stiff. Gently fold in the spiced milk mixture.\nStep 3: Chill until the mixture sets into a creamy, aerated foam with a fatty mouthfeel.",
+    "duration": 60,
+    "difficulty": "medium",
+    "flavorProfiles": ["sweet", "savory", "spicy"],
+    "textures": ["fatty", "creamy", "aerated"]
+  },
+  {
+    "recipeTitle": "Black Olive & Almond Bark",
+    "ingredients": ["dark chocolate (bitter)", "slivered almonds", "sea salt flakes", "black olive paste"],
+    "instructions": "Step 1: Melt dark chocolate (bitter base).\nStep 2: Fold in sea salt, slivered almonds (crunchy), and olive paste (salty).\nStep 3: Spread thinly and chill. Break into sharp pieces. The initial melt is fluid before hitting the crunch.",
+    "duration": 30,
+    "difficulty": "easy",
+    "flavorProfiles": ["bitter", "salty"],
+    "textures": ["crunchy", "fluid", "chewy"]
+  },
+  {
+    "recipeTitle": "Salted Rye Pretzels",
+    "ingredients": ["rye flour", "yeast", "water", "lye solution (for bitterness)", "pretzel salt"],
+    "instructions": "Step 1: Prepare a rye dough. Roll into thin ropes and twist. Rest.\nStep 2: Dip pretzels briefly in the lye solution.\nStep 3: Top with coarse salt and bake until crunchy. The rye gives a subtle chewy element and the lye gives bitterness.",
+    "duration": 90,
+    "difficulty": "hard",
+    "flavorProfiles": ["bitter", "salty"],
+    "textures": ["crunchy", "fluid", "chewy"]
+  },
+  {
+    "recipeTitle": "Lemon Meringue Cloud",
+    "ingredients": ["egg whites", "caster sugar", "lemon juice (sour)", "lemon zest"],
+    "instructions": "Step 1: Whisk egg whites until foamy and aerated.\nStep 2: Slowly add sugar and lemon juice, whipping until stiff, glossy peaks form (creamy texture).\nStep 3: Pipe and bake briefly until the outside is firm.",
+    "duration": 50,
+    "difficulty": "medium",
+    "flavorProfiles": ["sweet", "sour"],
+    "textures": ["creamy", "aerated"]
+  },
+  {
+    "recipeTitle": "Key Lime Pie Fluff",
+    "ingredients": ["condensed milk", "Key lime juice (sour)", "whipped cream", "gelatin", "sugar"],
+    "instructions": "Step 1: Dissolve gelatin. Mix with condensed milk and lime juice.\nStep 2: Fold in a generous amount of whipped cream (aerated).\nStep 3: Chill until firm and creamy.",
+    "duration": 240,
+    "difficulty": "easy",
+    "flavorProfiles": ["sweet", "sour"],
+    "textures": ["creamy", "aerated"]
+  },
+  {
+    "recipeTitle": "Spicy Coconut Peanut Sauce",
+    "ingredients": ["peanut butter (savory)", "coconut milk (fluid)", "lime juice", "fish sauce", "chili flakes"],
+    "instructions": "Step 1: Whisk together coconut milk, peanut butter, lime juice, and fish sauce.\nStep 2: Heat gently, adding chili flakes for spice. The sauce should remain fluid.\nStep 3: Serve over chicken or use as a dip for crunchy vegetables.",
+    "duration": 15,
+    "difficulty": "easy",
+    "flavorProfiles": ["spicy", "savory"],
+    "textures": ["fluid", "crunchy"]
+  },
+  {
+    "recipeTitle": "Sichuan Beef Jerky",
+    "ingredients": ["beef sirloin", "soy sauce", "Shaoxing wine", "Sichuan peppercorns (spicy)", "sugar"],
+    "instructions": "Step 1: Slice beef thinly. Marinate overnight in a mix of soy sauce and spices.\nStep 2: Dehydrate or bake at a low temp until the meat is completely dry and crunchy.\nStep 3: The flavor is savory and hot, with a dry, crunchy texture that is fluid-free.",
+    "duration": 360,
+    "difficulty": "hard",
+    "flavorProfiles": ["spicy", "savory"],
+    "textures": ["fluid", "crunchy"]
+  },
+  {
+    "recipeTitle": "Creamy Black Bean Dip",
+    "ingredients": ["black beans", "heavy cream", "cocoa powder (bitter)", "chipotle powder", "salt"],
+    "instructions": "Step 1: Blend black beans until smooth. Stir in salt and cocoa powder.\nStep 2: Whisk in heavy cream (fatty/creamy base).\nStep 3: Season well with salt and chipotle. The final texture is thick and creamy.",
+    "duration": 20,
+    "difficulty": "easy",
+    "flavorProfiles": ["salty", "bitter"],
+    "textures": ["chewy", "fatty", "creamy"]
+  },
+  {
+    "recipeTitle": "Dark Coffee Butter",
+    "ingredients": ["unsalted butter", "espresso powder (bitter)", "sea salt", "sugar"],
+    "instructions": "Step 1: Allow butter (fatty) to soften. Beat until creamy.\nStep 2: Whip in espresso powder and sea salt until fully incorporated.\nStep 3: Serve on toast or scones. The coffee provides the bitter element; the creaminess is dense and chewy when cold.",
+    "duration": 15,
+    "difficulty": "easy",
+    "flavorProfiles": ["salty", "bitter"],
+    "textures": ["chewy", "fatty", "creamy"]
+  },
+  {
+    "recipeTitle": "Clarified Salt Broth",
+    "ingredients": ["water", "sea salt", "vegetable scraps", "egg whites"],
+    "instructions": "Step 1: Simmer vegetables and salt in water. Strain.\nStep 2: Clarify the broth using egg whites to remove impurities.\nStep 3: Serve the pure, saline liquid hot.",
+    "flavorProfiles": ["salty"],
+    "textures": ["fluid"]
+  },
+  {
+    "recipeTitle": "Meringue Kisses",
+    "ingredients": ["egg whites", "sugar", "cream of tartar"],
+    "instructions": "Step 1: Whip egg whites and cream of tartar until stiff and aerated.\nStep 2: Slowly add sugar, whipping until glossy.\nStep 3: Pipe and bake low and slow until light, dry, and crunchy.",
+    "duration": 90,
+    "difficulty": "medium",
+    "flavorProfiles": ["sweet"],
+    "textures": ["crunchy", "aerated"]
+  },
+  {
+    "recipeTitle": "Chili Beef Stew with Noodles",
+    "ingredients": ["beef chuck", "chili powder", "cumin", "beef broth", "egg noodles"],
+    "instructions": "Step 1: Sear beef and season heavily with spices (savory, spicy).\nStep 2: Braise in broth until tender. Stir in cooked egg noodles.\nStep 3: The final texture should be thick and chewy.",
+    "duration": 180,
+    "flavorProfiles": ["spicy", "savory"],
+    "textures": ["chewy"]
+  },
+  {
+    "recipeTitle": "Lime Curd Tart",
+    "ingredients": ["egg yolks", "butter", "sugar", "lime juice (sour)", "heavy cream"],
+    "instructions": "Step 1: Whisk egg yolks, sugar, and lime juice in a double boiler until thick.\nStep 2: Whisk in cold butter and a splash of cream until smooth and thick (creamy, fatty).\nStep 3: Chill in a pastry shell.",
+    "difficulty": "medium",
+    "flavorProfiles": ["sour"],
+    "textures": ["creamy", "fatty"]
+  },
+  {
+    "recipeTitle": "Black Coffee Panna Cotta",
+    "ingredients": ["heavy cream", "gelatin", "sugar", "dark roast coffee (bitter)"],
+    "instructions": "Step 1: Bloom gelatin. Heat cream and sugar.\nStep 2: Stir in the coffee concentrate. Pour into molds.\nStep 3: Chill until set. The cream provides the smooth, yielding (creamy) texture.",
+    "flavorProfiles": ["bitter"],
+    "textures": ["creamy"]
+  },
+  {
+    "recipeTitle": "Spicy Mango Ceviche",
+    "ingredients": ["white fish", "lime juice (sour)", "salt", "cilantro", "mango (sweet)", "chili oil (fatty, aerated)"],
+    "instructions": "Step 1: 'Cook' fish in lime juice (sour, fluid). Stir in salt and mango.\nStep 2: Drizzle heavily with chili oil.\nStep 3: The final mix is salty, sweet, sour, fluid, fatty, and aerated from the oil/lime reaction.",
+    "duration": 40,
+    "difficulty": "easy",
+    "flavorProfiles": ["sour", "sweet", "salty"],
+    "textures": ["fluid", "fatty", "aerated"]
+  },
+  {
+    "recipeTitle": "Sweet Pecan Brittle",
+    "ingredients": ["sugar", "corn syrup", "pecans", "butter", "baking soda", "salt"],
+    "instructions": "Step 1: Cook sugar and syrup to caramel stage.\nStep 2: Stir in nuts (savory), butter, and salt.\nStep 3: Spread thin and allow to cool completely until it is hard and crunchy.",
+    "duration": 25,
+    "flavorProfiles": ["savory", "sweet"],
+    "textures": ["crunchy"]
+  },
+  {
+    "recipeTitle": "Spicy Coconut Butter",
+    "ingredients": ["coconut oil (fatty)", "chili powder (spicy)", "cream cheese (creamy)", "garlic powder"],
+    "instructions": "Step 1: Soften coconut oil and cream cheese.\nStep 2: Whip together with chili and garlic powder (savory/spicy).\nStep 3: Chill until thick and creamy.",
+    "duration": 20,
+    "difficulty": "easy",
+    "flavorProfiles": ["spicy"],
+    "textures": ["creamy", "fatty"]
+  },
+  {
+    "recipeTitle": "Saltwater Taffy",
+    "ingredients": ["sugar", "corn syrup", "water", "salt", "flavoring"],
+    "instructions": "Step 1: Boil sugar, syrup, and salt until thick and golden.\nStep 2: Pull the mixture until aerated and light.\nStep 3: The result is sweet and salty with a spongy, airy texture.",
+    "duration": 60,
+    "flavorProfiles": ["salty", "sweet"],
+    "textures": ["aerated"]
+  },
+  {
+    "recipeTitle": "Licorice Root Chews",
+    "ingredients": ["licorice root extract (bitter)", "molasses", "salt", "gelatin"],
+    "instructions": "Step 1: Dissolve gelatin in warm water.\nStep 2: Mix with molasses, licorice extract, and salt.\nStep 3: Pour into trays and chill until the texture is firm and chewy.",
+    "duration": 180,
+    "difficulty": "medium",
+    "flavorProfiles": ["bitter", "salty"],
+    "textures": ["chewy"]
+  },
+  {
+    "recipeTitle": "Spicy Vinegar Chips",
+    "ingredients": ["potatoes", "white vinegar (sour)", "cayenne pepper (spicy)", "oil for frying"],
+    "instructions": "Step 1: Thinly slice potatoes and soak in vinegar.\nStep 2: Fry until golden and crunchy.\nStep 3: Toss with salt and cayenne immediately after frying.",
+    "duration": 30,
+    "difficulty": "medium",
+    "flavorProfiles": ["spicy", "sour"],
+    "textures": ["fluid", "crunchy"]
+  },
+  {
+    "recipeTitle": "Butterscotch Sauce",
+    "ingredients": ["brown sugar", "butter (fatty)", "heavy cream", "vanilla"],
+    "instructions": "Step 1: Melt sugar and butter until caramelized.\nStep 2: Slowly whisk in cream until smooth and fluid.\nStep 3: Serve warm over ice cream. The final texture is thick and slow-moving.",
+    "duration": 15,
+    "flavorProfiles": ["sweet"],
+    "textures": ["fluid", "fatty"]
+  },
+  {
+    "recipeTitle": "Dark Chocolate Chili Paste",
+    "ingredients": ["dark chocolate (bitter)", "beef broth (savory)", "chili powder", "cornstarch"],
+    "instructions": "Step 1: Melt dark chocolate into warm beef broth.\nStep 2: Stir in chili powder. Thicken with cornstarch.\nStep 3: The resulting paste is thick and creamy.",
+    "duration": 20,
+    "difficulty": "easy",
+    "flavorProfiles": ["bitter", "savory"],
+    "textures": ["chewy", "creamy"]
+  },
+  {
+    "recipeTitle": "Lime Air Foam",
+    "ingredients": ["lime juice (sour)", "sugar", "egg whites", "gelatin"],
+    "instructions": "Step 1: Dissolve gelatin in warm lime juice and sugar.\nStep 2: Whip egg whites to soft peaks.\nStep 3: Fold in the lime mixture and chill until set into a light, aerated foam.",
+    "duration": 120,
+    "flavorProfiles": ["sour"],
+    "textures": ["aerated"]
+  },
+  {
+    "recipeTitle": "Umami Salt Butter",
+    "ingredients": ["unsalted butter", "sea salt", "nutritional yeast (savory)"],
+    "instructions": "Step 1: Allow butter to soften (creamy).\nStep 2: Whip in sea salt and nutritional yeast for the savory element.\nStep 3: Chill until firm.",
+    "duration": 10,
+    "difficulty": "easy",
+    "flavorProfiles": ["salty", "savory"],
+    "textures": ["creamy"]
+  },
+  {
+    "recipeTitle": "Fried Artichoke Hearts",
+    "ingredients": ["artichoke hearts (bitter)", "flour", "salt", "oil for frying"],
+    "instructions": "Step 1: Batter the artichoke hearts with flour and salt.\nStep 2: Fry until golden brown and crunchy.\nStep 3: The bitterness is balanced by the salt and the dry, crunchy texture.",
+    "duration": 15,
+    "difficulty": "easy",
+    "flavorProfiles": ["savory", "bitter"],
+    "textures": ["crunchy"]
+  },
+  {
+    "recipeTitle": "Spiced Wine Glaze",
+    "ingredients": ["red wine (fluid)", "sugar (sweet)", "cinnamon", "nutmeg", "cayenne pepper (spicy)"],
+    "instructions": "Step 1: Combine all ingredients in a saucepan.\nStep 2: Simmer gently until the mixture is reduced to a fluid glaze.\nStep 3: Drizzle over baked goods.",
+    "duration": 30,
+    "flavorProfiles": ["sweet", "spicy"],
+    "textures": ["fluid"]
+  },
+  {
+    "recipeTitle": "Sour Cream Fat Wash",
+    "ingredients": ["sour cream (sour)", "unsalted butter (fatty)", "salt"],
+    "instructions": "Step 1: Blend softened butter and sour cream.\nStep 2: Whip in a pinch of salt. The texture should be soft and yielding (creamy/fatty).\nStep 3: Use as a spread for bread.",
+    "duration": 10,
+    "difficulty": "easy",
+    "flavorProfiles": ["sour"],
+    "textures": ["fatty", "creamy"]
+  },
+  {
+    "recipeTitle": "Aged Cheddar Foam",
+    "ingredients": ["cheddar cheese (salty, savory)", "milk", "gelatin", "whipping cream"],
+    "instructions": "Step 1: Melt cheese into milk. Add bloomed gelatin.\nStep 2: Fold in whipped cream (aerated).\nStep 3: Chill until set into a light, airy foam.",
+    "duration": 120,
+    "difficulty": "medium",
+    "flavorProfiles": ["salty", "savory"],
+    "textures": ["aerated"]
+  },
+  {
+    "recipeTitle": "Hot Pepper Taffy",
+    "ingredients": ["sugar", "corn syrup", "water", "chili extract (spicy)", "licorice extract (bitter)"],
+    "instructions": "Step 1: Cook sugar and syrup to hard crack stage.\nStep 2: Stir in extracts. Pull until cool and elastic (chewy).\nStep 3: Cut into pieces. The texture is firm and demanding.",
+    "duration": 60,
+    "flavorProfiles": ["bitter", "spicy"],
+    "textures": ["chewy"]
+  },
+  {
+    "recipeTitle": "Whipped Cream Cloud",
+    "ingredients": ["heavy cream", "sugar", "vanilla"],
+    "instructions": "Step 1: Whip cold cream, sugar, and vanilla until light and aerated.\nStep 2: Stop whipping just before it becomes fully stiff to maintain a smooth, creamy texture.\nStep 3: The final product is sweet, fatty, and light.",
+    "duration": 5,
+    "difficulty": "easy",
+    "flavorProfiles": ["sweet"],
+    "textures": ["aerated", "fatty", "creamy"]
+  },
+  {
+    "recipeTitle": "Savory Bitter Crackers",
+    "ingredients": ["rye flour (bitter)", "butter", "parmesan cheese (savory, salty)", "sesame seeds"],
+    "instructions": "Step 1: Mix flour, butter, cheese, and salt into a stiff dough.\nStep 2: Roll very thin and bake until brittle and crunchy.\nStep 3: The final product is dry and extremely crisp.",
+    "difficulty": "medium",
+    "flavorProfiles": ["bitter", "salty", "savory"],
+    "textures": ["crunchy"]
+  },
+  {
+    "recipeTitle": "Chili-Infused Oil",
+    "ingredients": ["neutral oil (fluid)", "dried red chilies (spicy)"],
+    "instructions": "Step 1: Gently heat oil with chili until fragrant.\nStep 2: Allow to cool and steep.\nStep 3: Strain the fluid, spicy oil.",
+    "duration": 120,
+    "flavorProfiles": ["spicy"],
+    "textures": ["fluid"]
+  },
+  {
+    "recipeTitle": "Tamarind Chew Candy",
+    "ingredients": ["tamarind pulp (sour)", "sugar", "pectin"],
+    "instructions": "Step 1: Cook tamarind pulp with sugar and pectin until very thick.\nStep 2: Pour into molds and chill until firm and chewy.\nStep 3: The sourness is offset by the sugar, resulting in a dense, elastic chew.",
+    "duration": 60,
+    "difficulty": "easy",
+    "flavorProfiles": ["sour"],
+    "textures": ["chewy"]
+  },
+  {
+    "recipeTitle": "Lardo di Colonnata",
+    "ingredients": ["pork fatback (fatty)", "sea salt", "herbs"],
+    "instructions": "Step 1: Cure the pork fatback heavily in salt and herbs.\nStep 2: Age for several months.\nStep 3: Slice paper-thin. The flavor is purely salty and the texture is dense fat.",
+    "duration": 9000,
+    "difficulty": "hard",
+    "flavorProfiles": ["salty"],
+    "textures": ["fatty"]
+  },
+  {
+    "recipeTitle": "Marshmallow Fluff",
+    "ingredients": ["sugar", "corn syrup", "egg whites", "vanilla"],
+    "instructions": "Step 1: Boil sugar and syrup. Whip egg whites to stiff peaks.\nStep 2: Slowly pour hot syrup into egg whites while whipping until stiff and light.\nStep 3: The final product is pure sweet aerated mass.",
+    "duration": 30,
+    "difficulty": "medium",
+    "flavorProfiles": ["sweet"],
+    "textures": ["aerated"]
+  },
+  {
+    "recipeTitle": "Bitter Stout Reduction",
+    "ingredients": ["dark stout beer (bitter)", "molasses", "xanthan gum"],
+    "instructions": "Step 1: Simmer stout until reduced and highly concentrated.\nStep 2: Whisk in molasses for body and a touch of gum for thickness.\nStep 3: The final glaze is thick, slow-moving, and chewy.",
+    "duration": 45,
+    "flavorProfiles": ["bitter"],
+    "textures": ["fluid", "chewy"]
+  },
+  {
+    "recipeTitle": "Everything Bagel Ice Cream",
+    "ingredients": ["cream base (sweet, creamy)", "cream cheese", "everything bagel seasoning (salty, savory)", "sugar"],
+    "instructions": "Step 1: Prepare and chill a sweet cream base.\nStep 2: Mix in cream cheese for creaminess and seasoning.\nStep 3: Churn in an ice cream maker. The texture is smooth, rich, and aerated.",
+    "duration": 360,
+    "difficulty": "medium",
+    "flavorProfiles": ["sweet", "salty", "savory"],
+    "textures": ["chewy", "creamy", "aerated"]
+  },
+  {
+    "recipeTitle": "Honeycomb Candy",
+    "ingredients": ["sugar", "corn syrup", "baking soda"],
+    "instructions": "Step 1: Cook sugar and syrup until caramelized.\nStep 2: Quickly stir in baking soda (creating aerated structure).\nStep 3: Pour onto a mat and cool until hard and crunchy.",
+    "duration": 15,
+    "difficulty": "easy",
+    "flavorProfiles": ["sweet"],
+    "textures": ["crunchy"]
+  },
+  {
+    "recipeTitle": "Olive Oil Cake with Feta",
+    "ingredients": ["olive oil (fatty)", "flour", "lemon zest (sour)", "feta cheese (salty, bitter)"],
+    "instructions": "Step 1: Cream oil and sugar. Mix in flour and zest.\nStep 2: Fold in crumbled feta.\nStep 3: Bake until golden. The oil and cheese contribute to the dense, fatty, chewy texture.",
+    "duration": 45,
+    "difficulty": "medium",
+    "flavorProfiles": ["sour", "salty", "bitter"],
+    "textures": ["fatty", "chewy"]
+  }
+]

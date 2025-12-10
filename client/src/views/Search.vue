@@ -12,18 +12,24 @@
     </b-nav-form>
 
     <b-row>
-      <b-col cols="9" class="mx-auto">
+      <b-col cols="3">
+        <FiltersSidebar @filtersChanged="handleFiltersChanged" />
+      </b-col>
+
+      <b-col cols="9">
         <b-card id="content-card"
-          v-for="content in results"
-          :key="content.type + '-' + content.id"
-          class="mb-3 result-card"
-          @click="goToContent(content)"
+            v-for="content in results"
+            :key="content.type + '-' + content._id"
+            class="mb-3 result-card"
+            @click="goToContent(content)"
         >
           <h5>{{ content.title }}</h5>
           <p class="text-muted mb-0">{{ content.preview }}...</p>
         </b-card>
 
-        <p v-if="!results.length" class="text-center text-muted">No results found.</p>
+        <p v-if="!results.length" class="text-center text-muted">
+          No results found.
+        </p>
 
         <b-pagination
           v-if="totalPages > 1"
@@ -39,11 +45,13 @@
 </template>
 
 <script>
-// @ is an alias for /src
 import { Api } from '@/Api'
+import FiltersSidebar from '@/components/FiltersSidebar.vue'
 
 export default {
   name: 'search',
+  components: { FiltersSidebar },
+
   data() {
     return {
       searchPrompt: '',
@@ -52,117 +60,85 @@ export default {
       limit: 5,
       totalCount: 0,
       totalPages: 0,
-      // All results from the queries
-      allResults: [],
-      // The currently visible slice of 'allResults' on a specific page based on the calculated offset
-      results: []
+      results: [],
+      // Receive active filters from FiltersSidebar
+      activeFilters: {
+        flavors: [],
+        textures: [],
+        contentTypes: []
+      }
     }
   },
+
   methods: {
     handleSubmit() {
       this.searchPrompt = this.input.trim()
-      // Reset the page on a new search
       this.currentPage = 1
-      this.combineResults()
+      this.fetchResults()
     },
 
-    async getTexts() {
-      try {
-        const params = { search: this.searchPrompt }
-        const response = await Api.get('/texts', { params })
-        const texts = response.data.texts
-        const formattedTexts = []
+    // This function is called when the filtersChanged signal is received from FiltersSidebar.vue
+    // which also passes the updated filter as an argument
+    handleFiltersChanged(filters) {
+      this.activeFilters = filters
+      this.currentPage = 1
+      this.fetchResults()
+    },
 
-        for (const text of texts) {
-          const formatted = {
-            id: text._textId,
-            type: 'text',
-            title: text.textTitle,
-            preview: text.textBody.slice(0, 100)
-          }
-          formattedTexts.push(formatted)
+    async fetchResults() {
+      try {
+        const params = {
+          search: this.searchPrompt,
+          page: this.currentPage
         }
-        return formattedTexts
-      } catch (error) {
-        console.error(error.response)
-        return []
-      }
-    },
 
-    async getRecipes() {
-      try {
-        const params = { search: this.searchPrompt }
-        const response = await Api.get('/recipes', { params })
-        const recipes = response.data.recipes
-        const formattedRecipes = []
+        const type = this.activeFilters.contentTypes
 
-        for (const recipe of recipes) {
-          const formatted = {
-            id: recipe._recipeId,
-            type: 'recipe',
-            title: recipe.recipeTitle,
-            preview: recipe.instructions.slice(0, 100)
-          }
-          formattedRecipes.push(formatted)
+        if (type === 'text' || type === 'recipe') {
+          params.type = type
         }
-        return formattedRecipes
-      } catch (error) {
-        console.error(error.response)
-        return []
-      }
-    },
 
-    paginateResults() {
-      const start = (this.currentPage - 1) * this.limit
-      const end = this.currentPage * this.limit
+        // Flavor filters
+        if (this.activeFilters.flavors.length) {
+          params.flavors = this.activeFilters.flavors.join(',')
+        }
 
-      // Slice the array "allResults" to get only the results for the current page
-      this.results = this.allResults.slice(start, end)
-    },
+        // Texture filters
+        if (this.activeFilters.textures.length) {
+          params.textures = this.activeFilters.textures.join(',')
+        }
 
-    async combineResults() {
-      try {
-        const texts = await this.getTexts()
-        const recipes = await this.getRecipes()
+        const response = await Api.get('/search', { params })
 
-        // Combine two arrays into one
-        this.allResults = [...texts, ...recipes]
-
-        // Sort the allResults array by alphabetical order of the title, using localCompare
-        // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare
-        this.allResults.sort((a, b) => a.title.localeCompare(b.title))
-
-        this.totalCount = this.allResults.length
-        this.totalPages = Math.ceil(this.totalCount / this.limit)
-
-        this.paginateResults()
+        this.results = response.data.results
+        this.totalCount = response.data.totalCount
+        this.totalPages = response.data.totalPages
       } catch (error) {
         console.error(error.response)
       }
     },
 
     goToContent(item) {
-      if (item.type === 'text') {
-        this.$router.push(`/texts/${item.id}`)
-      } else if (item.type === 'recipe') {
-        this.$router.push(`/recipes/${item.id}`)
+      if (!item.contentPageLink) {
+        console.error('Missing HATEOAS link: ', item)
+        return
       }
+
+      // Here, the content page URL comes already without the /api/v1 prefix, so it can be directly pushed.
+      const contentPageURL = item.contentPageLink
+      this.$router.push(contentPageURL)
     }
   },
 
   watch: {
     // Monitor page changes
-    currentPage(newPage, oldPage) {
-      if (newPage !== oldPage && this.allResults.length > 0) {
-        // If the user switch to a new page, re-calculate the contents displayed
-        this.paginateResults()
-      }
+    currentPage() {
+      this.fetchResults()
     }
   },
 
-  // Before mount commands get executed once the website has built, but the components have not been loaded onto the browser yet
   beforeMount() {
-    this.combineResults()
+    this.fetchResults()
   }
 }
 </script>

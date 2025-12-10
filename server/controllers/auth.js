@@ -3,7 +3,6 @@ const router = express.Router();
 const bcrypt = require("bcrypt");
 
 const User = require("../models/user");
-const user = require('../models/user');
 
 const SALT_ROUNDS = 10;
 const MAX_LENGTH = 20;
@@ -139,7 +138,7 @@ router.post("/api/v1/users/login", async function(req, res, next) {
     }
 });
 
-// Endpoint for getting a user by ID
+// Endpoint for getting a user by ID (unique email)
 router.get("/api/v1/users/:_id", async function(req, res, next) {
     try {
         const userID = req.params._id.trim();
@@ -149,7 +148,8 @@ router.get("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        // We return the username because we use this endpoint to get the author's username when displaying content
+        // We return the username because we use this endpoint to get the author's username when displaying content,
+        // since displaying the email would be a security risk.
         return res.status(200).json({
             message : "User found with the provided ID!",
             username : user.username

@@ -4,24 +4,10 @@ const router = express.Router();
 const Text = require("../models/text");
 
 // Get all texts
-// If a search prompt is present (e.g. "/api/v1/texts?search=story"), then return all texts with "story" keyword
-// in the title. If there is no search prompt, then return all documents.
 router.get("/api/v1/texts", async function(req, res, next) {
     try {
-        // Query parameters are key-value pairs that comes after the "?" symbol in the URL,
-        // and they are separated by the "&" symbol.
-        const searchPrompt = req.query.search || "";
-
-        if (searchPrompt) {
-            // Use regex to find all the text titles that CONTAINS the search prompt
-            // $options: "i" means the search should be case-insensitive
-            const searchQuery = { textTitle: { $regex: searchPrompt, $options: "i" } };
-            const searchResult = await Text.find(searchQuery);
-            return res.status(200).json({texts : searchResult});
-        } else {
-            const texts = await Text.find();
-            return res.status(200).json({texts : texts});
-        }
+        const texts = await Text.find();
+        return res.status(200).json({texts : texts});
     } catch (err) {
         // This function sends the error over to the error handler middleware in app.js,
         // which makes sure the server doesn't crash and the appropriate status code (default is 500 for a server error) and error message is posted.
