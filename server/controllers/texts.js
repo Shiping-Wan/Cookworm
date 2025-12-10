@@ -125,7 +125,7 @@ router.put("/api/v1/texts/:textId", async function(req, res, next){
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser) !== updatedText.author) {
+        if (currentUser !== updatedText.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
@@ -191,7 +191,7 @@ router.patch("/api/v1/texts/:textId", async function(req, res, next){
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser) !== updatedText.author) {
+        if (currentUser !== updatedText.author) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
@@ -254,7 +254,7 @@ router.delete("/api/v1/texts/:textId", async function (req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser) !== deletedText.author) {
+        if (currentUser !== deletedText.author) {
             return res.status(403).json({error : "Incorrect user!"});
         }
 
