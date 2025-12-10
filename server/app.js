@@ -55,6 +55,11 @@ app.use(morgan("dev"));
 app.options("*", cors());
 app.use(cors());
 
+// Import routes
+app.get("/api", function(req, res) {
+    res.json({message : "Hello!"});
+});
+
 app.use(textsController);
 app.use(recipesController);
 app.use(flavorsController);
