@@ -125,7 +125,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (currentUser !== updatedRecipe.author) {
+        if (currentUser !== (updatedRecipe.author).toString()) {
             return res.status(403).json({error : "Incorrect user!"});
         }
 
@@ -199,7 +199,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (currentUser !== updatedRecipe.author) {
+        if (currentUser !== (updatedRecipe.author).toString()) {
             return res.status(403).json({error : "Incorrect user!"});
         }
 
@@ -261,7 +261,7 @@ router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (currentUser !== deletedRecipe.author) {
+        if (currentUser !== (deletedRecipe.author).toString()) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
