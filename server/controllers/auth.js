@@ -139,11 +139,11 @@ router.post("/api/v1/users/login", async function(req, res, next) {
 });
 
 // Endpoint for getting a user by ID (unique email)
-router.get("/api/v1/users/:email", async function(req, res, next) {
+router.get("/api/v1/users/:_id", async function(req, res, next) {
     try {
-        const email = req.params.email.toLowerCase().trim();
+        const userID = req.params._id.trim();
 
-        const user = await User.findOne({ email : email }).exec();
+        const user = await User.findOne({ _id : userID }).exec();
         if (!user) {
             return res.status(404).json({error : "User not found!"});
         }
