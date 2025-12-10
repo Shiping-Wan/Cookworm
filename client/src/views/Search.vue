@@ -77,6 +77,8 @@ export default {
       this.fetchResults()
     },
 
+    // This function is called when the filtersChanged signal is received from FiltersSidebar.vue
+    // which also passes the updated filter as an argument
     handleFiltersChanged(filters) {
       this.activeFilters = filters
       this.currentPage = 1
@@ -112,7 +114,7 @@ export default {
         this.totalCount = response.data.totalCount
         this.totalPages = response.data.totalPages
       } catch (error) {
-        console.error(error)
+        console.error(error.response)
       }
     },
 
@@ -129,6 +131,7 @@ export default {
   },
 
   watch: {
+    // Monitor page changes
     currentPage() {
       this.fetchResults()
     }

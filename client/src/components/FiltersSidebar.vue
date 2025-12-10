@@ -61,7 +61,8 @@ export default {
 
   methods: {
     emitFilters() {
-      // This event will be received in Search.vue to update the content filtering
+      // This event will be received in Search.vue to update the content filtering,
+      // and also send the updated filters over to Search.vue as an argument
       this.$emit('filtersChanged', {
         flavors: this.selectedFlavors,
         textures: this.selectedTextures,
