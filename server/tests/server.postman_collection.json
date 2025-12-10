@@ -7439,6 +7439,70 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "400 Invalid content type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Error message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Invalid type. Only text and recipe allowed!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/search?search=story&flavor=salty&texture=chewy&type=movie",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "story"
+                },
+                {
+                  "key": "flavor",
+                  "value": "salty"
+                },
+                {
+                  "key": "texture",
+                  "value": "chewy"
+                },
+                {
+                  "key": "type",
+                  "value": "movie"
+                }
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -7630,10 +7694,20 @@
         {
           "listen": "test",
           "script": {
-            "type": "text/javascript",
             "exec": [
-              "// [Script will be updated if needed after inspection]"
-            ]
+              "pm.test(\"Response status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Success message is correct\", function () {",
+              "    pm.expect(response).to.have.property(\"message\", \"All users deleted!\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
           }
         }
       ],
