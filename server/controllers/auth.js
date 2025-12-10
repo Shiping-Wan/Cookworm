@@ -138,7 +138,7 @@ router.post("/api/v1/users/login", async function(req, res, next) {
     }
 });
 
-// Endpoint for getting a user by ID (unique email)
+// Endpoint for getting a user by ID
 router.get("/api/v1/users/:_id", async function(req, res, next) {
     try {
         const userID = req.params._id.trim();
@@ -150,10 +150,7 @@ router.get("/api/v1/users/:_id", async function(req, res, next) {
 
         // We return the username because we use this endpoint to get the author's username when displaying content,
         // since displaying the email would be a security risk.
-        return res.status(200).json({
-            message : "User found with the provided ID!",
-            username : user.username
-        });
+        return res.status(200).json({message : "User found with the provided ID!"});
     } catch (err) {
         next(err);
     }
