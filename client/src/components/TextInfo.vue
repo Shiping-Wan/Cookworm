@@ -19,10 +19,10 @@
     </b-row>
     <b-row class="mx-auto my-2 border rounded">
       <b-col class="mx-auto my-2">Flavors:
-        <div v-for="flavor in this.flavors" :key="flavor">{{ flavor }}</div>
+        <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor }}</div>
       </b-col>
       <b-col class="mx-auto my-2">Textures:
-        <div v-for="texture in this.textures" :key="texture"> {{ texture }}</div>
+        <div v-for="texture in this.textures" :key="texture._id"> {{ texture.texture }}</div>
       </b-col>
     </b-row>
   </b-container>
