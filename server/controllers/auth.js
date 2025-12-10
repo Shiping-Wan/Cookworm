@@ -148,8 +148,6 @@ router.get("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        // We return the username because we use this endpoint to get the author's username when displaying content,
-        // since displaying the email would be a security risk.
         return res.status(200).json({message : "User found with the provided ID!"});
     } catch (err) {
         next(err);
