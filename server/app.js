@@ -14,6 +14,8 @@ const authController = require('./controllers/auth');
 const likesController = require("./controllers/likes");
 const flavorsController = require("./controllers/flavors");
 const texturesController = require("./controllers/textures");
+const recommendationsController = require("./controllers/recommendations");
+const searchController = require("./controllers/search");
 
 // Variables
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
@@ -59,7 +61,7 @@ app.use(cors());
 
 // Import routes
 app.get("/api", function(req, res) {
-    res.json({message : "Welcome to your DIT342 backend ExpressJS project!"});
+    res.json({message : "Hello!"});
 });
 
 app.use(textsController);
@@ -68,6 +70,8 @@ app.use(flavorsController);
 app.use(texturesController);
 app.use(authController);
 app.use(likesController);
+app.use(recommendationsController);
+app.use(searchController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use("/api/*", function (req, res) {

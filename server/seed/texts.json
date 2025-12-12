@@ -1,0 +1,302 @@
+[
+  {
+    "textTitle": "The Salt-Sweet Paradox",
+    "textBody": "The late afternoon light caught the edge of the crystal bowl, reflecting a thousand tiny rainbows. A rich, thick scent of caramel and sea salt hung in the air, a perfect balance that always seemed to defy logic. The initial resistance of the brittle shell gave way to a smooth, velvety interior.",
+    "flavorProfiles": ["salty", "sweet"],
+    "textures": ["creamy", "crunchy"]
+  },
+  {
+    "textTitle": "Midnight Bloom",
+    "textBody": "A low-grade heat, building slowly from the back of the throat, was countered by a deep, earthy bitterness. The broth was thin, yet dense with flavor, hiding tender, elastic pieces of meat and bubbles of foam that dissolved instantly on the tongue.",
+    "flavorProfiles": ["spicy", "savory", "bitter"],
+    "textures": ["fluid", "chewy", "aerated"]
+  },
+  {
+    "textTitle": "Echoes of the Canyon",
+    "textBody": "A sharp, invigorating blast of chili hit the palate first, chased by a familiar, comforting salinity. The texture was a journey: a silken coating giving way to a central core of resistance, sinking into a thick, slow-moving sauce.",
+    "flavorProfiles": ["salty", "spicy"],
+    "textures": ["creamy", "fluid", "chewy"]
+  },
+  {
+    "textTitle": "Golden Afternoon Slumber",
+    "textBody": "The taste was unmistakably umami, a full-bodied savoriness elevated by a touch of cane sugar sweetness. The sensation was light—a cloud of air quickly dissipated, leaving behind a fine, oily residue and a pleasant, brittle snap.",
+    "flavorProfiles": ["sweet", "savory"],
+    "textures": ["crunchy", "aerated", "fatty"]
+  },
+  {
+    "textTitle": "The Third Coast Chronicle",
+    "textBody": "This story was a blend of everything: the bracing sting of the ocean, the gentle comfort of a sugary hug, and the grounding taste of roasted herbs. It had body—a smooth foundation topped with a shattered layer, the whole thing light and airy.",
+    "flavorProfiles": ["salty", "sweet", "savory"],
+    "textures": ["creamy", "crunchy", "aerated"]
+  },
+  {
+    "textTitle": "The Alchemist's Brew",
+    "textBody": "The story contained the fire of youth and the hard-won wisdom of age—spicy and bitter. It poured out like water, yet the words themselves clung together, resilient and needing to be worked over. An undeniable richness coated everything.",
+    "flavorProfiles": ["spicy", "bitter"],
+    "textures": ["fluid", "chewy", "fatty"]
+  },
+  {
+    "textTitle": "Morning Fog and Brine",
+    "textBody": "The air was thick with the scent of the sea, a harsh salinity that was softened by an undertone of fermentation. A thick, slow-moving tide lapped at the pier, moving heavy, elastic weeds back and forth. The overall feeling was grounded and complex.",
+    "flavorProfiles": ["sour", "savory", "salty"],
+    "textures": ["fluid", "chewy"]
+  },
+  {
+    "textTitle": "Desert Bloom",
+    "textBody": "A gentle sweetness that tasted of ripe dates was punctuated by a shocking bolt of heat. The consistency was like heavy silk, an oily, substantial feeling that was surprisingly lightened by pockets of trapped air.",
+    "flavorProfiles": ["sweet", "savory", "spicy"],
+    "textures": ["fatty", "creamy", "aerated"]
+  },
+  {
+    "textTitle": "The Old Man's Tale",
+    "textBody": "Every word was weighted with the bitterness of time, yet sharpened by an unyielding, salty wit. The structure was fragmented—brittle pieces connected by a continuous, flowing undercurrent, requiring elastic attention to piece together.",
+    "flavorProfiles": ["bitter", "salty"],
+    "textures": ["crunchy", "fluid", "chewy"]
+  },
+  {
+    "textTitle": "Pink Lemonade Memory",
+    "textBody": "A delightful, bright pucker of citrus followed immediately by a wave of pure confectionary sweetness. The narrative felt like a cloud, simultaneously smooth and light, dissipating quickly but leaving a warm trace.",
+    "flavorProfiles": ["sweet", "sour"],
+    "textures": ["creamy", "aerated"]
+  },
+  {
+    "textTitle": "The Iron Will",
+    "textBody": "A deep, satisfying savoriness, like roasted meat, was given energy by a burst of red pepper. The story flowed, unstoppable, but was peppered with sharp, hard-hitting facts that provided necessary resistance.",
+    "flavorProfiles": ["spicy", "savory"],
+    "textures": ["fluid", "crunchy"]
+  },
+  {
+    "textTitle": "A Cold Night's Vigil",
+    "textBody": "The overwhelming saltiness of tears mingled with the dry, acrid taste of ash and regret. The feeling was dense and heavy, sticky like tar, requiring effort to parse. Yet, the emotional core was soft and yielding.",
+    "flavorProfiles": ["salty", "bitter"],
+    "textures": ["chewy", "fatty", "creamy"]
+  },
+  {
+    "textTitle": "Strawberry Field Days",
+    "textBody": "A childlike sweetness married the tart snap of early fruit. The experience was light and airy, like spun sugar, but with the necessary counterpoint of a satisfying, sharp bite.",
+    "flavorProfiles": ["sour", "sweet"],
+    "textures": ["aerated", "crunchy"]
+  },
+  {
+    "textTitle": "The Spice Route Merchant",
+    "textBody": "A complex blend of sea salt, roasted nuts, and fierce pepper. The texture was smooth but punctuated by highly resilient elements, demanding to be chewed and considered.",
+    "flavorProfiles": ["savory", "spicy", "salty"],
+    "textures": ["creamy", "chewy"]
+  },
+  {
+    "textTitle": "The Deep Woods Potion",
+    "textBody": "The challenging, earthy bitterness was cut by a startling, sharp tang. It felt substantial, oily and thick, but lifted by tiny, explosive pockets of fizz.",
+    "flavorProfiles": ["bitter", "sour"],
+    "textures": ["fluid", "fatty", "aerated"]
+  },
+  {
+    "textTitle": "Riverbed Stones",
+    "textBody": "A comforting, familiar savoriness and a light, floral sweetness defined the mood. The flow of words was smooth and buttery, broken only by small, dense objects that needed slow, thorough examination.",
+    "flavorProfiles": ["sweet", "savory"],
+    "textures": ["crunchy", "creamy", "chewy"]
+  },
+  {
+    "textTitle": "Sea-Worn Map",
+    "textBody": "The tale was sharp and hot, reflecting the sun and the salt of the open water. The language was loose and flowing, but had a dense, coating oiliness, creating a sense of substance and weight.",
+    "flavorProfiles": ["salty", "spicy"],
+    "textures": ["fluid", "aerated", "fatty"]
+  },
+  {
+    "textTitle": "The Scholar's Lunch",
+    "textBody": "A sharp, tangy taste of fermentation mixed with the dry, dark notes of old paper and wood. The texture was stubbornly elastic, requiring effort, yet yielding to a crunchy core.",
+    "flavorProfiles": ["sour", "bitter", "savory"],
+    "textures": ["chewy", "crunchy"]
+  },
+  {
+    "textTitle": "Sunscreen and Sugar",
+    "textBody": "The sweet, familiar taste of vacation, mixed with a hint of salt and the full-bodied umami of well-aged cheese. The description was light and foamy, spread over a rich, smooth base.",
+    "flavorProfiles": ["sweet", "salty", "savory"],
+    "textures": ["creamy", "aerated"]
+  },
+  {
+    "textTitle": "Fire and Tart Cherry",
+    "textBody": "A jarring hit of spice and the clean, sharp sweetness of fruit. The texture was a chaotic mix of oil and liquid, broken by sharp shards.",
+    "flavorProfiles": ["spicy", "sweet", "sour"],
+    "textures": ["fatty", "fluid", "crunchy"]
+  },
+  {
+    "textTitle": "Simple Salinity",
+    "textBody": "The story was profoundly simple, containing only the pure, clean taste of the ocean and the delicate sensation of a smooth, slow-moving liquid.",
+    "flavorProfiles": ["salty"],
+    "textures": ["fluid"]
+  },
+  {
+    "textTitle": "Sugar-Coated Fear",
+    "textBody": "The overwhelming sweetness of the protagonist's optimism masked a deep, brittle fragility. It was a light, foamy read that shattered easily under close examination.",
+    "flavorProfiles": ["sweet"],
+    "textures": ["crunchy", "aerated"]
+  },
+  {
+    "textTitle": "The Fiery Earth",
+    "textBody": "This chapter hit like a heavy stone, savory and intensely hot. The texture was dense and elastic, demanding to be wrestled with before any meaning could be extracted.",
+    "flavorProfiles": ["spicy", "savory"],
+    "textures": ["chewy"]
+  },
+  {
+    "textTitle": "Sour Grapes of Autumn",
+    "textBody": "The tone was sharp and tangy, the kind of sourness that makes your jaw ache. The reading experience was smooth and rich, clinging to the mind.",
+    "flavorProfiles": ["sour"],
+    "textures": ["creamy", "fatty"]
+  },
+  {
+    "textTitle": "Bitter Wind on the Coast",
+    "textBody": "The narrative was unpleasantly dry and harsh, reflecting only bitterness. Its structure was soft and yielding, like a worn-out blanket.",
+    "flavorProfiles": ["bitter"],
+    "textures": ["creamy"]
+  },
+  {
+    "textTitle": "Tropical Escape",
+    "textBody": "A perfect cocktail of sour, sweet, and salty. The texture was a chaotic mix of oil and liquid, broken by tiny, pleasant bubbles.",
+    "flavorProfiles": ["sour", "sweet", "salty"],
+    "textures": ["fluid", "fatty", "aerated"]
+  },
+  {
+    "textTitle": "The Crunchy Secret",
+    "textBody": "A deeply satisfying, grounding savoriness balanced by a hint of sweetness. The key was the textural resistance: a loud, definite snap.",
+    "flavorProfiles": ["savory", "sweet"],
+    "textures": ["crunchy"]
+  },
+  {
+    "textTitle": "Velvet Dagger",
+    "textBody": "A sudden, sharp bolt of spice hidden within a smooth, luxurious, and heavy coating. The words moved slowly, densely, across the page.",
+    "flavorProfiles": ["spicy"],
+    "textures": ["creamy", "fatty"]
+  },
+  {
+    "textTitle": "Ocean Breeze",
+    "textBody": "The distinct taste of iodine and brine, lifted by a surprising sweetness. The entire experience was light, airy, and insubstantial.",
+    "flavorProfiles": ["salty", "sweet"],
+    "textures": ["aerated"]
+  },
+  {
+    "textTitle": "The Chewy Redemption",
+    "textBody": "An earthy bitterness, complex and deeply satisfying, contrasted with a hint of salt. The language was thick, requiring deliberate, slow mastication.",
+    "flavorProfiles": ["bitter", "salty"],
+    "textures": ["chewy"]
+  },
+  {
+    "textTitle": "The Hot Pucker",
+    "textBody": "The heat of chili mixed with the tartness of green apples. The flow of the story was erratic, a mix of liquid movement and hard, defined edges.",
+    "flavorProfiles": ["spicy", "sour"],
+    "textures": ["fluid", "crunchy"]
+  },
+  {
+    "textTitle": "Melted Caramel Dream",
+    "textBody": "Pure, unadulterated sweetness. The words simply poured out, thick and slow, coating everything in a rich, oily film.",
+    "flavorProfiles": ["sweet"],
+    "textures": ["fluid", "fatty"]
+  },
+  {
+    "textTitle": "Old Books and Smoke",
+    "textBody": "The dark, ashy taste of bitterness and the warm comfort of savory spices. The text was thick and elastic, a substantial read.",
+    "flavorProfiles": ["bitter", "savory"],
+    "textures": ["chewy", "creamy"]
+  },
+  {
+    "textTitle": "Zesty Afternoon",
+    "textBody": "A sharp, invigorating blast of sourness. The texture was light, fluffy, and completely non-resistant.",
+    "flavorProfiles": ["sour"],
+    "textures": ["aerated"]
+  },
+  {
+    "textTitle": "Midnight Snack",
+    "textBody": "Salty and savory, the two tastes were inseparable. The feeling was dense, substantial, and utterly smooth.",
+    "flavorProfiles": ["salty", "savory"],
+    "textures": ["creamy"]
+  },
+  {
+    "textTitle": "The Brittle Truth",
+    "textBody": "A blend of savoriness and bitterness, harsh yet comforting. The narrative was dry, breaking off in hard, defined pieces.",
+    "flavorProfiles": ["savory", "bitter"],
+    "textures": ["crunchy"]
+  },
+  {
+    "textTitle": "Sweet and Spicy Affair",
+    "textBody": "The fire and the sugar played off each other, creating a dance of sweet, spicy, and fluid movement.",
+    "flavorProfiles": ["sweet", "spicy"],
+    "textures": ["fluid"]
+  },
+  {
+    "textTitle": "Lemon Butter Poem",
+    "textBody": "A sharp, clean sourness and a dense, luxurious richness. The words were soft, slow, and velvety.",
+    "flavorProfiles": ["sour"],
+    "textures": ["fatty", "creamy"]
+  },
+  {
+    "textTitle": "The Salted Sponge",
+    "textBody": "A salty, savory comfort. The lightness of the writing made it feel like a soft, yielding, and airy cushion.",
+    "flavorProfiles": ["salty", "savory"],
+    "textures": ["aerated"]
+  },
+  {
+    "textTitle": "Tough Love",
+    "textBody": "A deep bitterness coupled with intense heat. The reading was difficult, elastic, and required heavy work.",
+    "flavorProfiles": ["bitter", "spicy"],
+    "textures": ["chewy"]
+  },
+  {
+    "textTitle": "The Sugary Coating",
+    "textBody": "Only the sweetest prose, light as air, but covered in a rich, smooth, fatty coating.",
+    "flavorProfiles": ["sweet"],
+    "textures": ["aerated", "fatty", "creamy"]
+  },
+  {
+    "textTitle": "Dry Crackle",
+    "textBody": "The taste was complex: bitter, salty, and savory. The texture was defined entirely by its brittle resistance.",
+    "flavorProfiles": ["bitter", "salty", "savory"],
+    "textures": ["crunchy"]
+  },
+  {
+    "textTitle": "Liquid Heat",
+    "textBody": "The purest expression of spice, thin and fast-moving. It hit hard and dissolved quickly.",
+    "flavorProfiles": ["spicy"],
+    "textures": ["fluid"]
+  },
+  {
+    "textTitle": "The Sour Chew",
+    "textBody": "The tartness of the critique was unforgettable. It was dense, thick, and very difficult to finish.",
+    "flavorProfiles": ["sour"],
+    "textures": ["chewy"]
+  },
+  {
+    "textTitle": "Fatty Salt",
+    "textBody": "A simple, essential story of salt and pure, unctuous substance.",
+    "flavorProfiles": ["salty"],
+    "textures": ["fatty"]
+  },
+  {
+    "textTitle": "Mallow Fluff",
+    "textBody": "An absolute comfort of sweetness and light. The only texture was its soft, spongy quality.",
+    "flavorProfiles": ["sweet"],
+    "textures": ["aerated"]
+  },
+  {
+    "textTitle": "Dark Roast Saga",
+    "textBody": "A deep, enduring bitterness. The flow of the text was thick, heavy, and slow.",
+    "flavorProfiles": ["bitter"],
+    "textures": ["fluid", "chewy"]
+  },
+  {
+    "textTitle": "The Everything Story",
+    "textBody": "It was sweet, salty, and savory all at once. The texture was chewy, creamy, and aerated.",
+    "flavorProfiles": ["sweet", "salty", "savory"],
+    "textures": ["chewy", "creamy", "aerated"]
+  },
+  {
+    "textTitle": "Crunchy Sweetness",
+    "textBody": "The sweetness was immediate and sharp. The writing had a hard, pleasing resistance.",
+    "flavorProfiles": ["sweet"],
+    "textures": ["crunchy"]
+  },
+  {
+    "textTitle": "The Green Olive Narrative",
+    "textBody": "Sharp, salty, and bitter. The texture was dense, rich, and oily.",
+    "flavorProfiles": ["sour", "salty", "bitter"],
+    "textures": ["fatty", "chewy"]
+  }
+]

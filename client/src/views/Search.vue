@@ -1,18 +1,151 @@
 <template>
-  <div>
-    <h1 class="display-5 fw-bold">Search result</h1>
-    <p class="fs-4">Here will be all the search results in response to a search promt</p>
-  </div>
+  <b-container fluid>
+    <h1 class="display-5 fw-bold text-center">Search Results</h1>
+    <p class="fs-4 text-center">Search results for: {{ searchPrompt || '' }}</p>
+
+    <b-nav-form class="w-50 mx-auto mb-4" @submit.prevent="handleSubmit">
+      <b-form-input
+        v-model="input"
+        size="lg"
+        placeholder="Search here" />
+      <b-button size="lg" class="ml-2" type="submit">Enter</b-button>
+    </b-nav-form>
+
+    <b-row>
+      <b-col cols="3">
+        <FiltersSidebar @filtersChanged="handleFiltersChanged" />
+      </b-col>
+
+      <b-col cols="9">
+        <b-card id="content-card"
+            v-for="content in results"
+            :key="content.type + '-' + content._id"
+            class="mb-3 result-card"
+            @click="goToContent(content)"
+        >
+          <h5>{{ content.title }}</h5>
+          <p class="text-muted mb-0">{{ content.preview }}...</p>
+        </b-card>
+
+        <p v-if="!results.length" class="text-center text-muted">
+          No results found.
+        </p>
+
+        <b-pagination
+          v-if="totalPages > 1"
+          v-model="currentPage"
+          :total-rows="totalCount"
+          :per-page="limit"
+          align="center"
+          class="mt-4"
+        />
+      </b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
+import { Api } from '@/Api'
+import FiltersSidebar from '@/components/FiltersSidebar.vue'
+
 export default {
-  name: 'search'
+  name: 'search',
+  components: { FiltersSidebar },
+
+  data() {
+    return {
+      searchPrompt: '',
+      input: '',
+      currentPage: 1,
+      limit: 5,
+      totalCount: 0,
+      totalPages: 0,
+      results: [],
+      // Receive active filters from FiltersSidebar
+      activeFilters: {
+        flavors: [],
+        textures: [],
+        contentTypes: []
+      }
+    }
+  },
+
+  methods: {
+    handleSubmit() {
+      this.searchPrompt = this.input.trim()
+      this.currentPage = 1
+      this.fetchResults()
+    },
+
+    // This function is called when the filtersChanged signal is received from FiltersSidebar.vue
+    // which also passes the updated filter as an argument
+    handleFiltersChanged(filters) {
+      this.activeFilters = filters
+      this.currentPage = 1
+      this.fetchResults()
+    },
+
+    async fetchResults() {
+      try {
+        const params = {
+          search: this.searchPrompt,
+          page: this.currentPage
+        }
+
+        const type = this.activeFilters.contentTypes
+
+        if (type === 'text' || type === 'recipe') {
+          params.type = type
+        }
+
+        // Flavor filters
+        if (this.activeFilters.flavors.length) {
+          params.flavors = this.activeFilters.flavors.join(',')
+        }
+
+        // Texture filters
+        if (this.activeFilters.textures.length) {
+          params.textures = this.activeFilters.textures.join(',')
+        }
+
+        const response = await Api.get('/search', { params })
+
+        this.results = response.data.results
+        this.totalCount = response.data.totalCount
+        this.totalPages = response.data.totalPages
+      } catch (error) {
+        console.error(error.response)
+      }
+    },
+
+    goToContent(item) {
+      if (!item.contentPageLink) {
+        console.error('Missing HATEOAS link: ', item)
+        return
+      }
+
+      // Here, the content page URL comes already without the /api/v1 prefix, so it can be directly pushed.
+      const contentPageURL = item.contentPageLink
+      this.$router.push(contentPageURL)
+    }
+  },
+
+  watch: {
+    // Monitor page changes
+    currentPage() {
+      this.fetchResults()
+    }
+  },
+
+  beforeMount() {
+    this.fetchResults()
+  }
 }
 </script>
 
-<style>
-.btn_message {
-  margin-bottom: 1em;
+<style scoped>
+#content-card:hover {
+  background-color: #b4b4b4;
+  cursor: pointer;
 }
 </style>

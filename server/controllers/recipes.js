@@ -4,24 +4,10 @@ const router = express.Router();
 const Recipe = require("../models/recipe");
 
 // Get all recipes
-// If a search prompt is present (e.g. "/api/v1/recipes?search=burger"), then return all recipes with "burger" keyword
-// in the title. If there is no search prompt, then return all documents.
 router.get("/api/v1/recipes", async function(req, res, next) {
     try {
-        // Query parameters are key-value pairs that comes after the "?" symbol in the URL,
-        // and they are separated by the "&" symbol.
-        const searchPrompt = req.query.search || "";
-
-        if (searchPrompt) {
-            // Use regex to find all the recipe titles that CONTAINS the search prompt
-            // $options: "i" means the search should be case-insensitive
-            const searchQuery = { recipeTitle: { $regex: searchPrompt, $options: "i" } };
-            const searchResult = await Recipe.find(searchQuery);
-            return res.status(200).json({recipes : searchResult});
-        } else {
-            const recipes = await Recipe.find();
-            return res.status(200).json({recipes : recipes});
-        }
+        const recipes = await Recipe.find();
+        return res.status(200).json({recipes : recipes});
     } catch (err) {
         // This function sends the error over to the error handler middleware in app.js,
         // which makes sure the server doesn't crash and the appropriate status code (default is 500 for a server error) and error message is posted.
@@ -38,7 +24,15 @@ router.get("/api/v1/recipes/:recipeId", async function(req, res, next) {
             return res.status(400).json({error : "ID must be a number!"});
         }
 
-        const recipe = await Recipe.findOne({_recipeId : recipeId}).exec();
+        // Populate: reference documents in other collections
+        // https://mongoosejs.com/docs/populate.html
+        // Get the specific fields that we are interested in: flavor, texture, and username.
+        const recipe = await Recipe.findOne({_recipeId : recipeId})
+            .populate("flavorProfiles", "flavor")
+            .populate("textures", "texture")
+            .populate("author", "username")
+            .exec();
+
         if (!recipe) {
             return res.status(404).json({error : "No recipe found with that ID!"});
         }
@@ -139,7 +133,7 @@ router.put("/api/v1/recipes/:recipeId", async function(req, res, next){
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
+        if (currentUser !== (updatedRecipe.author).toString()) {
             return res.status(403).json({error : "Incorrect user!"});
         }
 
@@ -213,7 +207,7 @@ router.patch("/api/v1/recipes/:recipeId", async function(req, res, next){
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser.toLowerCase().trim()) !== updatedRecipe.author) {
+        if (currentUser !== (updatedRecipe.author).toString()) {
             return res.status(403).json({error : "Incorrect user!"});
         }
 
@@ -275,7 +269,7 @@ router.delete("/api/v1/recipes/:recipeId", async function (req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser.toLowerCase().trim()) !== deletedRecipe.author) {
+        if (currentUser !== (deletedRecipe.author).toString()) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 

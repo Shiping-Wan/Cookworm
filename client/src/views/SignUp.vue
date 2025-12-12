@@ -81,7 +81,6 @@ export default {
           username: this.username
         })
         this.message = ''
-
         this.verifiedEmail = true
         this.verifiedPassword = true
         this.verifiedUsername = true
@@ -119,31 +118,27 @@ export default {
 
       return this.verifiedUsername
     },
-
     invalidFeedbackEmail() {
       if (this.verifiedEmail === false && this.message) {
         return this.message
       }
+
       return null
     },
     invalidFeedbackPassword() {
       if (this.verifiedPassword === false && this.message) {
         return this.message
       }
+
       return null
     },
     invalidFeedbackUsername() {
       if (this.verifiedUsername === false && this.message) {
         return this.message
       }
+
       return null
     }
   }
 }
 </script>
-
-<style>
-.btn_message {
-  margin-bottom: 1em;
-}
-</style>

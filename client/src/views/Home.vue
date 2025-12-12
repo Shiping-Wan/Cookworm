@@ -23,9 +23,3 @@ export default {
   name: 'home'
 }
 </script>
-
-<style>
-.btn_message {
-  margin-bottom: 1em;
-}
-</style>

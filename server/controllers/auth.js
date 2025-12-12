@@ -73,7 +73,8 @@ router.post("/api/v1/users", async function(req, res, next) {
 
         // HTTP status code: 201 Created
         return res.status(201).json({
-            message : "User account registered!"
+            message : "User account registered!",
+            username : newUser.username
         });
     } catch (err) {
         next(err);
@@ -126,7 +127,7 @@ router.post("/api/v1/users/login", async function(req, res, next) {
         }
 
         // Updating session of user to register/save the now logged in state
-        req.session.currentUser = email;
+        req.session.currentUser = user._id;
 
         return res.status(200).json({
             message : "Successfully logged in!"
@@ -143,7 +144,7 @@ router.get("/api/v1/users/auth", async function(req, res, next) {
         if (user) {
             return res.status(200).json({
                 message : "User is logged in!",
-                user : user
+                user : user._id
             });
         } else {
             return res.status(401).json({error : "User is not logged in!"});
@@ -167,33 +168,30 @@ router.post("/api/v1/users/logout", async function(req, res, next) {
     }
 });
 
-// Endpoint for getting a user by ID (unique email)
-router.get("/api/v1/users/:email", async function(req, res, next) {
+// Endpoint for getting a user by ID
+router.get("/api/v1/users/:_id", async function(req, res, next) {
     try {
-        const email = req.params.email.toLowerCase().trim();
+        const userID = req.params._id.trim();
 
-        const user = await User.findOne({ email : email }).exec();
+        const user = await User.findOne({ _id : userID }).exec();
         if (!user) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        return res.status(200).json({
-            message : "User found with the provided email!",
-            username : user.username
-        });
+        return res.status(200).json({message : "User found with the provided ID!"});
     } catch (err) {
         next(err);
     }
 });
 
 // Endpoint for updating a user's info by ID (update all mutable information)
-router.put("/api/v1/users/:email", async function(req, res, next) {
+router.put("/api/v1/users/:_id", async function(req, res, next) {
     try {
-        const email = req.params.email.toLowerCase().trim();
+        const userID = req.params._id.trim();
         const password = req.body.password;
         const username = req.body.username;
 
-        const updatedUser = await User.findOne({ email : email }).exec();
+        const updatedUser = await User.findOne({ _id : userID }).exec();
         const currentUser = req.session.currentUser;
 
         if (!updatedUser) {
@@ -204,7 +202,7 @@ router.put("/api/v1/users/:email", async function(req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (String(currentUser.toLowerCase().trim()) !== email) {
+        if (currentUser !== userID) {
             // HTTP status code: 403 Forbidden
             return res.status(403).json({error: "Incorrect user!"});
         }
@@ -222,7 +220,6 @@ router.put("/api/v1/users/:email", async function(req, res, next) {
         }
 
         const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
-        updatedUser.email = currentUser;
         updatedUser.password = hashedPassword;
         updatedUser.username = username;
 
@@ -230,7 +227,7 @@ router.put("/api/v1/users/:email", async function(req, res, next) {
 
         return res.status(200).json({
             message : "User information updated successfully!",
-            user : updatedUser.email
+            user : updatedUser._id
         });
     } catch (err) {
         next(err);
@@ -238,13 +235,13 @@ router.put("/api/v1/users/:email", async function(req, res, next) {
 });
 
 // Endpoint for updating partial user's info by ID (PATCH - when user chooses to only update one of password/username)
-router.patch("/api/v1/users/:email", async function(req, res, next) {
+router.patch("/api/v1/users/:_id", async function(req, res, next) {
     try {
-        const email = req.params.email.toLowerCase().trim();
+        const userID = req.params._id.trim();
         const password = req.body.password;
         const username = req.body.username;
 
-        const updatedUser = await User.findOne({ email : email }).exec();
+        const updatedUser = await User.findOne({ _id : userID }).exec();
 
         if (!updatedUser) {
             return res.status(404).json({error : "User not found!"});
@@ -254,7 +251,7 @@ router.patch("/api/v1/users/:email", async function(req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== email) {
+        if (req.session.currentUser !== userID) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
@@ -277,17 +274,20 @@ router.patch("/api/v1/users/:email", async function(req, res, next) {
         }
         await updatedUser.save();
 
-        return res.status(200).json({message : "User information updated successfully!"});
+        return res.status(200).json({
+            message : "User information updated successfully!",
+            user : updatedUser._id
+        });
     } catch (err) {
         next(err);
     }
 });
 
 // Endpoint for deleting a user by ID
-router.delete("/api/v1/users/:email", async function(req, res, next) {
+router.delete("/api/v1/users/:_id", async function(req, res, next) {
     try {
-        const email = req.params.email.toLowerCase().trim();
-        const user = await User.findOne({ email : email }).exec();
+        const userID = req.params._id.trim();
+        const user = await User.findOne({ _id : userID }).exec();
 
         if (!user) {
             return res.status(404).json({error : "User not found!"});
@@ -297,11 +297,11 @@ router.delete("/api/v1/users/:email", async function(req, res, next) {
             return res.status(401).json({error : "User is not logged in!"});
         }
 
-        if (req.session.currentUser !== email) {
+        if (req.session.currentUser !== userID) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
-        await User.deleteOne({email}).exec();
+        await User.deleteOne({userID}).exec();
         // Deletes the user's current session
         req.session.destroy( function(err) {
             if (err) {

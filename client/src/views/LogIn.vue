@@ -65,6 +65,7 @@ export default {
           password: this.password
         })
 
+        this.message = ''
         this.verifiedEmail = true
         this.verifiedPassword = true
       } catch (error) {
@@ -97,20 +98,16 @@ export default {
       if (this.verifiedEmail === false && this.message) {
         return this.message
       }
+
       return null
     },
     invalidFeedbackPassword() {
       if (this.verifiedPassword === false && this.message) {
         return this.message
       }
+
       return null
     }
   }
 }
 </script>
-
-<style>
-.btn_message {
-  margin-bottom: 1em;
-}
-</style>

@@ -9,10 +9,10 @@ const recipeSchema = new Schema({
     "instructions" : {type: String, required: true},
     "duration" : {type: Number},
     "difficulty" : {type: String},
-    "author" : {type: String, immutable: true, required: true, ref: "User"},
-    "likedBy" : [{type: String, ref: "User"}],
-    "flavorProfiles" : [{type: String, required: true, ref: "Flavor"}],
-    "textures" : [{type: String, required: true, ref: "Texture"}]
+    "author" : {type: Schema.Types.ObjectId, immutable: true, required: true, ref: "User"},
+    "likedBy" : [{type: Schema.Types.ObjectId, ref: "User"}],
+    "flavorProfiles" : [{type: Schema.Types.ObjectId, required: true, ref: "Flavor"}],
+    "textures" : [{type: Schema.Types.ObjectId, required: true, ref: "Texture"}]
 });
 
 // The plugin creates a new collection called counters, which keeps track of all the auto incrementing IDs we create.
