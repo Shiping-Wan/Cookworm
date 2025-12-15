@@ -2,15 +2,18 @@ const mongoose = require("mongoose");
 const AutoIncrement = require("mongoose-sequence")(mongoose);
 const Schema = mongoose.Schema;
 
+// A subdocument for the items that got saved in a favorite list
+const favoriteItemSchema = new Schema({
+    "contentType": {type: String, enum: ["recipe", "text"], required: true},
+    "contentID": {type: Number, required: true} // _textId or _recipeId
+    }, {_id: false}  // This prevents MongoDB to attach a new auto generated _id to the item
+);
+
 const favoriteSchema = new Schema({
-    "_listId" : {type: Number},
-    "listName" : {type: String, required: true},
-    "user" : {type: Schema.Types.ObjectId, ref: "User", required: true,  immutable: true},
-    "items" : [{
-        "contentType" : {type: String, enum: ["recipe", "text"], required: true},
-        // _textId or _recipeId
-        "contentID" : {type: Number, required: true}
-    }]
+    "_listId": {type: Number},
+    "listName": {type: String, required: true},
+    "user": {type: Schema.Types.ObjectId, ref: "User", required: true, immutable: true},
+    "items": [favoriteItemSchema]
 });
 
 // The index makes sure the (user, listName) combination will always be unique.
