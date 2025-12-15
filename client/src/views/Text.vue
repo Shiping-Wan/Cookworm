@@ -6,8 +6,8 @@
 </template>
 
 <script>
-import TextInfo from '../components/TextInfo.vue'
-import TextContent from '../components/TextContent.vue'
+import TextInfo from '@/components/texts/TextInfo.vue'
+import TextContent from '@/components/texts/TextContent.vue'
 
 export default {
   components: { TextInfo, TextContent },

@@ -8,32 +8,43 @@
     <hr class="border-3">
 
     <!--Content-->
-    <b-container class="text-start">{{ body }}</b-container>
+    <b-container class="text-start">
+      <b-row>
+          <b-col cols="4" class="mx-auto my-2">
+              <ul class="list-group">
+                <li v-for="ingredient in this.ingredients" :key="ingredient" class="list-group-item"> {{ ingredient }}</li>
+              </ul>
+          </b-col>
+          <b-col cols="8" class="mx-auto my-2">{{ instructions }}</b-col>
+      </b-row>
+      </b-container>
   </div>
 </template>
 
 <script>
 // @ is an alias for /src
-import { Api } from '@/Api'
+import { Api } from '@/Api.js'
 
 export default {
-  name: 'text_content',
+  name: 'recipe_content',
   data() {
     return {
       title: '',
-      body: '',
+      ingredients: '',
+      instructions: '',
       error: '',
       status: ''
     }
   },
   methods: {
-    async getText() {
+    async getRecipe() {
       // The this.$route lets you access the URL of the page, so we can get the ID written in the url bar.
-      const textId = this.$route.params.textId
-      await Api.get('/texts/' + textId)
+      const recipeId = this.$route.params.recipeId
+      await Api.get('/recipes/' + recipeId)
         .then(async response => {
-          this.title = response.data.text.textTitle
-          this.body = response.data.text.textBody
+          this.title = response.data.recipe.recipeTitle
+          this.ingredients = response.data.recipe.ingredients
+          this.instructions = response.data.recipe.instructions
         })
         .catch(error => {
           console.error(error.response)
@@ -44,7 +55,7 @@ export default {
   },
   // Before mount commands get executed once the website has built, but the components have not been loaded onto the browser yet
   beforeMount() {
-    this.getText()
+    this.getRecipe()
   }
 }
 </script>

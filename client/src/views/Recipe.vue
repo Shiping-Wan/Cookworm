@@ -6,8 +6,8 @@
 </template>
 
 <script>
-import RecipeContent from '../components/RecipeContent.vue'
-import RecipeInfo from '../components/RecipeInfo.vue'
+import RecipeContent from '@/components/recipes/RecipeContent.vue'
+import RecipeInfo from '@/components/recipes/RecipeInfo.vue'
 
 export default {
   components: { RecipeInfo, RecipeContent },
