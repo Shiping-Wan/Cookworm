@@ -1,6 +1,6 @@
 <template>
   <!-- Page screen if user is logged in -->
-  <div v-if="email.length">
+  <div v-if="userID.length">
 
     <ul class="nav nav-pills nav-stacked">
       <li role="presentation" class="active"><a href="#">Home</a></li>
@@ -37,6 +37,7 @@ export default {
   name: 'profile',
   data() {
     return {
+      userID: '',
       email: '',
       username: '',
       message: '' // The error message when user is not logged in
@@ -47,9 +48,10 @@ export default {
     async checkUser() {
       try {
         const res = await Api.get('/users/auth')
-        this.email = res.data.user
+        this.userID = res.data.user
 
-        const resUser = await Api.get('users/' + this.email)
+        const resUser = await Api.get('users/' + this.userID)
+        this.email = resUser.data.email
         this.username = resUser.data.username
       } catch (error) {
         this.message = error.response.data.error
@@ -60,7 +62,7 @@ export default {
     }
   },
   beforeMount() {
-    this.email = ''
+    this.userID = ''
     this.message = ''
     this.checkUser()
   }

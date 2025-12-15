@@ -130,7 +130,8 @@ router.post("/api/v1/users/login", async function(req, res, next) {
         req.session.currentUser = user._id;
 
         return res.status(200).json({
-            message : "Successfully logged in!"
+            message : "Successfully logged in!",
+            user : user._id
         });
     } catch (err) {
         next(err);
@@ -140,11 +141,11 @@ router.post("/api/v1/users/login", async function(req, res, next) {
 // Endpoint for checking if the user if logged in
 router.get("/api/v1/users/auth", async function(req, res, next) {
     try {
-        const user = req.sessionID;
+        const user = req.session.currentUser;
         if (user) {
             return res.status(200).json({
                 message : "User is logged in!",
-                user : user._id
+                user : req.session.id
             });
         } else {
             return res.status(401).json({error : "User is not logged in!"});
@@ -178,7 +179,11 @@ router.get("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        return res.status(200).json({message : "User found with the provided ID!"});
+        return res.status(200).json({
+            message : "User found with the provided ID!",
+            email : user.email,
+            username : user.username
+        });
     } catch (err) {
         next(err);
     }
@@ -301,7 +306,7 @@ router.delete("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
-        await User.deleteOne({userID}).exec();
+        await User.deleteOne({ _id : userID }).exec();
         // Deletes the user's current session
         req.session.destroy( function(err) {
             if (err) {

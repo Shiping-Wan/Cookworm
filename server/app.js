@@ -35,6 +35,12 @@ mongoose.connect(mongoURI).catch(function(err) {
 // Create Express app
 const app = express();
 
+// Enable cross-origin resource sharing for frontend must be registered before api
+app.options("*", cors());
+app.use(cors(
+    
+));
+
 // Set up express session
 app.use(session({
     secret : secret || "super_secret_key_alternative",
@@ -46,7 +52,8 @@ app.use(session({
     saveUninitialized : true, // Forces a session that is “uninitialized” (= new but not modified) to be saved to the store.
     cookie : {
         httpOnly : false,
-        secure : false
+        secure : false,
+        sameSite : 'lax'
     }
 }));
 
@@ -55,9 +62,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
-// Enable cross-origin resource sharing for frontend must be registered before api
-app.options("*", cors());
-app.use(cors());
 
 // Import routes
 app.get("/api", function(req, res) {
