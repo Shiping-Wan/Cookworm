@@ -112,6 +112,7 @@ router.get(
     }
 );
 
+
 // Rename a favorite list by ID
 router.patch(
     "/api/v1/users/:userID/favorites/:listID",
@@ -196,6 +197,7 @@ router.post(
     }
 );
 
+
 // Get all items from a favorite list
 router.get(
     "/api/v1/users/:userID/favorites/:listID/items",
@@ -254,5 +256,6 @@ router.delete(
         }
     }
 );
+
 
 module.exports = router;
