@@ -7563,15 +7563,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites",
+              "raw": "{{host}}/api/v1/favorites",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites"
               ]
             }
@@ -7611,15 +7609,13 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites",
+              "raw": "{{host}}/api/v1/favorites",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites"
               ]
             }
@@ -7668,15 +7664,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites",
+              "raw": "{{host}}/api/v1/favorites",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites"
               ]
             }
@@ -7723,15 +7717,13 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites",
+              "raw": "{{host}}/api/v1/favorites",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites"
               ]
             }
@@ -7771,15 +7763,13 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}"
               ]
@@ -7834,15 +7824,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}"
               ]
@@ -7892,15 +7880,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/9999999999",
+              "raw": "{{host}}/api/v1/favorites/9999999999",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "9999999999"
               ]
@@ -7950,15 +7936,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}/items",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}",
                 "items"
@@ -8004,15 +7988,13 @@
               "raw": "{\n    \"contentType\": \"recipe\",\n    \"contentID\": \"not-an-ID\"\n}"
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}/items",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}",
                 "items"
@@ -8063,15 +8045,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}/items",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}",
                 "items"
@@ -8122,15 +8102,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}/items",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}",
                 "items"
@@ -8181,15 +8159,13 @@
               }
             },
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}/items",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}",
                 "items"
@@ -8235,18 +8211,119 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}/items",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}",
                 "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 Get a single item from a list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response has correct property\", function () {",
+                  "    pm.expect(response).to.have.property(\"item\");",
+                  "});",
+                  "",
+                  "pm.test(\"Correct item is found\", function () {",
+                  "    const textID = pm.variables.get(\"text1\");",
+                  "    pm.expect(response.item.contentID).to.eql(textID);",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/{{text1}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "favorites",
+                "{{testList}}",
+                "items",
+                "{{text1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Single item not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response has correct property\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Item not found!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/9999999999",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "favorites",
+                "{{testList}}",
+                "items",
+                "9999999999"
               ]
             }
           },
@@ -8285,15 +8362,13 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}/items/{{text1}}",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/{{text1}}",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}",
                 "items",
@@ -8336,15 +8411,13 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}",
               "host": [
                 "{{host}}"
               ],
               "path": [
                 "api",
                 "v1",
-                "users",
-                "{{testUser}}",
                 "favorites",
                 "{{testList}}"
               ]
