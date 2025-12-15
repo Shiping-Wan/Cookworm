@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "6363a08f-a639-4ca5-9326-1563ed7c4189",
+    "_postman_id": "527689ed-16c6-4857-b5a9-892c359c0b82",
     "name": "server",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "49955490",
-    "_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-6363a08f-a639-4ca5-9326-1563ed7c4189?action=share&source=collection_link&creator=49955490"
+    "_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-527689ed-16c6-4857-b5a9-892c359c0b82?action=share&source=collection_link&creator=49955490"
   },
   "item": [
     {
@@ -7952,58 +7952,6 @@
           "response": []
         },
         {
-          "name": "400 Invalid ID format",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "exec": [
-                  "pm.test(\"Status code is 400\", function () {",
-                  "    pm.response.to.have.status(400);",
-                  "});",
-                  "",
-                  "const response = pm.response.json();",
-                  "",
-                  "pm.test(\"Error message is correct\", function () {",
-                  "    pm.expect(response).to.have.property(\"error\", \"Invalid contentID!\");",
-                  "});"
-                ],
-                "type": "text/javascript",
-                "packages": {},
-                "requests": {}
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n    \"contentType\": \"recipe\",\n    \"contentID\": \"not-an-ID\"\n}"
-            },
-            "url": {
-              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
-              "host": [
-                "{{host}}"
-              ],
-              "path": [
-                "api",
-                "v1",
-                "favorites",
-                "{{testList}}",
-                "items"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "400 Invalid content type",
           "event": [
             {
@@ -8043,6 +7991,58 @@
                   "language": "json"
                 }
               }
+            },
+            "url": {
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "favorites",
+                "{{testList}}",
+                "items"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Invalid content ID format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Error message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Invalid contentID!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"contentType\": \"recipe\",\n    \"contentID\": \"not-a-number\"\n}"
             },
             "url": {
               "raw": "{{host}}/api/v1/favorites/{{testList}}/items",
@@ -8245,6 +8245,7 @@
                   "",
                   "pm.test(\"Correct item is found\", function () {",
                   "    const textID = pm.variables.get(\"text1\");",
+                  "    pm.expect(response.item.contentType).to.eql(\"text\");",
                   "    pm.expect(response.item.contentID).to.eql(textID);",
                   "});"
                 ],
@@ -8264,7 +8265,7 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/{{text1}}",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/text/{{text1}}",
               "host": [
                 "{{host}}"
               ],
@@ -8274,7 +8275,108 @@
                 "favorites",
                 "{{testList}}",
                 "items",
+                "text",
                 "{{text1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Invalid content type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Error message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Invalid content type!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/movie/{{text1}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "favorites",
+                "{{testList}}",
+                "items",
+                "movie",
+                "{{text1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Invalid content ID format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Error message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Invalid contentID!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/text/not-a-number",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "favorites",
+                "{{testList}}",
+                "items",
+                "text",
+                "not-a-number"
               ]
             }
           },
@@ -8313,7 +8415,7 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/9999999999",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/text/9999999999",
               "host": [
                 "{{host}}"
               ],
@@ -8323,6 +8425,7 @@
                 "favorites",
                 "{{testList}}",
                 "items",
+                "text",
                 "9999999999"
               ]
             }
@@ -8362,7 +8465,7 @@
               }
             ],
             "url": {
-              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/{{text1}}",
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/text/{{text1}}",
               "host": [
                 "{{host}}"
               ],
@@ -8372,7 +8475,108 @@
                 "favorites",
                 "{{testList}}",
                 "items",
+                "text",
                 "{{text1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Invalid content type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Success message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Invalid content type!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/movie/{{text1}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "favorites",
+                "{{testList}}",
+                "items",
+                "movie",
+                "{{text1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "400 Invalid content ID format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Success message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Invalid contentID!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/favorites/{{testList}}/items/text/not-a-number",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "favorites",
+                "{{testList}}",
+                "items",
+                "text",
+                "not-a-number"
               ]
             }
           },
