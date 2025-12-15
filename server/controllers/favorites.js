@@ -5,39 +5,11 @@ const Favorite = require("../models/favorite");
 const Recipe = require("../models/recipe");
 const Text = require("../models/text");
 
-
-// Require authentication from a user - to be logged in and users can only edit their own lists
-const requireAuth = async (req, res, next) => {
-    try {
-        const userID = req.session.currentUser;
-        if (!userID) {
-            return res.status(401).json({error: "User is not logged in!"});
-        }
-        req.user = {_id: userID};
-        next();
-    } catch (err) {
-        next(err);
-    }
-};
-
-
-// Find a favorite list by _listId
-const findFavoriteList = async (req, res, next) => {
-    try {
-        const list = await Favorite.findOne({
-            _listId: req.params.listID,
-            user: req.user._id
-        });
-        if (!list) {
-            return res.status(404).json({error: "Favorite list not found!"});
-        }
-        req.list = list;
-        next();
-    } catch (err) {
-        next(err);
-    }
-};
-
+const {
+    requireAuth,
+    findFavoriteList,
+    validateFavoriteItem
+} = require("../middleware/validateFavorites");
 
 // Create a new favorite list - initiate with empty array of items
 router.post(
@@ -144,18 +116,10 @@ router.post(
     "/api/v1/favorites/:listID/items",
     requireAuth,
     findFavoriteList,
+    validateFavoriteItem,
     async (req, res, next) => {
         try {
-            const contentType = req.body.contentType;
-            const contentID = Number(req.body.contentID);
-
-            if (Number.isNaN(contentID)) {
-                return res.status(400).json({error: "Invalid contentID!"});
-            }
-
-            if (contentType !== "recipe" && contentType !== "text") {
-                return res.status(400).json({error: "Invalid content type!"});
-            }
+            const {contentType, contentID} = req.item;
 
             // Make sure the item the user wanted to add exists
             let exists;
@@ -208,15 +172,16 @@ router.get(
 
 // Get a specific item from a favorite list - relationship endpoint
 router.get(
-    "/api/v1/favorites/:listID/items/:itemID",
+    "/api/v1/favorites/:listID/items/:contentType/:contentID",
     requireAuth,
     findFavoriteList,
+    validateFavoriteItem,
     async (req, res) => {
-        const itemID = Number(req.params.itemID);
+        const {contentType, contentID} = req.item;
 
-        // Go through each item to find the match of itemID
+        // Go through each item to find the match of contentID
         const item = req.list.items.find(
-            item => item.contentID === itemID
+            item => item.contentType === contentType && item.contentID === contentID
         );
 
         if (!item) {
@@ -230,21 +195,22 @@ router.get(
 
 // Remove an item from a favorite list - relationship endpoint
 router.delete(
-    "/api/v1/favorites/:listID/items/:itemID",
+    "/api/v1/favorites/:listID/items/:contentType/:contentID",
     requireAuth,
     findFavoriteList,
+    validateFavoriteItem,
     async (req, res, next) => {
         try {
-            const itemID = Number(req.params.itemID);
+            const {contentType, contentID} = req.item;
             const originalLength = req.list.items.length;
 
             // Filter through all items in req.list.items and,
-            // create a new array that keeps all items where `item.contentID !== itemID`
+            // create a new array that keeps all items where `item.contentID !== contentID`
             req.list.items = req.list.items.filter(
-                item => item.contentID !== itemID
+                item => !(item.contentType === contentType && item.contentID === contentID)
             );
 
-            // If the array before and after filtering are the same length, that means no item has the itemID we are searching for.
+            // If the array before and after filtering are the same length, that means no item has the contentID we are searching for.
             if (req.list.items.length === originalLength) {
                 return res.status(404).json({error: "Item not found!"});
             }
