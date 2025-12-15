@@ -13,9 +13,6 @@ const requireAuth = async (req, res, next) => {
         if (!userID) {
             return res.status(401).json({error: "User is not logged in!"});
         }
-        if (userID !== req.params.userID) {
-            return res.status(403).json({error: "Unauthorized!"});
-        }
         req.user = {_id: userID};
         next();
     } catch (err) {
@@ -44,7 +41,7 @@ const findFavoriteList = async (req, res, next) => {
 
 // Create a new favorite list - initiate with empty array of items
 router.post(
-    "/api/v1/users/:userID/favorites",
+    "/api/v1/favorites",
     requireAuth,
     async (req, res, next) => {
         try {
@@ -83,9 +80,9 @@ router.post(
 );
 
 
-// Get all favorite lists for a logged-in user
+// Get all favorite lists for a single user
 router.get(
-    "/api/v1/users/:userID/favorites",
+    "/api/v1/favorites",
     requireAuth,
     async (req, res, next) => {
         try {
@@ -100,7 +97,7 @@ router.get(
 
 // Get a favorite list by ID
 router.get(
-    "/api/v1/users/:userID/favorites/:listID",
+    "/api/v1/favorites/:listID",
     requireAuth,
     findFavoriteList,
     async (req, res, next) => {
@@ -115,7 +112,7 @@ router.get(
 
 // Rename a favorite list by ID
 router.patch(
-    "/api/v1/users/:userID/favorites/:listID",
+    "/api/v1/favorites/:listID",
     requireAuth,
     findFavoriteList,
     async (req, res, next) => {
@@ -142,9 +139,9 @@ router.patch(
 );
 
 
-// Add an item (either recipe or text) to a certain favorite list
+// Add an item (either recipe or text) to a certain favorite list - relationship endpoint
 router.post(
-    "/api/v1/users/:userID/favorites/:listID/items",
+    "/api/v1/favorites/:listID/items",
     requireAuth,
     findFavoriteList,
     async (req, res, next) => {
@@ -198,9 +195,9 @@ router.post(
 );
 
 
-// Get all items from a favorite list
+// Get all items from a favorite list - relationship endpoint
 router.get(
-    "/api/v1/users/:userID/favorites/:listID/items",
+    "/api/v1/favorites/:listID/items",
     requireAuth,
     findFavoriteList,
     async (req, res) => {
@@ -209,9 +206,31 @@ router.get(
 );
 
 
-// Remove an item from a favorite list
+// Get a specific item from a favorite list - relationship endpoint
+router.get(
+    "/api/v1/favorites/:listID/items/:itemID",
+    requireAuth,
+    findFavoriteList,
+    async (req, res) => {
+        const itemID = Number(req.params.itemID);
+
+        // Go through each item to find the match of itemID
+        const item = req.list.items.find(
+            item => item.contentID === itemID
+        );
+
+        if (!item) {
+            return res.status(404).json({error: "Item not found!"});
+        }
+
+        return res.status(200).json({item: item});
+    }
+);
+
+
+// Remove an item from a favorite list - relationship endpoint
 router.delete(
-    "/api/v1/users/:userID/favorites/:listID/items/:itemID",
+    "/api/v1/favorites/:listID/items/:itemID",
     requireAuth,
     findFavoriteList,
     async (req, res, next) => {
@@ -244,7 +263,7 @@ router.delete(
 
 // Delete an entire favorite list
 router.delete(
-    "/api/v1/users/:userID/favorites/:listID",
+    "/api/v1/favorites/:listID",
     requireAuth,
     findFavoriteList,
     async (req, res, next) => {
