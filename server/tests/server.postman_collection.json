@@ -7739,6 +7739,55 @@
           "response": []
         },
         {
+          "name": "200 Get a favorite list by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response has correct property\", function () {",
+                  "    pm.expect(response).to.have.property(\"list\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{host}}/api/v1/users/{{testUser}}/favorites/{{testList}}",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "{{testUser}}",
+                "favorites",
+                "{{testList}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
           "name": "200 Update list name by ID",
           "event": [
             {
