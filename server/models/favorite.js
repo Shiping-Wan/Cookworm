@@ -20,10 +20,7 @@ const favoriteSchema = new Schema({
 favoriteSchema.index({user: 1, listName: 1}, {unique: true});
 
 // The index makes sure the (contentType, contentID) combination in a certain list will always be unique.
-favoriteSchema.index(
-    { _listId: 1, "items.contentType": 1, "items.contentID": 1 },
-    { unique: true }
-);
+favoriteSchema.index({ _listId: 1, "items.contentType": 1, "items.contentID": 1 }, { unique: true });
 
 // Auto-increment ID
 favoriteSchema.plugin(AutoIncrement, {inc_field: "_listId"});
