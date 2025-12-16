@@ -35,11 +35,10 @@ mongoose.connect(mongoURI).catch(function(err) {
 // Create Express app
 const app = express();
 
-// Enable cross-origin resource sharing for frontend must be registered before api
-app.options("*", cors());
-app.use(cors(
-    
-));
+app.use(cors({
+    origin: "http://localhost:4371",
+    credentials: true
+}));
 
 // Set up express session
 app.use(session({
@@ -48,10 +47,10 @@ app.use(session({
         mongoUrl : process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB",
         ttl: 14 * 24 * 60 * 60 // = 14 days. Default
     }),
-    resave : true, // Forces the session to be saved back to the session store, even if the session was never modified during the request.
-    saveUninitialized : true, // Forces a session that is “uninitialized” (= new but not modified) to be saved to the store.
+    resave : false, // Ensures the session is not saved back to the session store (even when the session was never modified during the request)
+    saveUninitialized : false, // Ensures that an “uninitialized” (= new but not modified (= empty)) session is not saved
     cookie : {
-        httpOnly : false,
+        httpOnly : true,
         secure : false,
         sameSite : 'lax'
     }
