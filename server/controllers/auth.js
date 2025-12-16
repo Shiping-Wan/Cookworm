@@ -4,6 +4,10 @@ const bcrypt = require("bcrypt");
 
 const User = require("../models/user");
 
+const {
+    requireAuth
+} = require("../middleware/authUser");
+
 const SALT_ROUNDS = 10;
 const MAX_LENGTH = 20;
 const MIN_LENGTH = 8;
@@ -138,31 +142,30 @@ router.post("/api/v1/users/login", async function(req, res, next) {
     }
 });
 
-// Endpoint for checking if the user if logged in
-router.get("/api/v1/users/auth", async function(req, res, next) {
+// Endpoint for getting a user by session ID
+// For accessing the (logged in) user account
+router.get("/api/v1/users/auth", requireAuth, async function(req, res, next) {
     try {
-        const user = req.session.currentUser;
-        if (user) {
-            return res.status(200).json({
-                message : "User is logged in!",
-                user : req.session.id
-            });
-        } else {
-            return res.status(401).json({error : "User is not logged in!"});
-        }
+        const userID = req.session.currentUser;
+        const user = await User.findOne({ _id : userID }).exec();
+
+        return res.status(200).json({
+            message : "User is logged in!",
+            username : user.username
+        });
     } catch (err) {
         next(err);
     }
 });
 
 // Endpoint for logging out a user
-router.post("/api/v1/users/logout", async function(req, res, next) {
+router.post("/api/v1/users/logout", requireAuth, async function(req, res, next) {
     try {
         req.session.destroy(error => {
             if(error) {
-                return res.status(500).json({ message: "Logout failed!" });
+                return res.status(500).json({message: "Logout failed!"});
             }
-            res.json({ message: "Logged out successfully!" });
+            return res.status(200).json({message: "Logged out successfully!"});
         });
     } catch (err) {
         next(err);
