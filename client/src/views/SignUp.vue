@@ -3,8 +3,8 @@
     <h1 class="display-5 fw-bold">Sign up</h1>
     <p class="fs-4">Please enter your credentials to sign up</p>
 
-    <b-form>
-      <!-- Email input -->
+    <b-form @submit.prevent="postUser">
+    <!-- Email input -->
       <b-form-group
         id="emailInput"
         class="mx-5 my-3"
@@ -44,7 +44,9 @@
       </b-form-group>
 
       <!-- To click when finished inputting credentials -->
-      <b-button variant="info" class="mx-1 my-2" @click="postUser">Enter</b-button>
+      <b-button type="submit" variant="info" class="mx-1 my-2">
+        Enter
+      </b-button>
     </b-form>
 
     <div>
