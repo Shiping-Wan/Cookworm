@@ -5,8 +5,8 @@
 
     <!-- Large search bar -->
     <b-nav-form class="w-50 mx-auto">
-      <b-form-input size="lg" class="mx-sm-2" placeholder="search"></b-form-input>
-      <b-button to="/search" size="lg" class="my-2 my-sm-0" type="submit">enter</b-button>
+      <b-form-input size="lg" class="mx-sm-2" v-model="searchPrompt" placeholder="Search for literature and recipes"></b-form-input>
+      <b-button to="/search" size="lg" class="my-2 my-sm-0" @click="savePrompt" type="submit">enter</b-button>
     </b-nav-form>
 
     <b-card title="About us" style="max-width: 40rem;" class="w-50 my-2 mx-auto">
@@ -20,6 +20,20 @@
 
 <script>
 export default {
-  name: 'home'
+  name: 'home',
+
+  data() {
+    return {
+      searchPrompt: ''
+    }
+  },
+
+  methods: {
+    savePrompt() {
+      // Local storage is a way to save information on the local browser, similarly to cookies, but here it can be used for just a simple variable.
+      // To find out more check "https://v2.vuejs.org/v2/cookbook/client-side-storage.html"
+      localStorage.lastSearch = this.searchPrompt
+    }
+  }
 }
 </script>
