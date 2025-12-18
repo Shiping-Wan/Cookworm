@@ -17,6 +17,10 @@ export default {
     return Api.delete(`/favorites/${listId}`)
   },
 
+  getItems(listId) {
+    return Api.get(`/favorites/${listId}/items`)
+  },
+
   addItem(listId, contentType, contentID) {
     return Api.post(`/favorites/${listId}/items`, { contentType, contentID })
   },
