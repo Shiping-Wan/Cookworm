@@ -27,6 +27,14 @@ if (Array.isArray(RECIPES) && RECIPES.length === 1 && Array.isArray(RECIPES[0]))
     RECIPES = RECIPES[0];
 }
 
+function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function randomFromArray(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+
 async function connectDB() {
     await mongoose.connect(mongoURI);
     console.log("MongoDB successfully connected");
@@ -53,7 +61,7 @@ async function seedFlavorsAndTextures() {
 
         console.log("Flavors and Textures seeded");
     } catch (error) {
-        console.error(error);
+        console.error("Error seeding flavors and textures:" + error);
     }
 }
 
@@ -63,7 +71,7 @@ async function seedUsers() {
         const users = [];
 
         for (let i = 0; i < 50; i++) {
-            const hashed = await bcrypt.hash(`password-user${i}`, SALT_ROUNDS);
+            const hashed = await bcrypt.hash(`test-user${i}`, SALT_ROUNDS);
 
             users.push({
                 email: `user${i}@test.com`,
@@ -76,7 +84,7 @@ async function seedUsers() {
         console.log("Users seeded");
         return userCollections;
     } catch (error) {
-        console.error(error);
+        console.error("Error seeding users:" + error);
     }
 }
 
@@ -149,7 +157,79 @@ async function seedTextsAndRecipes(users) {
 
         console.log("Texts & Recipes seeded");
     } catch (error) {
-        console.error(error);
+        console.error("Error seeding texts and recipes:" + error);
+    }
+}
+
+async function seedFavorites(users) {
+    try {
+        const texts = await Text.find().select("_textId textTitle");
+        const recipes = await Recipe.find().select("_recipeId recipeTitle");
+
+        for (let i = 0; i < users.length; i++) {
+            const user = users[i];
+
+            // Random number of lists per user (ranging from 0 to 3)
+            const listCount = randomInt(0, 3);
+
+            for (let j = 1; j <= listCount; j++) {
+                const items = [];
+                const usedItems = new Set();
+
+                // Random number of items per list (ranging from 0 to 5)
+                const itemCount = randomInt(0, 5);
+
+                let attempts = 0;
+                while (items.length < itemCount && attempts < 10) {
+                    attempts++;
+
+                    const isText = Math.random() < 0.5;
+
+                    if (isText && texts.length) {
+                        const text = randomFromArray(texts);
+                        const key = `text-${text._textId}`;
+
+                        if (usedItems.has(key)) {
+                            continue;
+                        }
+
+                        usedItems.add(key);
+                        items.push({
+                            contentType: "text",
+                            contentID: text._textId,
+                            contentTitle: text.textTitle
+                        });
+                    }
+                    else if (recipes.length) {
+                        const recipe = randomFromArray(recipes);
+                        const key = `recipe-${recipe._recipeId}`;
+
+                        if (usedItems.has(key)) {
+                            continue;
+                        }
+
+                        usedItems.add(key);
+                        items.push({
+                            contentType: "recipe",
+                            contentID: recipe._recipeId,
+                            contentTitle: recipe.recipeTitle
+                        });
+                    }
+                }
+
+                const favoriteList = new Favorite({
+                    user: user._id,
+                    listName: `User ${i} List ${j}`,
+                    items: items
+                });
+
+                await favoriteList.save();
+            }
+        }
+
+        console.log("Favorites seeded");
+    } catch (error) {
+        console.error("Error seeding favorites:", error);
     }
 }
 
@@ -163,6 +243,7 @@ async function seed() {
         const users = await seedUsers();
 
         await seedTextsAndRecipes(users);
+        await seedFavorites(users);
 
         console.log("----------DATABASE SEEDED-----------");
         process.exit();
