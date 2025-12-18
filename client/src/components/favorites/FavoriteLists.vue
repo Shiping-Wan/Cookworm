@@ -50,7 +50,7 @@
               :key="item.contentType + '-' + item.contentID"
               class="d-flex justify-content-between"
             >
-              <span>{{ item.contentType }} #{{ item.contentID }}</span>
+              <span>{{ item.contentTitle}}</span>
 
               <b-button size="sm" variant="danger" @click="removeItem(list, item)">
                 Delete Item
