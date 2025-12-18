@@ -73,6 +73,7 @@ export default {
   methods: {
     handleSubmit() {
       this.searchPrompt = this.input.trim()
+      localStorage.lastSearch = this.searchPrompt
       this.currentPage = 1
       this.fetchResults()
     },
@@ -138,6 +139,11 @@ export default {
   },
 
   beforeMount() {
+    // Here we check if any previous search prompts exist, restoring the last search the user made, which includes both the homepage and this search page
+    if (localStorage.lastSearch) {
+      this.searchPrompt = localStorage.lastSearch
+    }
+
     this.fetchResults()
   }
 }
