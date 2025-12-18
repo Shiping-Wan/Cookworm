@@ -120,6 +120,7 @@ router.post(
     async (req, res, next) => {
         try {
             const {contentType, contentID} = req.item;
+            let contentTitle;
 
             // Make sure the item the user wanted to add exists
             let exists;
@@ -131,6 +132,12 @@ router.post(
 
             if (!exists) {
                 return res.status(404).json({error: "Item does not exist!"});
+            } else {
+                if (contentType === "recipe") {
+                    contentTitle = exists.recipeTitle.trim();
+                } else if (contentType === "text") {
+                    contentTitle = exists.textTitle.trim();
+                }
             }
 
             // Make sure the user does not save the same item twice in a list
@@ -145,7 +152,7 @@ router.post(
                 return res.status(409).json({error: "Item already saved!"});
             }
 
-            req.list.items.push({contentType, contentID});
+            req.list.items.push({contentType, contentID, contentTitle});
             await req.list.save();
 
             return res.status(201).json({

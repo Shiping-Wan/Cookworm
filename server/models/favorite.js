@@ -5,7 +5,8 @@ const Schema = mongoose.Schema;
 // A subdocument for the items that got saved in a favorite list
 const favoriteItemSchema = new Schema({
     "contentType": {type: String, enum: ["recipe", "text"], required: true},
-    "contentID": {type: Number, required: true} // _textId or _recipeId
+    "contentID": {type: Number, required: true}, // _textId or _recipeId
+    "contentTitle": {type: String, required: true},
     }, {_id: false}  // This prevents MongoDB to attach a new auto generated _id to the item
 );
 
