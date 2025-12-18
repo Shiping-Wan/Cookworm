@@ -173,7 +173,9 @@ export default {
           item.contentType,
           item.contentID
         )
-        await this.loadLists()
+        // No need to refresh all lists after deleting an item, just re-fetch the items of a certain list
+        const response = await FavoriteService.getItems(list._listId)
+        list.items = response.data.items
       } catch (err) {
         alert(err.response.data.error)
       }
