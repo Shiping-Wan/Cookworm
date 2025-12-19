@@ -55,8 +55,8 @@
 <script>
 // @ is an alias for /src
 import { Api } from '@/Api'
-import RecipeContent from '../components/RecipeContent.vue'
-import TextContent from '../components/TextContent.vue'
+import RecipeContent from '@/components/recipes/RecipeContent.vue'
+import TextContent from '@/components/texts/TextContent.vue'
 
 export default {
   components: { RecipeContent, TextContent },

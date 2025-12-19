@@ -16,6 +16,7 @@ const flavorsController = require("./controllers/flavors");
 const texturesController = require("./controllers/textures");
 const recommendationsController = require("./controllers/recommendations");
 const searchController = require("./controllers/search");
+const favoritesController = require("./controllers/favorites");
 
 // Variables
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
@@ -61,6 +62,13 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
+// Enable cross-origin resource sharing for frontend must be registered before api
+app.use(cors({
+    origin: 'http://localhost:4173',
+    // Accepts cookies send from frontend
+    credentials: true
+}))
+app.options("*", cors());
 
 // Import routes
 app.get("/api", function(req, res) {
@@ -75,6 +83,7 @@ app.use(authController);
 app.use(likesController);
 app.use(recommendationsController);
 app.use(searchController);
+app.use(favoritesController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use("/api/*", function (req, res) {

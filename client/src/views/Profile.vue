@@ -8,6 +8,10 @@
       <li role="presentation"><a href="#">Messages</a></li>
     </ul>
 
+    <b-container fluid>
+      <favorite-lists />
+    </b-container>
+
   </div>
 
   <!-- Page screen if user is not logged in -->
@@ -31,7 +35,8 @@
 </template>
 
 <script>
-import { Api } from '../Api.js'
+import { Api } from '@/Api.js'
+import FavoriteLists from '@/components/favorites/FavoriteLists.vue'
 
 export default {
   name: 'profile',
@@ -61,6 +66,7 @@ export default {
       //
     }
   },
+  components: { FavoriteLists },
   beforeMount() {
     this.userID = ''
     this.message = ''
