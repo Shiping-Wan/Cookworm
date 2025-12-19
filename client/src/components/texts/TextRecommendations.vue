@@ -1,31 +1,31 @@
 <template>
   <div>
     <b-row class="mx-auto">{{ recommendationsMessage }}</b-row>
-    <b-row v-for="text in this.texts" :key="text" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
-      <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + this.$route.params.recipeId + '-' + text._textId}">{{ text.textTitle }}</b-link>
+    <b-row v-for="recipe in this.recipes" :key="recipe" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
+      <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + recipe._recipeId + '-' + this.$route.params.textId}">{{ recipe.recipeTitle }}</b-link>
     </b-row>
   </div>
 </template>
 
 <script>
 // @ is an alias for /src
-import { Api } from '@/Api'
+import { Api } from '@/Api.js'
 
 export default {
-  name: 'recipe_recommendations',
+  name: 'text_recommendations',
   data() {
     return {
       recommendationsMessage: '',
-      texts: ''
+      recipes: ''
     }
   },
   methods: {
     async getRecommendations() {
-      const recipeId = this.$route.params.recipeId
-      await Api.get('/recommendations/' + recipeId + '/texts')
+      const textId = this.$route.params.textId
+      await Api.get('/recommendations/' + textId + '/recipes')
         .then(async response => {
-          if (response.data.texts) {
-            this.texts = response.data.texts
+          if (response.data.recipes) {
+            this.recipes = response.data.recipes
           }
           this.recommendationsMessage = response.data.message
         })

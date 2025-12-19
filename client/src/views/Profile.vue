@@ -1,12 +1,14 @@
 <template>
-  <div>
-    <h1 class="display-5 fw-bold">My profile</h1>
-    <p class="fs-4">Welcome to your profile page</p>
-  </div>
+  <b-container fluid>
+    <favorite-lists />
+  </b-container>
 </template>
 
 <script>
+import FavoriteLists from '@/components/favorites/FavoriteLists.vue'
+
 export default {
-  name: 'profile'
+  name: 'profile',
+  components: { FavoriteLists }
 }
 </script>

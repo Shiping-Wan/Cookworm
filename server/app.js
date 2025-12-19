@@ -15,6 +15,7 @@ const flavorsController = require("./controllers/flavors");
 const texturesController = require("./controllers/textures");
 const recommendationsController = require("./controllers/recommendations");
 const searchController = require("./controllers/search");
+const favoritesController = require("./controllers/favorites");
 
 // Variables
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
@@ -39,10 +40,12 @@ app.use(session({
     name : "sessionID",
     secret : secret || "super_secret_key_alternative",
     resave : false, // Ensures that the session is not saved when it has not been modified
-    saveUninitialized : true, // Ensures that "un-initialized" (= new but not modified) session is not saved
-    cookie : {
-        httpOnly : true,
-        maxAge : MAX_AGE // The max duration until expiry is 1 hour long
+    saveUninitialized : false, // Prevents creating empty sessions, only create a session upon user logging in
+    cookie: {
+        httpOnly: true,
+        maxAge: MAX_AGE,    // The max duration until expiry is 1 hour long
+        sameSite: 'lax',    // The enforcement level allow cross-site requests
+        secure: false       // Using HTTP instead of HTTPS
     }
 }));
 
@@ -52,8 +55,12 @@ app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
 // Enable cross-origin resource sharing for frontend must be registered before api
+app.use(cors({
+    origin: 'http://localhost:4173',
+    // Accepts cookies send from frontend
+    credentials: true
+}))
 app.options("*", cors());
-app.use(cors());
 
 // Import routes
 app.get("/api", function(req, res) {
@@ -68,6 +75,7 @@ app.use(authController);
 app.use(likesController);
 app.use(recommendationsController);
 app.use(searchController);
+app.use(favoritesController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use("/api/*", function (req, res) {

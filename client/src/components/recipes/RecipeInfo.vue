@@ -32,8 +32,8 @@
 
 <script>
 // @ is an alias for /src
-import { Api } from '@/Api'
-import RecipeRecommendations from './RecipeRecommendations.vue'
+import { Api } from '@/Api.js'
+import RecipeRecommendations from '@/components/recipes/RecipeRecommendations.vue'
 
 export default {
   components: { RecipeRecommendations },

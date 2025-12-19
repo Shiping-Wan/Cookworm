@@ -30,8 +30,8 @@
 
 <script>
 // @ is an alias for /src
-import { Api } from '@/Api'
-import TextRecommendations from './TextRecommendations.vue'
+import { Api } from '@/Api.js'
+import TextRecommendations from '@/components/texts/TextRecommendations.vue'
 
 export default {
   components: { TextRecommendations },

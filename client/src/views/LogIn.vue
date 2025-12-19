@@ -3,7 +3,7 @@
     <h1 class="display-5 fw-bold">Log In</h1>
     <p class="fs-4">Please input your credentials to log in</p>
 
-    <b-form>
+    <b-form @submit.prevent="postUser">
       <!-- Email input -->
       <b-form-group
         id="emailInput"
@@ -31,7 +31,9 @@
       </b-form-group>
 
       <!-- To click when finished inputting credentials -->
-      <b-button variant="info" class="mx-1 my-2" @click="postUser">Enter</b-button>
+      <b-button type="submit" variant="info" class="mx-1 my-2">
+        Enter
+      </b-button>
     </b-form>
 
     <div>
@@ -41,7 +43,7 @@
 </template>
 
 <script>
-import { Api } from '../Api.js'
+import { Api } from '@/Api.js'
 
 export default {
   name: 'login',
