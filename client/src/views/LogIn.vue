@@ -4,7 +4,6 @@
     <p class="fs-4">Please input your credentials to log in</p>
 
     <b-form @submit.prevent="postUser">
-    <b-form @submit.prevent="postUser">
       <!-- Email input -->
       <b-form-group
         id="emailInput"

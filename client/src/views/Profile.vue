@@ -1,11 +1,11 @@
 <template>
   <!-- Page screen if user is logged in -->
-  <div v-if="userID.length">
+  <div v-if="email.length">
 
     <ul class="nav nav-pills nav-stacked">
-      <li role="presentation" class="active"><a href="#">Home</a></li>
-      <li role="presentation"><a href="#">Profile</a></li>
-      <li role="presentation"><a href="#">Messages</a></li>
+      <li role="presentation" class="active"><a href="#">Settings</a></li>
+      <li role="presentation"><a href="#">Favorites</a></li>
+      <li role="presentation"><a href="#">sthßßßßßßßßßßßßßßßßßß</a></li>
     </ul>
 
     <b-container fluid>
@@ -42,9 +42,9 @@ export default {
   name: 'profile',
   data() {
     return {
-      userID: '',
       email: '',
       username: '',
+      password: '',
       message: '' // The error message when user is not logged in
     }
   },
@@ -53,22 +53,17 @@ export default {
     async checkUser() {
       try {
         const res = await Api.get('/users/auth')
-        this.userID = res.data.user
-
-        const resUser = await Api.get('users/' + this.userID)
-        this.email = resUser.data.email
-        this.username = resUser.data.username
+        this.email = res.data.email
+        this.username = res.data.username
+        this.password = res.data.password
       } catch (error) {
         this.message = error.response.data.error
       }
-    },
-    async hide() {
-      //
     }
   },
   components: { FavoriteLists },
   beforeMount() {
-    this.userID = ''
+    this.email = ''
     this.message = ''
     this.checkUser()
   }

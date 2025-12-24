@@ -36,10 +36,12 @@ mongoose.connect(mongoURI).catch(function(err) {
 // Create Express app
 const app = express();
 
+// Enable cross-origin resource sharing for frontend must be registered before api
 app.use(cors({
-    origin: "http://localhost:4371",
+    origin: 'http://localhost:4173',
+    // Accepts cookies send from frontend
     credentials: true
-}));
+}))
 
 // Set up express session
 app.use(session({
@@ -62,13 +64,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
-// Enable cross-origin resource sharing for frontend must be registered before api
-app.use(cors({
-    origin: 'http://localhost:4173',
-    // Accepts cookies send from frontend
-    credentials: true
-}))
-app.options("*", cors());
 
 // Import routes
 app.get("/api", function(req, res) {
