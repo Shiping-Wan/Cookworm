@@ -122,9 +122,12 @@ export default {
 </script>
 
 <style>
-#split{
-  /*Setting the height of the split screen to be the height of the page minus the navbar height + a little margin,
-  so the scroll bar shows up for both split screens before an outer scrollbar would show up for the whole page.*/
-  max-height: calc(100vh - 76px);
+/* Setting the breakpoint to the predefined width that corresponds to the bootstrap small size*/
+@media only screen and (min-width: 576px) {
+  #split{
+    /*Setting the height of the split screen to be the height of the page minus the navbar height + a little margin,
+    so the scroll bar shows up for both split screens before an outer scrollbar would show up for the whole page.*/
+    max-height: calc(100vh - 76px);
+  }
 }
 </style>
