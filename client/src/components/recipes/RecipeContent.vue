@@ -10,12 +10,12 @@
     <!--Content-->
     <b-container class="text-start" style="white-space: pre-line"> <!--The styling here makes sure that a new line is properly displayed on the content page.-->
       <b-row>
-          <b-col md="4" class="mx-auto my-2">
+          <b-col lg="4" class="mx-auto my-2">
               <ul class="list-group">
                 <li v-for="ingredient in this.ingredients" :key="ingredient" class="list-group-item"> {{ ingredient }}</li>
               </ul>
           </b-col>
-          <b-col md="8" class="mx-auto my-2">{{ instructions }}</b-col>
+          <b-col lg="8" class="mx-auto my-2">{{ instructions }}</b-col>
       </b-row>
     </b-container>
   </div>
