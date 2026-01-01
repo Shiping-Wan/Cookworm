@@ -8,7 +8,9 @@
     <hr class="border-3">
 
     <!--Content-->
-    <b-container class="text-start">{{ body }}</b-container>
+    <b-container class="text-start" style="white-space: pre-line"> <!--The styling here makes sure that a new line is properly displayed on the content page.-->
+      {{ body }}
+    </b-container>
   </div>
 </template>
 

@@ -3,7 +3,7 @@
     <b-container>
       <b-row>
         <!--Recipe column-->
-        <b-col id="split" class="table-responsive">
+        <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showRecipeInfo">
             <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
           </b-row>
@@ -26,7 +26,7 @@
         </b-col>
 
         <!--Text column-->
-        <b-col id="split" class="table-responsive">
+        <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showTextInfo">
             <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
           </b-row>
