@@ -1,24 +1,8 @@
 <template>
   <!-- Page screen if user is logged in -->
   <div v-if="email.length">
-    <template>
-      <!-- #region template -->
-      <b-navbar
-        v-b-color-mode="'dark'"
-        toggleable="lg"
-        variant="primary"
-        class="navbar-nav-scroll"
-      >
-        <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
-        <b-collapse id="nav-collapse" is-nav>
-          <b-navbar-nav class="ms-auto mb-2 mb-lg-0">
-            <b-nav-item to="/profile">profile</b-nav-item>
-            <b-nav-item to="/settings">Settings</b-nav-item>
-            <b-nav-item to="/favorites">Favorites</b-nav-item>
-          </b-navbar-nav>
-        </b-collapse>
-      </b-navbar>
-    </template>
+    <h1 class="display-5 fw-bold">My Profile</h1>
+    <p class="fs-4">Weclome {{ username }}!</p>
   </div>
 
   <!-- Page screen if user is not logged in -->
