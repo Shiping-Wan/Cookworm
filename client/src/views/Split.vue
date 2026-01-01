@@ -130,4 +130,12 @@ export default {
     max-height: calc(100vh - 76px);
   }
 }
+
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #split{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
 </style>
