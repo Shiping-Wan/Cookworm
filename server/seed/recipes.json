@@ -4,6 +4,7 @@
     "ingredients": ["750ml - Milk", "6 Tbsp - Flour", "50g - Butter", "150g - shredded semi hard cheese like cheddar or emental", "1 pinch - salt", "1 pinch - pepper", "1 Tsp - nutmeg"],
     "instructions": "Step 1: Combine the flour, milk and butter in a put, heat it under medium heat while constantly stirring.\nStep 2: Once all ingredients have combined and the sauce starts bubbling it should start thickening up. Add the salt, pepper and nutmeg.\nStep 3: Cook for another 3 minutes before turning off the heat and adding your shredded cheese into the sauce, quickly stirring the cheese into it to let the residual heat melt it all.",
     "difficulty": "easy",
+    "duration": 15,
     "flavorProfiles": ["salty", "savory"],
     "textures": ["creamy"]
   },
