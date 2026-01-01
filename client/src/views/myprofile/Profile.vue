@@ -1,17 +1,24 @@
 <template>
   <!-- Page screen if user is logged in -->
   <div v-if="email.length">
-
-    <ul class="nav nav-pills nav-stacked">
-      <li role="presentation" class="active"><a href="#">Settings</a></li>
-      <li role="presentation"><a href="#">Favorites</a></li>
-      <li role="presentation"><a href="#">sthßßßßßßßßßßßßßßßßßß</a></li>
-    </ul>
-
-    <b-container fluid>
-      <favorite-lists />
-    </b-container>
-
+    <template>
+      <!-- #region template -->
+      <b-navbar
+        v-b-color-mode="'dark'"
+        toggleable="lg"
+        variant="primary"
+        class="navbar-nav-scroll"
+      >
+        <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
+        <b-collapse id="nav-collapse" is-nav>
+          <b-navbar-nav class="ms-auto mb-2 mb-lg-0">
+            <b-nav-item to="/profile">profile</b-nav-item>
+            <b-nav-item to="/settings">Settings</b-nav-item>
+            <b-nav-item to="/favorites">Favorites</b-nav-item>
+          </b-navbar-nav>
+        </b-collapse>
+      </b-navbar>
+    </template>
   </div>
 
   <!-- Page screen if user is not logged in -->
@@ -36,7 +43,6 @@
 
 <script>
 import { Api } from '@/Api.js'
-import FavoriteLists from '@/components/favorites/FavoriteLists.vue'
 
 export default {
   name: 'profile',
@@ -61,7 +67,6 @@ export default {
       }
     }
   },
-  components: { FavoriteLists },
   beforeMount() {
     this.email = ''
     this.message = ''
