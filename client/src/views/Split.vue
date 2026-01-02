@@ -1,6 +1,6 @@
 <template>
   <div>
-    <b-container>
+    <b-container fluid="lg">
       <b-row>
         <!--Recipe column-->
         <b-col sm id="split" class="table-responsive col-lg-6">
