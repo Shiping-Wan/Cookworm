@@ -20,7 +20,7 @@
         </b-button-group>
       </b-navbar-nav>
 
-      </b-collapse>
+    </b-collapse>
   </b-navbar>
 </template>
 
