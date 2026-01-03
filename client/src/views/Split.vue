@@ -5,7 +5,7 @@
         <!--Recipe column-->
         <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showRecipeInfo">
-            <b-button id="collapse" class="mx-auto my-2" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
+            <b-button id="return" class="mx-auto my-2" :to="{ path : '/recipes/' + this.$route.params.recipeId}">Go to the recipe's main page</b-button>
           </b-row>
 
           <b-row id="infobox" class="mx-auto my-2 rounded" v-show="showRecipeInfo">
@@ -28,7 +28,7 @@
         <!--Text column-->
         <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showTextInfo">
-            <b-button id="collapse" class="mx-auto my-2" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
+            <b-button id="return" class="mx-auto my-2" :to="{ path : '/texts/' + this.$route.params.textId}">Go to the literature's main page</b-button>
           </b-row>
 
           <b-row id="infobox" class="mx-auto my-2 rounded" v-show="showTextInfo">
@@ -143,14 +143,14 @@ export default {
   background-color: var(--primary);
 }
 
-#collapse{
+#return{
   color: var(--text);
   background-color: var(--secondary);
   border-color: var(--secondary);
-  width: 20%;
+  width: 50%;
 }
 
-#collapse:hover{
+#return:hover{
   color: var(--text-reversed);
   background-color: var(--accent);
 }

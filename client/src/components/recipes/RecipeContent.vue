@@ -62,6 +62,7 @@ export default {
 
 <style scoped>
 #ingredients{
+  color: var(--text);
   background-color: var(--primary);
   border-color: var(--primary);
 }
@@ -70,7 +71,7 @@ export default {
 and we can assign styling and content to this area, creating the bullet points. */
 #ingredients:before{
   content: "•";
-  color: var(--secondary);
+  color: var(--accent);
   font-weight: bold;
   display: inline-block;
   width: 10px;
