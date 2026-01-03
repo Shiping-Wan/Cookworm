@@ -24,9 +24,9 @@ For more information on variables: https://www.w3schools.com/css/css3_variables.
   --text: #d3e7fd;
   --text-reversed:#02162c;
   --background: #01101e;
-  --primary: #003c8a;
-  --secondary: #6f06a7;
-  --accent: #d54dfe;
+  --primary: #520075;
+  --secondary: #00345c;
+  --accent: #33e0ff;
 }
 
 #app {

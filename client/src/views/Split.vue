@@ -148,6 +148,7 @@ export default {
   background-color: var(--secondary);
   border-color: var(--secondary);
   width: 50%;
+  transition: 0.5s;
 }
 
 #return:hover{
@@ -155,16 +156,16 @@ export default {
   background-color: var(--accent);
 }
 
-::-webkit-scrollbar {
+#split::-webkit-scrollbar {
   width: 10px;
 }
 
-::-webkit-scrollbar-thumb {
+#split::-webkit-scrollbar-thumb {
   background: var(--secondary);
   border-radius: 5px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+#split::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
 </style>
