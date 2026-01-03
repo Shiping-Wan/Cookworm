@@ -63,7 +63,6 @@ export default {
 <style scoped>
 #ingredients{
   background-color: var(--primary);
-  color: var(--text-reversed);
   border-color: var(--primary);
 }
 

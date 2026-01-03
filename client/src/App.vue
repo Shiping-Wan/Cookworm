@@ -14,6 +14,7 @@ import NavBar from './components/NavBar.vue'
 For more information on variables: https://www.w3schools.com/css/css3_variables.asp */
 :root[data-theme="light"] {
   --text: #02162c;
+  --text-reversed:#d3e7fd;
   --background: #e1f0fe;
   --primary: #75b1ff;
   --secondary: #c058f9;
@@ -21,6 +22,7 @@ For more information on variables: https://www.w3schools.com/css/css3_variables.
 }
 :root[data-theme="dark"] {
   --text: #d3e7fd;
+  --text-reversed:#02162c;
   --background: #01101e;
   --primary: #003c8a;
   --secondary: #6f06a7;

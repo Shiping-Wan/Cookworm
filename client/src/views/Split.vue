@@ -141,16 +141,17 @@ export default {
 
 #infobox{
   background-color: var(--primary);
-  color: var(--text-reversed);
 }
 
 #collapse{
+  color: var(--text);
   background-color: var(--secondary);
   border-color: var(--secondary);
-  width: 10%;
+  width: 20%;
 }
 
 #collapse:hover{
+  color: var(--text-reversed);
   background-color: var(--accent);
 }
 
