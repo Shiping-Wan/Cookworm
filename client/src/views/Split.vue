@@ -5,10 +5,10 @@
         <!--Recipe column-->
         <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showRecipeInfo">
-            <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
+            <b-button id="collapse" class="mx-auto my-2" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
           </b-row>
 
-          <b-row class="mx-auto my-2 border rounded" v-show="showRecipeInfo">
+          <b-row id="infobox" class="mx-auto my-2 rounded" v-show="showRecipeInfo">
             <b-row v-show="durationExists">
               <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
             </b-row>
@@ -28,10 +28,10 @@
         <!--Text column-->
         <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showTextInfo">
-            <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
+            <b-button id="collapse" class="mx-auto my-2" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
           </b-row>
 
-          <b-row class="mx-auto my-2 border rounded" v-show="showTextInfo">
+          <b-row id="infobox" class="mx-auto my-2 rounded" v-show="showTextInfo">
             <b-row>
               <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
             </b-row>
@@ -137,5 +137,33 @@ export default {
     /* Increasing font size to help readability on large screens. */
     font-size: 130%;
   }
+}
+
+#infobox{
+  background-color: var(--primary);
+  color: var(--text-reversed);
+}
+
+#collapse{
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  width: 10%;
+}
+
+#collapse:hover{
+  background-color: var(--accent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 </style>

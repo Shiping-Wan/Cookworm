@@ -15,14 +15,14 @@ For more information on variables: https://www.w3schools.com/css/css3_variables.
 :root[data-theme="light"] {
   --text: #02162c;
   --background: #e1f0fe;
-  --primary: #053c85;
+  --primary: #75b1ff;
   --secondary: #c058f9;
   --accent: #8801b2;
 }
 :root[data-theme="dark"] {
   --text: #d3e7fd;
   --background: #01101e;
-  --primary: #7ab2fa;
+  --primary: #003c8a;
   --secondary: #6f06a7;
   --accent: #d54dfe;
 }

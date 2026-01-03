@@ -50,3 +50,10 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+hr{
+  border-color: var(--accent);
+  border-width: 3px;
+}
+</style>

@@ -1,18 +1,18 @@
 <template>
   <div>
     <!--Titles-->
-    <hr class="border-3">
+    <hr>
     <!-- This title only shows up if there is an error, displaying the status code and message -->
     <h1 v-if="error.length" class="display-5 fw-bold">Error {{ status }} : {{ error }}</h1>
     <h1 class="display-5 fw-bold">{{ title }}</h1>
-    <hr class="border-3">
+    <hr>
 
     <!--Content-->
     <b-container class="text-start" style="white-space: pre-line"> <!--The styling here makes sure that a new line is properly displayed on the content page.-->
       <b-row>
           <b-col lg="4" class="mx-auto my-2">
               <ul class="list-group">
-                <li v-for="ingredient in this.ingredients" :key="ingredient" class="list-group-item"> {{ ingredient }}</li>
+                <li id="ingredients" v-for="ingredient in this.ingredients" :key="ingredient" class="list-group-item">{{ ingredient }}</li>
               </ul>
           </b-col>
           <b-col lg="8" class="mx-auto my-2">{{ instructions }}</b-col>
@@ -59,3 +59,26 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+#ingredients{
+  background-color: var(--primary);
+  color: var(--text-reversed);
+  border-color: var(--primary);
+}
+
+/* With the :before scoping we select the space right before the element gets shown
+and we can assign styling and content to this area, creating the bullet points. */
+#ingredients:before{
+  content: "•";
+  color: var(--secondary);
+  font-weight: bold;
+  display: inline-block;
+  width: 10px;
+}
+
+hr{
+  border-color: var(--accent);
+  border-width: 3px;
+}
+</style>
