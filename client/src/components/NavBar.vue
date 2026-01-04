@@ -19,7 +19,7 @@
         </b-button-group>
       </b-navbar-nav>
 
-      </b-collapse>
+    </b-collapse>
   </b-navbar>
 </template>
 
@@ -30,6 +30,14 @@ export default {
 </script>
 
 <style>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #home, #navbar-button{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
 #navbar{
   background-color: var(--primary);
 }
@@ -61,4 +69,6 @@ export default {
   background-color: var(--accent);
   border-color: var(--accent);
 }
+
+
 </style>
