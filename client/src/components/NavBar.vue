@@ -3,8 +3,8 @@
 
     <b-navbar-brand id="home" to="/">Cookworm</b-navbar-brand>
     <b-navbar-nav class="me-auto">
-      <b-button v-show="isLight" id="navbar-button" @click="test"><i class="bi bi-moon-fill"></i></b-button>
-      <b-button v-show="isDark" id="navbar-button" @click="test"><i class="bi bi-sun-fill"></i></b-button>
+      <b-button v-show="isLight" id="navbar-button" @click="switchTheme"><i class="bi bi-moon-fill"></i></b-button>
+      <b-button v-show="isDark" id="navbar-button" @click="switchTheme"><i class="bi bi-sun-fill"></i></b-button>
     </b-navbar-nav>
     <!-- Adjusts NavBar when screen is small -->
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
@@ -34,26 +34,52 @@ export default {
 
   data() {
     return {
-      isLight: true,
+      isLight: false,
       isDark: false
     }
   },
 
   methods: {
-    test() {
+    switchTheme() {
       const container = document.getElementById('web-page')
-      const currentTheme = container.getAttribute('data-theme')
+      const currentTheme = localStorage.theme
 
       if (currentTheme === 'light') {
         container.setAttribute('data-theme', 'dark')
+        localStorage.theme = 'dark'
         this.isLight = false
         this.isDark = true
       } else {
         container.setAttribute('data-theme', 'light')
+        localStorage.theme = 'light'
+        this.isLight = true
+        this.isDark = false
+      }
+    },
+
+    initializeTheme() {
+      if (!localStorage.theme) {
+        localStorage.theme = 'light'
+      } else if (localStorage.theme === 'dark') {
+        const container = document.getElementById('web-page')
+        container.setAttribute('data-theme', 'dark')
+      }
+    },
+
+    initializeButton() {
+      if (localStorage.theme === 'dark') {
+        this.isLight = false
+        this.isDark = true
+      } else {
         this.isLight = true
         this.isDark = false
       }
     }
+  },
+
+  beforeMount() {
+    this.initializeTheme()
+    this.initializeButton()
   }
 }
 </script>

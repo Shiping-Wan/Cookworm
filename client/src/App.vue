@@ -1,11 +1,12 @@
 <template>
   <div id="app">
-    <nav-bar></nav-bar>
+    <NavBar></NavBar>
     <router-view/>
   </div>
 </template>
 
 <script>
+// eslint-disable-next-line no-unused-vars
 import NavBar from './components/NavBar.vue'
 </script>
 
