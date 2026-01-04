@@ -105,7 +105,6 @@ export default {
 }
 
 #home{
-  background-image: linear-gradient(to right, var(--secondary), var(--accent));
   color: transparent;
   background-clip: text;
   font-weight: bold;
@@ -113,6 +112,14 @@ export default {
   -webkit-text-stroke-width: 0.5px;
   -webkit-text-stroke-color: var(--accent);
   transition: 0.5s;
+}
+
+[data-theme="dark"] #home {
+  background-image: linear-gradient(to right, var(--secondary), var(--accent));
+}
+
+[data-theme="light"] #home {
+  background-image: linear-gradient(to right, var(--accent), var(--secondary));
 }
 
 #home:hover{
