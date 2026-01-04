@@ -1,5 +1,5 @@
 <template>
-  <b-navbar id="navbar" toggleable="lg" type="light">
+  <b-navbar id="navbar" toggleable="lg">
     <b-navbar-brand id="home" to="/">Cookworm</b-navbar-brand>
     <!-- Adjusts NavBar when screen is small -->
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
@@ -7,15 +7,15 @@
 
       <b-navbar-nav>
         <!-- For future: Remove profile button to be replaced by SignUp & LogIn buttons after logging in -->
-        <b-button to="/profile" target="_self" variant="warning" class="mx-1">My profile</b-button>
-        <b-button to="/search" target="_self" variant="danger" class="mx-1">Search</b-button>
+        <b-button id="navbar-button" to="/profile" class="mx-1">My profile</b-button>
+        <b-button id="navbar-button" to="/search" class="mx-1">Search</b-button>
       </b-navbar-nav>
 
       <!-- SignUp & LogIn buttons, formatted to the right side of the NavBar -->
       <b-navbar-nav class="ms-auto">
         <b-button-group>
-          <b-button to="/signup" target="_self" variant="info">Sign up</b-button>
-          <b-button to="/login" target="_self" variant="primary">Log in</b-button>
+          <b-button id="navbar-button" to="/signup">Sign up</b-button>
+          <b-button id="navbar-button" to="/login">Log in</b-button>
         </b-button-group>
       </b-navbar-nav>
 
@@ -47,5 +47,18 @@ export default {
 
 #home:hover{
   color: var(--accent);
+}
+
+#navbar-button{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  transition: 0.5s;
+}
+
+#navbar-button:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 </style>
