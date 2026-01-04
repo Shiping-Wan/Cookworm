@@ -133,7 +133,7 @@ export default {
 
 /* Break point for extra large screens */
 @media only screen and (min-width: 2558px) {
-  #split{
+  #split, #return{
     /* Increasing font size to help readability on large screens. */
     font-size: 130%;
   }
