@@ -1,6 +1,10 @@
 <template>
   <b-navbar id="navbar" toggleable="lg">
+
     <b-navbar-brand id="home" to="/">Cookworm</b-navbar-brand>
+    <b-navbar-nav class="me-auto">
+      <b-button id="navbar-button" @click="test">Test</b-button>
+    </b-navbar-nav>
     <!-- Adjusts NavBar when screen is small -->
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
     <b-collapse id="nav-collapse" is-nav>
@@ -20,8 +24,6 @@
       </b-navbar-nav>
 
     </b-collapse>
-
-    <b-button @click="test">test</b-button>
   </b-navbar>
 </template>
 
