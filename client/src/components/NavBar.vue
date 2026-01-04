@@ -20,12 +20,27 @@
       </b-navbar-nav>
 
     </b-collapse>
+
+    <b-button @click="test">test</b-button>
   </b-navbar>
 </template>
 
 <script>
 export default {
-  name: 'navbar'
+  name: 'navbar',
+
+  methods: {
+    test() {
+      const container = document.getElementById('web-page')
+      const currentTheme = container.getAttribute('data-theme')
+
+      if (currentTheme === 'light') {
+        container.setAttribute('data-theme', 'dark')
+      } else {
+        container.setAttribute('data-theme', 'light')
+      }
+    }
+  }
 }
 </script>
 
