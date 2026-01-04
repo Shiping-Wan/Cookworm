@@ -30,6 +30,13 @@ export default {
 </script>
 
 <style>
+/* Breakpoint for the size the navbar collapses at */
+@media only screen and (max-width: 992px) {
+  #navbar-button{
+    margin: 10px 5px 5px 5px;
+  }
+}
+
 /* Break point for extra large screens */
 @media only screen and (min-width: 2558px) {
   #home, #navbar-button{
