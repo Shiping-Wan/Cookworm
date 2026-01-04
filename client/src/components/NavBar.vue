@@ -3,7 +3,8 @@
 
     <b-navbar-brand id="home" to="/">Cookworm</b-navbar-brand>
     <b-navbar-nav class="me-auto">
-      <b-button id="navbar-button" @click="test">Test</b-button>
+      <b-button v-show="isLight" id="navbar-button" @click="test"><i class="bi bi-moon-fill"></i></b-button>
+      <b-button v-show="isDark" id="navbar-button" @click="test"><i class="bi bi-sun-fill"></i></b-button>
     </b-navbar-nav>
     <!-- Adjusts NavBar when screen is small -->
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
@@ -31,6 +32,13 @@
 export default {
   name: 'navbar',
 
+  data() {
+    return {
+      isLight: true,
+      isDark: false
+    }
+  },
+
   methods: {
     test() {
       const container = document.getElementById('web-page')
@@ -38,8 +46,12 @@ export default {
 
       if (currentTheme === 'light') {
         container.setAttribute('data-theme', 'dark')
+        this.isLight = false
+        this.isDark = true
       } else {
         container.setAttribute('data-theme', 'light')
+        this.isLight = true
+        this.isDark = false
       }
     }
   }
@@ -93,6 +105,4 @@ export default {
   background-color: var(--accent);
   border-color: var(--accent);
 }
-
-
 </style>

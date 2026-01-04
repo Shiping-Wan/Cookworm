@@ -17,8 +17,8 @@ For more information on variables: https://www.w3schools.com/css/css3_variables.
   --text-reversed:#d3e7fd;
   --background: #e1f0fe;
   --primary: #75b1ff;
-  --secondary: #c058f9;
-  --accent: #8801b2;
+  --secondary: #cc7bf9;
+  --accent: #5e009d;
 }
 :root[data-theme="dark"] {
   --text: #d3e7fd;
