@@ -1,9 +1,9 @@
 const express = require("express");
 const router = express.Router();
 
-const Vote = require("../models/Vote");
-const Text = require("../models/Text");
-const Recipe = require("../models/Recipe");
+const Vote = require("../models/vote");
+const Text = require("../models/text");
+const Recipe = require("../models/recipe");
 
 const { requireAuth } = require("../middleware/requireAuth");
 
