@@ -46,19 +46,19 @@ async function handleVote(req, res, next, contentType) {
             Schema = Recipe;
             IdField = "_recipeId";
         } else {
-            return res.status(400).json({ error: "Invalid content type" });
+            return res.status(400).json({ error: "Invalid content type!" });
         }
 
         const content = await Schema.findOne({ [IdField]: contentId })
         if (!content) {
-            return res.status(404).json({ error: "Content not found" })
+            return res.status(404).json({ error: "Content not found!" })
         }
 
         const flavor = req.body.flavorId || null;
         const texture = req.body.textureId || null;
 
         if (!flavor && !texture) {
-            return res.status(400).json({ error: "Must vote for at least one: flavor or texture" });
+            return res.status(400).json({ error: "Must vote for at least one: flavor or texture!" });
         }
 
         const existingVote = await Vote.findOne({
@@ -159,15 +159,21 @@ router.post(
 
 router.get("/api/v1/:contentType/:contentId/my-vote", requireAuth,
     async (req, res, next) => {
-        const vote = await Vote.findOne({
-            user: req.user._id,
-            contentType: req.params.contentType,
-            contentId: Number(req.params.contentId)
-        })
-        if (!vote) {
-            return res.status(404).json({ error: "You have not voted before" });
+        try {
+            const vote = await Vote.findOne({
+                user: req.user._id,
+                contentType: req.params.contentType,
+                contentId: Number(req.params.contentId)
+            })
+            // Return 200 because not having an existing vote is not an error
+            // If there is a vote, return the voted flavor and texture. If not, return null.
+            return res.status(200).json({
+                flavor: vote?.flavor || null,
+                texture: vote?.texture || null
+            });
+        } catch (err) {
+            next(err);
         }
-        return res.status(200).json({ flavor: vote.flavor, texture: vote.texture})
     }
 )
 
