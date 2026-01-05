@@ -49,6 +49,11 @@ async function handleVote(req, res, next, contentType) {
             return res.status(400).json({ error: "Invalid content type" });
         }
 
+        const content = await Schema.findOne({ [IdField]: contentId })
+        if (!content) {
+            return res.status(404).json({ error: "Content not found" })
+        }
+
         const flavor = req.body.flavorId || null;
         const texture = req.body.textureId || null;
 
@@ -119,10 +124,6 @@ async function handleVote(req, res, next, contentType) {
             update,
             { new: true }
         );
-
-        if (!updated) {
-            return res.status(404).json({ error: "Content not found" });
-        }
 
         const voteStats = normalizeVoteStats(updated.voteStats);
 
