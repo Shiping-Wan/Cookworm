@@ -141,14 +141,6 @@ export default {
 </script>
 
 <style>
-/* Break point for extra large screens */
-@media only screen and (min-width: 2558px) {
-  #input-email, #input-password, #input-username, #register, #login, #link{
-    /* Increasing font size to help readability on large screens. */
-    font-size: 130%;
-  }
-}
-
 #input-email, #input-password, #input-username{
   color: var(--text);
   background-color: var(--primary);
@@ -177,6 +169,18 @@ export default {
 
 #link:hover{
   color: var(--accent);
-  font-size: large;
+  font-size: 110%;
+}
+
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #input-email, #input-password, #input-username, #register, #login, #link{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+
+  #link:hover{
+    font-size: 140%;
+  }
 }
 </style>
