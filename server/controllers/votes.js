@@ -37,11 +37,11 @@ async function handleVote(req, res, next, contentType) {
         let Schema;
         let IdField;
 
-        if (contentType === "Text") {
+        if (contentType === "texts") {
             contentId = Number(req.params.textId);
             Schema = Text;
             IdField = "_textId";
-        } else if (contentType === "Recipe") {
+        } else if (contentType === "recipes") {
             contentId = Number(req.params.recipeId);
             Schema = Recipe;
             IdField = "_recipeId";
@@ -148,13 +148,27 @@ async function handleVote(req, res, next, contentType) {
 router.post(
     "/api/v1/texts/:textId/vote",
     requireAuth,
-    (req, res, next) => handleVote(req, res, next, "Text")
+    (req, res, next) => handleVote(req, res, next, "texts")
 );
 
 router.post(
     "/api/v1/recipes/:recipeId/vote",
     requireAuth,
-    (req, res, next) => handleVote(req, res, next, "Recipe")
+    (req, res, next) => handleVote(req, res, next, "recipes")
 );
+
+router.get("/api/v1/:contentType/:contentId/my-vote", requireAuth,
+    async (req, res, next) => {
+        const vote = await Vote.findOne({
+            user: req.user._id,
+            contentType: req.params.contentType,
+            contentId: Number(req.params.contentId)
+        })
+        if (!vote) {
+            return res.status(404).json({ error: "You have not voted before" });
+        }
+        return res.status(200).json({ flavor: vote.flavor, texture: vote.texture})
+    }
+)
 
 module.exports = router;
