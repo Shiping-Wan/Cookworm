@@ -5,24 +5,27 @@
 
     <!-- Large search bar -->
     <b-nav-form class="w-75 mx-auto" @submit.prevent="redirect">
-      <b-form-input id="searchbar" class="mx-2" v-model="searchPrompt" placeholder="Search"></b-form-input>
-      <b-button id="search-button" to="/search" class="my-2 my-sm-0" @click="savePrompt" type="submit">Enter</b-button>
+      <b-form-input id="searchbar" size="lg" class="mx-2" v-model="searchPrompt" placeholder="Search"></b-form-input>
+      <b-button id="search-button" size="lg" to="/search" class="my-0" @click="savePrompt" type="submit">Enter</b-button>
     </b-nav-form>
 
     <b-container>
       <b-card-group deck>
-        <b-card id="info-panel" title="About us" class="my-2 mx-auto">
+        <b-card id="info-panel" title="About us" class="text-sm-start my-3 mx-auto">
           <b-card-text>
-            Cooking and reading to your heart's content!<br/>
-            Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
+            Our aim is to showcase recipes and literature that fit together in terms of style! <br/>
+            Each recipe and literature has tags that represent the textures and flavors that best fit the reading material. <br/>
+            When a recipe and literature have the same exact tags you can read them side-by-side!
           </b-card-text>
         </b-card>
 
-        <b-card id="info-panel" title="About us" class="my-2 mx-auto">
-          <b-card-text>
-            Cooking and reading to your heart's content!<br/>
-            Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
-          </b-card-text>
+        <b-card id="info-panel" title="Features" class="text-sm-start my-3 mx-auto">
+            <ul class="list-group">
+              <li id="features" class="list-group-item">Browse and publish recipes and literature!</li>
+              <li id="features" class="list-group-item">Split screen reading for matching recipes and literature!</li>
+              <li id="features" class="list-group-item">Community voting on what tags fit the reading material best!</li>
+              <li id="features" class="list-group-item">Save your favorite reads!</li>
+            </ul>
         </b-card>
       </b-card-group>
     </b-container>
@@ -91,5 +94,22 @@ export default {
   color: var(--text);
   background-color: var(--secondary);
   border-color: var(--secondary);
+}
+
+#features{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  text-align: left;
+}
+
+/* With the :before scoping we select the space right before the element gets shown
+and we can assign styling and content to this area, creating the bullet points. */
+#features:before{
+  content: "•";
+  color: var(--accent);
+  font-weight: bold;
+  display: inline-block;
+  width: 10px;
 }
 </style>
