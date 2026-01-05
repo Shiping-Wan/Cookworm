@@ -1,21 +1,32 @@
 <template>
-  <div>
+  <b-container>
     <h1 class="display-5 fw-bold">Cookworm</h1>
-    <p class="fs-4">Welcome to Cookworm, your recipes and reading website</p>
+    <p class="fs-4">Welcome to Cookworm, a website that combines cooking and reading!</p>
 
     <!-- Large search bar -->
-    <b-nav-form class="w-50 mx-auto" @submit.prevent="redirect">
-      <b-form-input size="lg" class="mx-sm-2" v-model="searchPrompt" placeholder="Search for literature and recipes"></b-form-input>
-      <b-button to="/search" size="lg" class="my-2 my-sm-0" @click="savePrompt" type="submit">Enter</b-button>
+    <b-nav-form class="w-75 mx-auto" @submit.prevent="redirect">
+      <b-form-input id="searchbar" class="mx-2" v-model="searchPrompt" placeholder="Search"></b-form-input>
+      <b-button id="search-button" to="/search" class="my-2 my-sm-0" @click="savePrompt" type="submit">Enter</b-button>
     </b-nav-form>
 
-    <b-card title="About us" style="max-width: 40rem;" class="w-50 my-2 mx-auto">
-      <b-card-text>
-        Cooking and reading to your heart's content.<br/>
-        Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
-      </b-card-text>
-    </b-card>
-  </div>
+    <b-container>
+      <b-card-group deck>
+        <b-card title="About us" class="my-2 mx-auto">
+          <b-card-text>
+            Cooking and reading to your heart's content!<br/>
+            Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
+          </b-card-text>
+        </b-card>
+
+        <b-card title="About us" class="my-2 mx-auto">
+          <b-card-text>
+            Cooking and reading to your heart's content!<br/>
+            Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
+          </b-card-text>
+        </b-card>
+      </b-card-group>
+    </b-container>
+  </b-container>
 </template>
 
 <script>
@@ -42,3 +53,29 @@ export default {
   }
 }
 </script>
+
+<style>
+#searchbar{
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.form-control::placeholder {
+  color: var(--text);
+}
+
+#search-button{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  transition: 0.5s;
+}
+
+#search-button:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+</style>
