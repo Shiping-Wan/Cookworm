@@ -1,7 +1,7 @@
 <template>
   <b-container>
-    <h1 class="display-5 fw-bold">Cookworm</h1>
-    <p class="fs-4">Welcome to Cookworm, a website that combines cooking and reading!</p>
+    <h1 id="title" class="display-5 fw-bold">Cookworm</h1>
+    <p id="subtitle" class="fs-4">Welcome to Cookworm, a website that combines cooking and reading!</p>
 
     <!-- Large search bar -->
     <b-nav-form class="w-75 mx-auto" @submit.prevent="redirect">
@@ -64,6 +64,14 @@ export default {
     /* Increasing font size to help readability on large screens. */
     font-size: 130%;
   }
+}
+
+#title{
+  margin: 2rem 0rem 0rem 0rem;
+}
+
+#subtitle{
+  margin: 0rem 0rem 2rem 0rem;
 }
 
 #searchbar{
