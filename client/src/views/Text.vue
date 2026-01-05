@@ -8,6 +8,12 @@
       @saved="onSaved"
     />
     <text-content></text-content>
+
+    <vote-container
+      :content-id="Number($route.params.textId)"
+      content-type="Text"
+    />
+
   </div>
 </template>
 
@@ -15,10 +21,11 @@
 import TextInfo from '@/components/texts/TextInfo.vue'
 import TextContent from '@/components/texts/TextContent.vue'
 import SaveToFavorites from '@/components/favorites/SaveToFavorites.vue'
+import VoteContainer from '@/components/VoteContainer.vue'
 
 export default {
   name: 'text_page',
-  components: { TextInfo, TextContent, SaveToFavorites },
+  components: { VoteContainer, TextInfo, TextContent, SaveToFavorites },
 
   methods: {
     onSaved() {
