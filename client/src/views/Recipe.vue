@@ -10,8 +10,8 @@
     <recipe-content></recipe-content>
 
     <vote-container
-      :content-id="Number($route.params.recipeId)"
-      content-type="Recipe"
+      :content-id="recipeId"
+      content-type="recipes"
     />
   </div>
 </template>

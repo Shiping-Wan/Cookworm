@@ -10,8 +10,8 @@
     <text-content></text-content>
 
     <vote-container
-      :content-id="Number($route.params.textId)"
-      content-type="Text"
+      :content-id="textId"
+      content-type="texts"
     />
 
   </div>

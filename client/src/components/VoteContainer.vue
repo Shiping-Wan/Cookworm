@@ -12,7 +12,7 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-if="allowVote" v-model="selectedFlavor" class="mt-2">
+      <b-form-radio-group v-model="selectedFlavor" class="mt-2">
         <b-form-radio v-for="flavor in flavors" :key="flavor._id" :value="flavor._id">
           {{ capitalize(flavor.flavor) }}
         </b-form-radio>
@@ -31,7 +31,7 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-if="allowVote" v-model="selectedTexture" class="mt-2">
+      <b-form-radio-group v-model="selectedTexture" class="mt-2">
         <b-form-radio v-for="texture in textures" :key="texture._id" :value="texture._id">
           {{ capitalize(texture.texture) }}
         </b-form-radio>
@@ -39,7 +39,7 @@
     </b-col>
 
     <!-- Submit -->
-    <b-col cols="12" v-if="allowVote">
+    <b-col cols="12">
       <b-button
         size="sm"
         class="mt-2"
@@ -72,10 +72,6 @@ export default {
     contentId: {
       type: Number,
       required: true
-    },
-    allowVote: {
-      type: Boolean,
-      default: true
     }
   },
 
@@ -190,25 +186,21 @@ export default {
 
     async submitVote() {
       try {
-        let endpoint
-        if (this.contentType === 'Text') {
-          endpoint = `/texts/${this.contentId}/vote`
-        } else {
-          endpoint = `/recipes/${this.contentId}/vote`
-        }
+        const endpoint = `/${this.contentType}/${this.contentId}/vote`
 
         await Api.post(endpoint, {
           flavorId: this.selectedFlavor,
           textureId: this.selectedTexture
         })
       } catch (err) {
-        alert(err.response.data.error)
+        alert(err.response?.data?.error || 'Failed to submit vote')
       }
     }
   },
 
   async mounted() {
     try {
+      // Load the list of flavors/textures users can vote on
       const [flavorRes, textureRes] = await Promise.all([
         Api.get('/flavors'),
         Api.get('/textures')
@@ -218,13 +210,18 @@ export default {
       this.textures = textureRes.data.textures
 
       // Load initial vote stats
-      if (this.contentType === 'Text') {
+      if (this.contentType === 'texts') {
         const response = await Api.get(`/texts/${this.contentId}`)
         this.voteStats = response.data.text.voteStats
       } else {
         const response = await Api.get(`/recipes/${this.contentId}`)
         this.voteStats = response.data.recipe.voteStats
       }
+
+      // Load a user's previous vote history. If there is none, backend will return `null`.
+      const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-vote`)
+      this.selectedFlavor = voteRes.data.flavor
+      this.selectedTexture = voteRes.data.texture
 
       this.socket = io('http://localhost:3000', { withCredentials: true })
 
@@ -237,7 +234,7 @@ export default {
         this.voteStats = stats
       })
     } catch (err) {
-      alert(err.response.data.error)
+      console.error(err)
     }
   },
 
