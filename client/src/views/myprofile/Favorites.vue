@@ -12,9 +12,13 @@
 
 <script>
 import FavoriteLists from '@/components/favorites/FavoriteLists.vue'
+import ProfileNavBar from '@/components/ProfileNavBar.vue';
 
 export default {
   name: 'favorites',
-  components: { FavoriteLists }
+  components: {
+    FavoriteLists,
+    ProfileNavBar
+  }
 }
 </script>

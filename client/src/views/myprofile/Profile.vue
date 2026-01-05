@@ -2,7 +2,7 @@
   <div>
     <ProfileNavBar></ProfileNavBar>
     <h1 class="display-5 fw-bold">My Profile</h1>
-    <p class="fs-4">Weclome {{ username }}!</p>
+    <p class="fs-4">Welcome {{ username }}!</p>
   </div>
 </template>
 
@@ -13,6 +13,7 @@ import router from '@/router';
 
 export default {
   name: 'profile',
+  components: { ProfileNavBar },
   data() {
     return {
       email: '',
@@ -26,6 +27,7 @@ export default {
     async checkUser() {
       try {
         const res = await Api.get('/users/auth')
+        this.message = res.data.message
         this.email = res.data.email
         this.username = res.data.username
         this.password = res.data.password
@@ -33,14 +35,13 @@ export default {
         this.message = error.response.data.error
       }
 
-      if (this.message.length > 0 || this.email.length === 0) {
+      if (this.message !== "User is logged in!") {
         router.push('/login')
       }
+      this.message = ''
     }
   },
   beforeMount() {
-    this.email = ''
-    this.message = ''
     this.checkUser()
   }
 }
