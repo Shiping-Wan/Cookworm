@@ -154,6 +154,7 @@ export default {
 #return:hover{
   color: var(--text-reversed);
   background-color: var(--accent);
+  transform: scale(1.1);
 }
 
 #split::-webkit-scrollbar {
