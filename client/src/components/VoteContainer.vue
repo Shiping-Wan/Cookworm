@@ -186,7 +186,7 @@ export default {
 
     async submitVote() {
       try {
-        const endpoint = `/${this.contentType}/${this.contentId}/vote`
+        const endpoint = `/${this.contentType}/${this.contentId}/votes`
 
         await Api.post(endpoint, {
           flavorId: this.selectedFlavor,
@@ -219,7 +219,7 @@ export default {
       }
 
       // Load a user's previous vote history. If there is none, backend will return `null`.
-      const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-vote`)
+      const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-votes`)
       this.selectedFlavor = voteRes.data.flavor
       this.selectedTexture = voteRes.data.texture
 

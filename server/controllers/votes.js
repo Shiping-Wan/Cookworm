@@ -146,18 +146,18 @@ async function handleVote(req, res, next, contentType) {
 }
 
 router.post(
-    "/api/v1/texts/:textId/vote",
+    "/api/v1/texts/:textId/votes",
     requireAuth,
     (req, res, next) => handleVote(req, res, next, "texts")
 );
 
 router.post(
-    "/api/v1/recipes/:recipeId/vote",
+    "/api/v1/recipes/:recipeId/votes",
     requireAuth,
     (req, res, next) => handleVote(req, res, next, "recipes")
 );
 
-router.get("/api/v1/:contentType/:contentId/my-vote", requireAuth,
+router.get("/api/v1/:contentType/:contentId/my-votes", requireAuth,
     async (req, res, next) => {
         try {
             const vote = await Vote.findOne({
