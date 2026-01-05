@@ -6,6 +6,7 @@
       <b-button v-show="isLight" id="navbar-button" @click="switchTheme"><i class="bi bi-moon-fill"></i></b-button>
       <b-button v-show="isDark" id="navbar-button" @click="switchTheme"><i class="bi bi-sun-fill"></i></b-button>
     </b-navbar-nav>
+
     <!-- Adjusts NavBar when screen is small -->
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
     <b-collapse id="nav-collapse" is-nav>
@@ -137,5 +138,6 @@ export default {
   color: var(--text-reversed);
   background-color: var(--accent);
   border-color: var(--accent);
+  transform: scale(1.05);
 }
 </style>
