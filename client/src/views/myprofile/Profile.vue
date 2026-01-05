@@ -1,6 +1,7 @@
 <template>
   <!-- Page screen if user is logged in -->
   <div v-if="email.length">
+    <ProfileNavBar></ProfileNavBar>
     <h1 class="display-5 fw-bold">My Profile</h1>
     <p class="fs-4">Weclome {{ username }}!</p>
   </div>
@@ -27,6 +28,7 @@
 
 <script>
 import { Api } from '@/Api.js'
+import ProfileNavBar from '@/components/ProfileNavBar.vue';
 
 export default {
   name: 'profile',
