@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "527689ed-16c6-4857-b5a9-892c359c0b82",
+    "_postman_id": "687811e6-afda-499a-b524-049b94a5d138",
     "name": "server",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "49955490",
-    "_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-527689ed-16c6-4857-b5a9-892c359c0b82?action=share&source=collection_link&creator=49955490"
+    "_collection_link": "https://gusshipwa-2665117.postman.co/workspace/team03's-Workspace~a7e54cbb-9a0e-44b1-8523-53a2f9d4932b/collection/49955490-687811e6-afda-499a-b524-049b94a5d138?action=share&source=collection_link&creator=49955490"
   },
   "item": [
     {
@@ -8624,6 +8624,251 @@
                 "v1",
                 "favorites",
                 "{{testList}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "votes",
+      "item": [
+        {
+          "name": "200 Add a new vote to a text",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response has correct property\", function () {",
+                  "    pm.expect(response).to.have.property(\"voteStats\");",
+                  "});",
+                  "",
+                  "pm.test(\"Success message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"message\", \"Vote updated\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"flavorId\": \"{{sweet}}\",\n    \"textureId\": \"{{creamy}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/api/v1/texts/{{text1}}/votes",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "texts",
+                "{{text1}}",
+                "votes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Text not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Error message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Content not found!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/v1/texts/9999999999/votes",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "texts",
+                "9999999999",
+                "votes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 Add a new vote to a recipe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response has correct property\", function () {",
+                  "    pm.expect(response).to.have.property(\"voteStats\");",
+                  "});",
+                  "",
+                  "pm.test(\"Success message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"message\", \"Vote updated\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"flavorId\": \"{{sweet}}\",\n    \"textureId\": \"{{creamy}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{host}}/api/v1/recipes/{{recipe1}}/votes",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recipes",
+                "{{recipe1}}",
+                "votes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "404 Recipe not found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Error message is correct\", function () {",
+                  "    pm.expect(response).to.have.property(\"error\", \"Content not found!\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/v1/recipes/9999999999/votes",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "recipes",
+                "9999999999",
+                "votes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "200 Get a user's votes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Response has the flavor property\", function () {",
+                  "    pm.expect(response).to.have.property(\"flavor\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response has the texture property\", function () {",
+                  "    pm.expect(response).to.have.property(\"texture\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{host}}/api/v1/texts/{{text1}}/my-votes",
+              "host": [
+                "{{host}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "texts",
+                "{{text1}}",
+                "my-votes"
               ]
             }
           },
