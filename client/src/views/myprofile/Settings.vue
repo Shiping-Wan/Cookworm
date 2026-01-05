@@ -7,6 +7,8 @@
 </template>
 
 <script>
+import ProfileNavBar from '@/components/ProfileNavBar.vue';
+
 export default {
   name: 'settings',
   components: { ProfileNavBar },
