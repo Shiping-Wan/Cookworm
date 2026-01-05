@@ -11,14 +11,14 @@
 
     <b-container>
       <b-card-group deck>
-        <b-card title="About us" class="my-2 mx-auto">
+        <b-card id="info-panel" title="About us" class="my-2 mx-auto">
           <b-card-text>
             Cooking and reading to your heart's content!<br/>
             Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
           </b-card-text>
         </b-card>
 
-        <b-card title="About us" class="my-2 mx-auto">
+        <b-card id="info-panel" title="About us" class="my-2 mx-auto">
           <b-card-text>
             Cooking and reading to your heart's content!<br/>
             Find recipes that match the mood of what you are reading. Read what matches the food you are eating.
@@ -55,6 +55,14 @@ export default {
 </script>
 
 <style>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #searchbar, #search-button, #info-panel{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
 #searchbar{
   color: var(--text);
   background-color: var(--primary);
@@ -77,5 +85,11 @@ export default {
   background-color: var(--accent);
   border-color: var(--accent);
   transform: scale(1.1);
+}
+
+#info-panel{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
 }
 </style>
