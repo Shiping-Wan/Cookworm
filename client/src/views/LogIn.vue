@@ -1,7 +1,7 @@
 <template>
-  <div>
-    <h1 class="display-5 fw-bold">Log In</h1>
-    <p class="fs-4">Please input your credentials to log in</p>
+  <b-container>
+    <h1 id="title" class="display-5 fw-bold">Log In</h1>
+    <p id="subtitle" class="fs-4">Please input your credentials to log in</p>
 
     <b-form @submit.prevent="postUser">
       <!-- Email input -->
@@ -10,8 +10,6 @@
         class="mx-5 my-3"
         label="Please input your email"
         label-for="input-email"
-        valid-feedback="Correct!"
-        :invalid-feedback="invalidFeedbackEmail"
         :state="stateEmail"
       >
         <b-form-input id="input-email" v-model="email" placeholder="email" type="email" :state="stateEmail"></b-form-input>
@@ -23,8 +21,6 @@
         class="mx-5 my-3"
         label="Please input your password"
         label-for="input-password"
-        valid-feedback="Thank you, you have been successfully logged in!"
-        :invalid-feedback="invalidFeedbackPassword"
         :state="statePassword"
       >
         <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="statePassword"></b-form-input>
@@ -34,12 +30,15 @@
       <b-button type="submit" variant="info" class="mx-1 my-2">
         Enter
       </b-button>
+
+      <p v-show="message.length">{{ message }}</p>
+      <p v-show="verifiedEmail && verifiedPassword">Thank you, you have been successfully logged in!</p>
     </b-form>
 
     <div>
       <b-link to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
     </div>
-  </div>
+  </b-container>
 </template>
 
 <script>
