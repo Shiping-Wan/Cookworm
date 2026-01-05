@@ -1,7 +1,7 @@
 <template>
   <b-container>
     <h1 id="title" class="display-5 fw-bold">Log In</h1>
-    <p id="subtitle" class="fs-4">Please input your credentials to log in</p>
+    <p id="subtitle" class="fs-4">Please enter your credentials to log in</p>
 
     <b-form @submit.prevent="postUser">
       <!-- Email input -->
@@ -27,16 +27,14 @@
       </b-form-group>
 
       <!-- To click when finished inputting credentials -->
-      <b-button type="submit" variant="info" class="mx-1 my-2">
-        Enter
-      </b-button>
+      <b-button id="login" type="submit" variant="info" class="mx-1 my-2">Log in</b-button>
 
       <p v-show="message.length">{{ message }}</p>
       <p v-show="verifiedEmail && verifiedPassword">Thank you, you have been successfully logged in!</p>
     </b-form>
 
     <div>
-      <b-link to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
+      <b-link id="link" to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
     </div>
   </b-container>
 </template>

@@ -19,7 +19,7 @@
       <b-form-group
         id="passwordInput"
         class="mx-5 my-3"
-        label="Please input a password that at least 8 characters long"
+        label="Please input a password that is at least 8 characters long"
         label-for="input-password"
         :state="statePassword"
       >
@@ -38,14 +38,14 @@
       </b-form-group>
 
       <!-- To click when finished inputting credentials -->
-      <b-button type="submit" variant="info" class="mx-1 my-2">Enter</b-button>
+      <b-button id="register" type="submit" variant="info" class="mx-1 my-2">Register</b-button>
 
       <p v-show="message.length">{{ message }}</p>
       <p v-show="verifiedEmail && verifiedPassword && verifiedUsername">Thank you, you have been successfully signed up!</p>
     </b-form>
 
     <div>
-      <b-link to="/login" target="_self">Already signed up? Click here to log in</b-link>
+      <b-link id="link" to="/login" target="_self">Already signed up? Click here to log in</b-link>
     </div>
   </b-container>
 </template>
@@ -141,5 +141,42 @@ export default {
 </script>
 
 <style>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #input-email, #input-password, #input-username, #register, #login, #link{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
 
+#input-email, #input-password, #input-username{
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* This styling is used for both buttons on the sign up and login page */
+#register, #login{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  transition: 0.5s;
+}
+
+#register:hover, #login:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+#link {
+  color: var(--text);
+  transition: 0.5s
+}
+
+#link:hover{
+  color: var(--accent);
+  font-size: large;
+}
 </style>
