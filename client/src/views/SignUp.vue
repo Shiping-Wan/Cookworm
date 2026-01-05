@@ -45,7 +45,7 @@
     </b-form>
 
     <div>
-      <b-link id="link" to="/login" target="_self">Already signed up? Click here to log in</b-link>
+      <b-link id="link" to="/login" target="_self">Already registered? Click here to log in!</b-link>
     </div>
   </b-container>
 </template>
@@ -141,13 +141,13 @@ export default {
 </script>
 
 <style>
+/* Multiple stylings here are used for both the sign up and login page, why the style is not scoped. */
 #input-email, #input-password, #input-username{
   color: var(--text);
   background-color: var(--primary);
   border-color: var(--primary);
 }
 
-/* This styling is used for both buttons on the sign up and login page */
 #register, #login{
   color: var(--text);
   background-color: var(--secondary);

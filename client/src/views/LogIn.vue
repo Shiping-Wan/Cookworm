@@ -34,7 +34,7 @@
     </b-form>
 
     <div>
-      <b-link id="link" to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
+      <b-link id="link" to="/signup" target="_self">Don't have an account? Click here to sign up!</b-link>
     </div>
   </b-container>
 </template>
