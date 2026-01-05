@@ -100,6 +100,7 @@ export default {
   },
 
   methods: {
+    // Helper functions
     capitalize(str) {
       if (!str) {
         return ''
@@ -164,6 +165,7 @@ export default {
       return result
     },
 
+    // Compute the top 3 voted flavors/textures with percentage
     computeTop(votes, list, key) {
       const total = this.getTotalVotes(votes)
 
@@ -183,49 +185,56 @@ export default {
     },
 
     async submitVote() {
-      let endpoint
-      if (this.contentType === 'Text') {
-        endpoint = `/texts/${this.contentId}/vote`
-      } else {
-        endpoint = `/recipes/${this.contentId}/vote`
-      }
+      try {
+        let endpoint
+        if (this.contentType === 'Text') {
+          endpoint = `/texts/${this.contentId}/vote`
+        } else {
+          endpoint = `/recipes/${this.contentId}/vote`
+        }
 
-      await Api.post(endpoint, {
-        flavorId: this.selectedFlavor,
-        textureId: this.selectedTexture
-      })
+        await Api.post(endpoint, {
+          flavorId: this.selectedFlavor,
+          textureId: this.selectedTexture
+        })
+      } catch (err) {
+        alert(err.response.data.error)
+      }
     }
   },
 
   async mounted() {
-    const [flavorRes, textureRes] = await Promise.all([
-      Api.get('/flavors'),
-      Api.get('/textures')
-    ])
+    try {
+      const [flavorRes, textureRes] = await Promise.all([
+        Api.get('/flavors'),
+        Api.get('/textures')
+      ])
 
-    this.flavors = flavorRes.data.flavors
-    this.textures = textureRes.data.textures
+      this.flavors = flavorRes.data.flavors
+      this.textures = textureRes.data.textures
 
-    // Load initial vote stats
-    let contentEndpoint
-    if (this.contentType === 'Text') {
-      contentEndpoint = `/texts/${this.contentId}`
-    } else {
-      contentEndpoint = `/recipes/${this.contentId}`
+      // Load initial vote stats
+      if (this.contentType === 'Text') {
+        const response = await Api.get(`/texts/${this.contentId}`)
+        this.voteStats = response.data.text.voteStats
+      } else {
+        const response = await Api.get(`/recipes/${this.contentId}`)
+        this.voteStats = response.data.recipe.voteStats
+      }
+
+      this.socket = io('http://localhost:3000', { withCredentials: true })
+
+      this.socket.emit(
+        'join-content',
+        `${this.contentType}:${this.contentId}`
+      )
+
+      this.socket.on('vote:update', stats => {
+        this.voteStats = stats
+      })
+    } catch (err) {
+      alert(err.response.data.error)
     }
-
-    const contentRes = await Api.get(contentEndpoint)
-    this.voteStats = contentRes.data.voteStats
-    this.socket = io('http://localhost:3000', { withCredentials: true })
-
-    this.socket.emit(
-      'join-content',
-      `${this.contentType}:${this.contentId}`
-    )
-
-    this.socket.on('vote:update', stats => {
-      this.voteStats = stats
-    })
   },
 
   beforeUnmount() {
