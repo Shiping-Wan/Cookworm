@@ -7,7 +7,28 @@ const Recipe = require("../models/recipe");
 
 const { requireAuth } = require("../middleware/requireAuth");
 
-// Shared vote handler
+function normalizeVoteStats(voteStats) {
+    let obj;
+
+    // If voteStats is a Mongoose document, it will have a build-in toObject() method.
+    if (voteStats && typeof voteStats.toObject === "function") {
+        // Convert Mongoose object into a plain JavaScript object
+        obj = voteStats.toObject();
+    } else {
+        // If it is already a plain JavaScript object, use it directly
+        obj = voteStats;
+    }
+
+    return {
+        totalVotes: obj.totalVotes || 0,
+        // Convert Mongoose Map of flavors into an object OR null if non-existent
+        flavors: Object.fromEntries(obj.flavors || []),
+        // Convert Mongoose Map of textures into an object OR null if non-existent
+        textures: Object.fromEntries(obj.textures || [])
+    };
+}
+
+
 async function handleVote(req, res, next, contentType) {
     try {
         const userId = req.user._id;
@@ -47,22 +68,7 @@ async function handleVote(req, res, next, contentType) {
         const inc = {};
         const dec = {};
 
-        // If there is an existing vote, which means this user has voted before.
-        // We first undo the old vote (dec), and then apply the new vote.
-        if (existingVote) {
-            if (existingVote.flavor) {
-                // Subtract one vote from a specific flavor
-                dec[`voteStats.flavors.${existingVote.flavor}`] = -1;
-            }
-            if (existingVote.texture) {
-                // Subtract one vote from a specific texture
-                dec[`voteStats.textures.${existingVote.texture}`] = -1;
-            }
-
-            existingVote.flavor = flavor;
-            existingVote.texture = texture;
-            await existingVote.save();
-        } else { // No previous vote exists
+        if (!existingVote) { // No previous vote exists
             await Vote.create({
                 user: userId,
                 contentType: contentType,
@@ -72,17 +78,34 @@ async function handleVote(req, res, next, contentType) {
             });
             // Increment the total votes because it is a new vote.
             inc["voteStats.totalVotes"] = 1;
-        }
 
-        // Apply the changes to both re-vote situation and new vote situation.
-        if (flavor) {
-            inc[`voteStats.flavors.${flavor}`] =
-                (inc[`voteStats.flavors.${flavor}`] || 0) + 1;
-        }
+            if (flavor) {
+                inc[`voteStats.flavors.${flavor}`] = 1;
+            }
+            if (texture) {
+                inc[`voteStats.textures.${texture}`] = 1;
+            }
+        } else { // If there is an existing vote, which means this user has voted before.
+            // If the user sent in a flavor AND (they never voted for a flavor before OR they voted for a different flavor before)
+            if (flavor && (!existingVote.flavor || existingVote.flavor.toString() !== flavor)) {
+                if (existingVote.flavor) {
+                    // Subtract one vote from a specific flavor
+                    dec[`voteStats.flavors.${existingVote.flavor}`] = -1;
+                }
+                inc[`voteStats.flavors.${flavor}`] = 1;
+                existingVote.flavor = flavor;
+            }
+            // If the user sent in a texture AND (they never voted for a texture before OR they voted for a different texture before)
+            if (texture && (!existingVote.texture || existingVote.texture.toString() !== texture)) {
+                if (existingVote.texture) {
+                    // Subtract one vote from a specific texture
+                    dec[`voteStats.textures.${existingVote.texture}`] = -1;
+                }
+                inc[`voteStats.textures.${texture}`] = 1;
+                existingVote.texture = texture;
+            }
 
-        if (texture) {
-            inc[`voteStats.textures.${texture}`] =
-                (inc[`voteStats.textures.${texture}`] || 0) + 1;
+            await existingVote.save();
         }
 
         // Build the MongoDB update instruction using $inc operator
@@ -101,6 +124,8 @@ async function handleVote(req, res, next, contentType) {
             return res.status(404).json({ error: "Content not found" });
         }
 
+        const voteStats = normalizeVoteStats(updated.voteStats);
+
         const io = req.app.get("io");
         // Real-time update to frontend using WebSocket
         if (io) {
@@ -110,7 +135,10 @@ async function handleVote(req, res, next, contentType) {
             );
         }
 
-        return res.status(200).json(updated.voteStats);
+        return res.status(200).json({
+            message: "Vote updated",
+            voteStats
+        });
     } catch (err) {
         next(err);
     }
