@@ -1,34 +1,15 @@
 <template>
-  <!-- Page screen if user is logged in -->
-  <div v-if="email.length">
+  <div>
     <ProfileNavBar></ProfileNavBar>
     <h1 class="display-5 fw-bold">My Profile</h1>
     <p class="fs-4">Weclome {{ username }}!</p>
-  </div>
-
-  <!-- Page screen if user is not logged in -->
-  <div v-else-if="message.length">
-    <h1 class="display-5 fw-bold">401 Unauthorized</h1>
-    <p class="fs-4">Please log in before you can access your profile page</p>
-
-    <div>
-      <b-link to="/login" target="_self" class="fs-2">Click here to log in</b-link>
-    </div>
-    <div>
-      <b-link to="/signup" target="_self">Don't have an account? Click here to sign up</b-link>
-    </div>
-  </div>
-
-  <!-- Page screen placeholder until it is determined if user is logged in -->
-  <div v-else>
-    <h1 class="display-5 fw-bold">My profile</h1>
-    <p class="fs-4">Loading</p>
   </div>
 </template>
 
 <script>
 import { Api } from '@/Api.js'
 import ProfileNavBar from '@/components/ProfileNavBar.vue';
+import router from '@/router';
 
 export default {
   name: 'profile',
@@ -50,6 +31,10 @@ export default {
         this.password = res.data.password
       } catch (error) {
         this.message = error.response.data.error
+      }
+
+      if (this.message.length > 0 || this.email.length === 0) {
+        router.push('/login')
       }
     }
   },
