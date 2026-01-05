@@ -16,6 +16,7 @@ const texturesController = require("./controllers/textures");
 const recommendationsController = require("./controllers/recommendations");
 const searchController = require("./controllers/search");
 const favoritesController = require("./controllers/favorites");
+const votesController = require("./controllers/votes");
 
 // Variables
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
@@ -76,6 +77,7 @@ app.use(likesController);
 app.use(recommendationsController);
 app.use(searchController);
 app.use(favoritesController);
+app.use(votesController);
 
 // Catch all non-error handler for api (i.e., 404 Not Found)
 app.use("/api/*", function (req, res) {
@@ -107,7 +109,27 @@ app.use(function(err, req, res, next) {
     res.json(err_res);
 });
 
-app.listen(port, function(err) {
+const http = require("http");
+const { Server } = require("socket.io");
+
+const server = http.createServer(app);
+
+const io = new Server(server, {
+    cors: {
+        origin: "http://localhost:4173",
+        credentials: true
+    }
+});
+
+app.set("io", io);
+
+io.on("connection", socket => {
+    socket.on("join-content", contentId => {
+        socket.join(contentId);
+    });
+});
+
+server.listen(port, function(err) {
     if (err) throw err;
     console.log(`Express server listening on port ${port}, in ${env} mode`);
     console.log(`Backend: http://localhost:${port}/api/`);
