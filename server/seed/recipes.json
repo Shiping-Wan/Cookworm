@@ -1,5 +1,14 @@
 [
   {
+    "recipeTitle": "Cheese sauce",
+    "ingredients": ["750ml - Milk", "6 Tbsp - Flour", "50g - Butter", "150g - shredded semi hard cheese like cheddar or emental", "1 pinch - salt", "1 pinch - pepper", "1 Tsp - nutmeg"],
+    "instructions": "Step 1: Combine the flour, milk and butter in a put, heat it under medium heat while constantly stirring.\nStep 2: Once all ingredients have combined and the sauce starts bubbling it should start thickening up. Add the salt, pepper and nutmeg.\nStep 3: Cook for another 3 minutes before turning off the heat and adding your shredded cheese into the sauce, quickly stirring the cheese into it to let the residual heat melt it all.",
+    "difficulty": "easy",
+    "duration": 15,
+    "flavorProfiles": ["salty", "savory"],
+    "textures": ["creamy"]
+  },
+  {
     "recipeTitle": "Salted Caramel Cheesecake Bites",
     "ingredients": ["cream cheese", "graham cracker crumbs", "butter", "sugar", "sea salt", "heavy cream"],
     "instructions": "Step 1: Mix graham crumbs, butter, and a pinch of salt. Press into molds.\nStep 2: Beat cream cheese, sugar, and cream until smooth.\nStep 3: Layer cream mixture over crust. Chill. Top with thick caramel and sea salt flakes.",
@@ -422,14 +431,5 @@
     "difficulty": "easy",
     "flavorProfiles": ["sweet"],
     "textures": ["crunchy"]
-  },
-  {
-    "recipeTitle": "Olive Oil Cake with Feta",
-    "ingredients": ["olive oil (fatty)", "flour", "lemon zest (sour)", "feta cheese (salty, bitter)"],
-    "instructions": "Step 1: Cream oil and sugar. Mix in flour and zest.\nStep 2: Fold in crumbled feta.\nStep 3: Bake until golden. The oil and cheese contribute to the dense, fatty, chewy texture.",
-    "duration": 45,
-    "difficulty": "medium",
-    "flavorProfiles": ["sour", "salty", "bitter"],
-    "textures": ["fatty", "chewy"]
   }
 ]
