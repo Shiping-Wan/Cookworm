@@ -60,6 +60,10 @@ import { io } from 'socket.io-client'
 export default {
   name: 'VoteContainer',
 
+  // Props is a component that declares which external values the component accepts
+  // For each property in the declaration, the key is the name of that prop,
+  // and the value could contain the expected type and/or other constraints.
+  // https://vuejs.org/guide/components/props
   props: {
     contentType: {
       type: String,
