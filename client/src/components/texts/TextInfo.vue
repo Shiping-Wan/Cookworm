@@ -1,11 +1,11 @@
 <template>
   <!--Information panel-->
   <b-container class="my-2 " v-show="show">
-    <b-row class="mx-auto my-2 border rounded">
+    <b-row id="recommendations" class="mx-auto my-2 border rounded">
         <text-recommendations></text-recommendations>
     </b-row>
 
-    <b-row class="mx-auto my-2 border rounded">
+    <b-row id="information-box" class="mx-auto my-2 border rounded">
       <b-col>
         <b-row>
           <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
@@ -18,7 +18,8 @@
         </b-row>
       </b-col>
     </b-row>
-    <b-row class="mx-auto my-2 border rounded">
+
+    <b-row id="tags" class="mx-auto my-2 border rounded">
       <b-col class="mx-auto my-2">Flavors:
         <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor.charAt(0).toUpperCase() + flavor.flavor.slice(1) }}</div>
       </b-col>
@@ -74,6 +75,12 @@ export default {
 
 </script>
 
-<style scoped>
+<style>
+/* The styles used here apply to the same IDs in the recipe info component too */
 
+#recommendations, #information-box, #tags{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary) !important;
+}
 </style>

@@ -2,11 +2,11 @@
   <div>
     <!--Information panel-->
     <b-container class="recipe-auxiliary-data my-2" v-show="show">
-      <b-row class="mx-auto my-2 border rounded">
+      <b-row id="recommendations" class="mx-auto my-2 border rounded">
         <recipe-recommendations></recipe-recommendations>
       </b-row>
 
-      <b-row class="mx-auto my-2 border rounded">
+      <b-row id="information-box" class="mx-auto my-2 border rounded">
         <b-row v-show="durationExists">
           <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
         </b-row>
@@ -18,7 +18,7 @@
         </b-row>
       </b-row>
 
-      <b-row class="mx-auto my-2 border rounded">
+      <b-row id="tags" class="mx-auto my-2 border rounded">
         <b-col class="mx-auto my-2">Flavors:
           <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor.charAt(0).toUpperCase() + flavor.flavor.slice(1) }}</div>
         </b-col>
@@ -81,7 +81,3 @@ export default {
   }
 }
 </script>
-
-<style scoped>
-
-</style>

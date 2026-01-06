@@ -1,7 +1,7 @@
 <template>
   <b-container>
     <b-row>
-      <b-col v-show="showInfo" id="test" lg="4" class="mx-auto my-2">
+      <b-col v-show="showInfo" lg="4" class="mx-auto my-2">
         <text-info></text-info>
 
         <save-to-favorites
@@ -84,8 +84,3 @@ export default {
   }
 }
 </script>
-
-<style>
-#test{
-}
-</style>

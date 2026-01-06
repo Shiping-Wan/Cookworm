@@ -45,11 +45,25 @@ export default {
 /*The deep selector here makes sure that the child component gets the css styling applied, without it for some reason didn't work when styling is scoped.
 Check this for more info: https://vuejs.org/api/sfc-css-features.html#child-component-root-elements*/
 #recommendation :deep(#recommendationLink) {
-  color: #2c3e50;
+  color: var(--text);
   text-decoration: none;
 }
+
+#recommendation :deep(#recommendationLink):hover {
+  color: var(--text-reversed) !important;
+}
+
+#recommendation{
+  background-color: var(--primary);
+  border-color: var(--primary) !important;
+  transition: 0.5s;
+}
+
 #recommendation:hover{
-  background-color:#adb5bd;
+  color: var(--text-reversed) !important;
+  background-color: var(--accent);
+  border-color: var(--accent) !important;
+  transform: scale(1.05);
   cursor: pointer;
 }
 </style>

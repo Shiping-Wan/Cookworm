@@ -12,8 +12,8 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-show="allowVote" v-model="selectedFlavor" class="mt-2">
-        <b-form-radio v-for="flavor in flavors" :key="flavor._id" :value="flavor._id">
+      <b-form-radio-group id="radio-group" v-show="allowVote" v-model="selectedFlavor" class="mt-2">
+        <b-form-radio id="radio-button" v-for="flavor in flavors" :key="flavor._id" :value="flavor._id">
           {{ capitalize(flavor.flavor) }}
         </b-form-radio>
       </b-form-radio-group>
@@ -31,8 +31,8 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-show="allowVote" v-model="selectedTexture" class="mt-2">
-        <b-form-radio v-for="texture in textures" :key="texture._id" :value="texture._id">
+      <b-form-radio-group id="radio-group" v-show="allowVote" v-model="selectedTexture" class="mt-2">
+        <b-form-radio id="radio-button" v-for="texture in textures" :key="texture._id" :value="texture._id">
           {{ capitalize(texture.texture) }}
         </b-form-radio>
       </b-form-radio-group>
@@ -41,9 +41,8 @@
     <b-row class="mx-auto my-2 border-top pt-2">
       <!-- Submit -->
       <b-button
-        size="sm"
+        id="vote"
         class="mt-2"
-        variant="primary"
         @click="submitVote"
         v-show="allowVote"
         v-if="!previouslyVoted"
@@ -53,9 +52,8 @@
       </b-button>
 
       <b-button
-        size="sm"
+        id="vote"
         class="mt-2"
-        variant="primary"
         @click="submitVote"
         v-show="allowVote"
         v-else
@@ -274,3 +272,34 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+#vote{
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transition: 0.5s;
+}
+
+#vote:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+#radio-group :deep(#radio-button) {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  transition: 0.3s
+}
+
+#radio-group :deep(#radio-button):checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+#radio-group :deep(#radio-button):hover {
+  cursor: pointer;
+}
+</style>

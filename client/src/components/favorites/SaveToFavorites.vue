@@ -1,12 +1,12 @@
 <template>
   <b-container>
     <b-row class="mx-auto my-2 border-top pt-2">
-      <b-button @click="open">Save this to your favorites!</b-button>
+      <b-button id="save" @click="open">Save this to your favorites!</b-button>
     </b-row>
 
     <!-- A pop-up for adding an new item to a list -->
     <b-modal v-model="show" title="Save to Favorites">
-      <b-form-select v-model="selectedList">
+      <b-form-select id="selector" v-model="selectedList">
         <option disabled value="">Select a list</option>
         <option
           v-for="list in lists"
@@ -18,7 +18,7 @@
       </b-form-select>
 
       <template #footer>
-        <b-button @click="save">Save</b-button>
+        <b-button id="save" @click="save">Save</b-button>
       </template>
     </b-modal>
   </b-container>
@@ -79,3 +79,24 @@ export default {
   }
 }
 </script>
+
+<style>
+#save{
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transition: 0.5s;
+}
+
+#save:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+#selector{
+  color: var(--text);
+  background-color: var(--primary);
+}
+</style>
