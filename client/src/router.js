@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from './views/Home.vue'
 import Profile from './views/myprofile/Profile.vue'
-import Settings from './views/myprofile/Settings.vue'
+import Content from './views/myprofile/Content.vue'
 import Favorites from './views/myprofile/Favorites.vue'
 import Search from './views/Search.vue'
 import SignUp from './views/SignUp.vue'
@@ -13,9 +13,9 @@ import Split from './views/Split.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
-  { path: '/profile', name: 'profile', component: Profile },
-  { path: '/settings', name: 'settings', component: Settings },
-  { path: '/favorites', name: 'favorites', component: Favorites },
+  { path: '/profile', name: 'profile', component: Profile, meta: {showProfileNavBar: true} },
+  { path: '/content', name: 'content', component: Content, meta: {showProfileNavBar: true} },
+  { path: '/favorites', name: 'favorites', component: Favorites, meta: {showProfileNavBar: true} },
   { path: '/search', name: 'search', component: Search },
   { path: '/signup', name: 'signup', component: SignUp },
   { path: '/login', name: 'login', component: LogIn },

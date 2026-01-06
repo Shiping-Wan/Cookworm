@@ -1,25 +1,67 @@
 <template>
   <div>
-    <ProfileNavBar></ProfileNavBar>
     <h1 class="display-5 fw-bold">My Profile</h1>
-    <p class="fs-4">Welcome {{ username }}!</p>
+    <p class="fs-4">Welcome {{ old_username }}!</p>
+
+    <p class="fs-4">To edit user account: Please enter either the username or password (or both) you desire to change</p>
+
+    <div>
+      <b-form @submit.prevent="editUser">
+        <!-- Username input -->
+        <b-form-group
+          id="usernameInput"
+          class="mx-5 my-3"
+          label="Please input your desired username"
+          label-for="input-username"
+          valid-feedback="Thank you, you have successfully updated your account!"
+          :invalid-feedback="invalidFeedbackUsername"
+          :state="stateUsername"
+        >
+          <b-form-input id="input-username" v-model="username" placeholder="username" :state="stateUsername"></b-form-input>
+        </b-form-group>
+
+        <!-- Password input -->
+        <b-form-group
+          id="passwordInput"
+          class="mx-5 my-3"
+          label="Please input your password"
+          label-for="input-password"
+          valid-feedback="Thank you, you have successfully updated your account!"
+          :invalid-feedback="invalidFeedbackPassword"
+          :state="statePassword"
+        >
+          <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="statePassword"></b-form-input>
+        </b-form-group>
+
+        <!-- To click when finished inputting credentials -->
+        <b-button type="submit" variant="info" class="mx-1 my-2">
+          Enter
+        </b-button>
+      </b-form>
+    </div>
+    
   </div>
 </template>
 
 <script>
 import { Api } from '@/Api.js'
-import ProfileNavBar from '@/components/ProfileNavBar.vue';
-import router from '@/router';
+import router from '@/router'
 
 export default {
   name: 'profile',
-  components: { ProfileNavBar },
   data() {
     return {
-      email: '',
+      userID: '',
       username: '',
+      old_username: '',
       password: '',
-      message: '' // The error message when user is not logged in
+      message: '', // The error message
+      auth_message: '', // To check if user is logged in
+      patch_message: '', // The error message if patch fails
+
+      // The check if the user has been successfully added
+      verifiedUsername: null,
+      verifiedPassword: null
     }
   },
   methods: {
@@ -27,20 +69,81 @@ export default {
     async checkUser() {
       try {
         const res = await Api.get('/users/auth')
-        this.message = res.data.message
-        this.email = res.data.email
-        this.username = res.data.username
-        this.password = res.data.password
+        this.auth_message = res.data.message
+        this.userID = res.data.userID
+
+        try {
+          const response = await Api.get('/user/' + this.userID)
+          this.old_username = response.data.username
+        } catch (error) {
+          this.message = error.response.data.error
+        }
       } catch (error) {
-        this.message = error.response.data.error
+        this.auth_message = error.response.data.error
       }
 
-      if (this.message !== "User is logged in!") {
+      if (this.auth_message !== "User is logged in!") {
         router.push('/login')
       }
-      this.message = ''
+      this.auth_message = ''
+    },
+
+    // To create a new user with the input
+    async editUser() {
+      try {
+        await Api.patch('/users/' + this.userID, {
+          username: this.username || this.old_username,
+          password: this.password
+        })
+
+        this.patch_message = ''
+        this.username = ''
+        this.old_username = ''
+        this.password = ''
+        this.verifiedUsername = true
+        this.verifiedPassword = true
+      } catch (error) {
+        this.patch_message = error.response.data.error
+      }
     }
   },
+  // Checks if input is correct
+  computed: {
+    stateUsername() {
+      if (this.patch_message === 'Username cannot be longer than 20 characters!') {
+        this.verifiedUsername = false
+      } else if (this.verifiedUsername !== true) {
+        this.verifiedUsername = null
+      }
+
+      return this.verifiedUsername
+    },
+    statePassword() {
+      if (this.patch_message === 'Password must be at least 8 characters long!') {
+        this.verifiedPassword = false
+      } else if (this.verifiedPassword !== true) {
+        this.verifiedPassword = null
+      }
+
+      return this.verifiedPassword
+    },
+
+    invalidFeedbackUsername() {
+      if (this.verifiedUsername === false && this.patch_message) {
+        return this.patch_message
+      }
+
+      return null
+    },
+    invalidFeedbackPassword() {
+      if (this.verifiedPassword === false && this.patch_message) {
+        return this.patch_message
+      }
+
+      return null
+    }
+  },
+
   beforeMount() {
     this.checkUser()
   }

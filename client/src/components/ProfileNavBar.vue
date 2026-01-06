@@ -1,10 +1,10 @@
 <template>
   <div id="sidebar" class="vh-100">
     <b-nav vertical>
-      <b-button to="/profile">My profile</b-button>
-      <b-button to="/settings">Settings</b-button>
-      <b-button to="/favorites">Favorites</b-button>
-      <b-button variant="danger" @click="logOut">Log out</b-button>
+      <b-button class="mx-3 mt-4 mb-2" to="/profile" target="_self">My profile</b-button>
+      <b-button class="mx-3 my-2" to="/content" target="_self">My content</b-button>
+      <b-button class="mx-3 my-2" to="/favorites" target="_self">Favorites</b-button>
+      <b-button class="mx-3 my-2" variant="danger" @click="logOut">Log out</b-button>
     </b-nav>
   </div>
 </template>

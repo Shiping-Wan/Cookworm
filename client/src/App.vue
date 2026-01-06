@@ -1,12 +1,22 @@
 <template>
   <div id="app">
-    <nav-bar></nav-bar>
+    <NavBar></NavBar>
+    <!-- Ensures this NavBar only shows for the profile section -->
+    <ProfileNavBar v-if="$route.meta.showProfileNavBar"></ProfileNavBar>
     <router-view/>
   </div>
 </template>
 
 <script>
 import NavBar from './components/NavBar.vue'
+import ProfileNavBar from './components/ProfileNavBar.vue';
+
+export default {
+  component: {
+    NavBar,
+    ProfileNavBar
+  }
+}
 </script>
 
 <style>
