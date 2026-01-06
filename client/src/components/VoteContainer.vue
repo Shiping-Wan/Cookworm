@@ -1,7 +1,7 @@
 <template>
-  <b-row class="mx-auto my-2 border-top pt-2">
-    <!-- Flavor -->
-    <b-col>
+  <b-container>
+    <b-row class="mx-auto my-2 border-top pt-2">
+      <!-- Flavor -->
       <h6>Community Flavor Votes</h6>
 
       <div v-if="topFlavors.length === 0" class="text-muted">
@@ -17,10 +17,10 @@
           {{ capitalize(flavor.flavor) }}
         </b-form-radio>
       </b-form-radio-group>
-    </b-col>
+    </b-row>
 
-    <!-- Texture -->
-    <b-col>
+    <b-row class="mx-auto my-2 border-top pt-2">
+      <!-- Texture -->
       <h6>Community Texture Votes</h6>
 
       <div v-if="topTextures.length === 0" class="text-muted">
@@ -36,10 +36,10 @@
           {{ capitalize(texture.texture) }}
         </b-form-radio>
       </b-form-radio-group>
-    </b-col>
+    </b-row>
 
-    <!-- Submit -->
-    <b-col cols="12">
+    <b-row class="mx-auto my-2 border-top pt-2">
+      <!-- Submit -->
       <b-button
         size="sm"
         class="mt-2"
@@ -63,8 +63,8 @@
       >
         Change Vote
       </b-button>
-    </b-col>
-  </b-row>
+    </b-row>
+  </b-container>
 </template>
 
 <script>

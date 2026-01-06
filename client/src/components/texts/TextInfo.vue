@@ -2,9 +2,10 @@
   <!--Information panel-->
   <b-container class="my-2 " v-show="show">
     <b-row class="mx-auto my-2 border rounded">
-      <b-col cols="6" class="mx-auto my-2 table-responsive">
         <text-recommendations></text-recommendations>
-      </b-col>
+    </b-row>
+
+    <b-row class="mx-auto my-2 border rounded">
       <b-col>
         <b-row>
           <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>

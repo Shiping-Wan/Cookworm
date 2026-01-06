@@ -1,6 +1,8 @@
 <template>
-  <div>
-    <b-button size="sm" @click="open">Save</b-button>
+  <b-container>
+    <b-row class="mx-auto my-2 border-top pt-2">
+      <b-button @click="open">Save this to your favorites!</b-button>
+    </b-row>
 
     <!-- A pop-up for adding an new item to a list -->
     <b-modal v-model="show" title="Save to Favorites">
@@ -16,10 +18,10 @@
       </b-form-select>
 
       <template #footer>
-        <b-button size="sm" @click="save">Save</b-button>
+        <b-button @click="save">Save</b-button>
       </template>
     </b-modal>
-  </div>
+  </b-container>
 </template>
 
 <script>

@@ -1,19 +1,26 @@
 <template>
   <div>
-    <text-info></text-info>
-    <save-to-favorites
-      v-if="textId !== null"
-      content-type="text"
-      :content-id="textId"
-      @saved="onSaved"
-    />
-    <text-content></text-content>
+    <b-container>
+      <b-row>
+          <b-col id="test" lg="4" class="mx-auto my-2">
+            <text-info></text-info>
 
-    <vote-container
-      :content-id="textId"
-      content-type="texts"
-      :allow-vote="loggedIn"
-    />
+            <save-to-favorites
+              v-if="textId !== null"
+              content-type="text"
+              :content-id="textId"
+              @saved="onSaved"
+            />
+
+            <vote-container
+              :content-id="textId"
+              content-type="texts"
+              :allow-vote="loggedIn"
+            />
+          </b-col>
+          <b-col lg="8" class="mx-auto my-2"><text-content></text-content></b-col>
+      </b-row>
+    </b-container>
 
   </div>
 </template>
@@ -67,3 +74,8 @@ export default {
   }
 }
 </script>
+
+<style>
+#test{
+}
+</style>
