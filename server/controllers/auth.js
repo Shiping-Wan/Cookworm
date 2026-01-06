@@ -8,6 +8,19 @@ const SALT_ROUNDS = 10;
 const MAX_LENGTH = 20;
 const MIN_LENGTH = 8;
 
+// Endpoint for authentication check
+router.get("/api/v1/users/auth", async function(req, res, next) {
+    try {
+        const userID = req.session.currentUser;
+        return res.status(200).json({
+            message : "User is logged in!",
+            userID : userID,
+        });
+    } catch (err) {
+        next(err);
+    }
+});
+
 // Endpoint for getting all users
 router.get("/api/v1/users", async function (req, res, next) {
     try {
