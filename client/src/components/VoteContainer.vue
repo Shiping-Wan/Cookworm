@@ -12,7 +12,7 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-model="selectedFlavor" class="mt-2">
+      <b-form-radio-group v-show="allowVote" v-model="selectedFlavor" class="mt-2">
         <b-form-radio v-for="flavor in flavors" :key="flavor._id" :value="flavor._id">
           {{ capitalize(flavor.flavor) }}
         </b-form-radio>
@@ -31,7 +31,7 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-model="selectedTexture" class="mt-2">
+      <b-form-radio-group v-show="allowVote" v-model="selectedTexture" class="mt-2">
         <b-form-radio v-for="texture in textures" :key="texture._id" :value="texture._id">
           {{ capitalize(texture.texture) }}
         </b-form-radio>
@@ -45,6 +45,7 @@
         class="mt-2"
         variant="primary"
         @click="submitVote"
+        v-show="allowVote"
         :disabled="!selectedFlavor && !selectedTexture"
       >
         Submit Vote
@@ -72,6 +73,10 @@ export default {
     contentId: {
       type: Number,
       required: true
+    },
+    allowVote: {
+      type: Boolean,
+      default: false
     }
   },
 

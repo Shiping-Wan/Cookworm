@@ -285,4 +285,17 @@ router.delete("/api/v1/users/:_id", async function(req, res, next) {
     }
 });
 
+// Endpoint for checking if the user is logged in
+router.get("/api/v1/auth", async function(req, res, next) {
+    try {
+        if (req.session.currentUser) {
+            return res.status(200).json({loggedIn : true});
+        } else {
+            return res.status(200).json({loggedIn : false});
+        }
+    } catch (err) {
+        next(err);
+    }
+});
+
 module.exports = router;

@@ -12,6 +12,7 @@
     <vote-container
       :content-id="recipeId"
       content-type="recipes"
+      :allow-vote=loggedIn
     />
   </div>
 </template>
@@ -21,14 +22,31 @@ import RecipeInfo from '@/components/recipes/RecipeInfo.vue'
 import RecipeContent from '@/components/recipes/RecipeContent.vue'
 import SaveToFavorites from '@/components/favorites/SaveToFavorites.vue'
 import VoteContainer from '@/components/VoteContainer.vue'
+import { Api } from '@/Api.js'
 
 export default {
   name: 'recipe_page',
   components: { VoteContainer, RecipeInfo, RecipeContent, SaveToFavorites },
 
+  data() {
+    return {
+      loggedIn: true
+    }
+  },
+
   methods: {
     onSaved() {
       alert('Saved to favorites!')
+    },
+
+    async checkUser() {
+      await Api.get('/auth')
+        .then(async response => {
+          this.loggedIn = response.data.loggedIn
+        })
+        .catch(error => {
+          console.error(error.response)
+        })
     }
   },
 
@@ -41,6 +59,10 @@ export default {
       }
       return null
     }
+  },
+
+  beforeMount() {
+    this.checkUser()
   }
 }
 </script>

@@ -12,6 +12,7 @@
     <vote-container
       :content-id="textId"
       content-type="texts"
+      :allow-vote="loggedIn"
     />
 
   </div>
@@ -22,14 +23,31 @@ import TextInfo from '@/components/texts/TextInfo.vue'
 import TextContent from '@/components/texts/TextContent.vue'
 import SaveToFavorites from '@/components/favorites/SaveToFavorites.vue'
 import VoteContainer from '@/components/VoteContainer.vue'
+import { Api } from '@/Api.js'
 
 export default {
   name: 'text_page',
   components: { VoteContainer, TextInfo, TextContent, SaveToFavorites },
 
+  data() {
+    return {
+      loggedIn: true
+    }
+  },
+
   methods: {
     onSaved() {
       alert('Saved to favorites!')
+    },
+
+    async checkUser() {
+      await Api.get('/auth')
+        .then(async response => {
+          this.loggedIn = response.data.loggedIn
+        })
+        .catch(error => {
+          console.error(error.response)
+        })
     }
   },
 
@@ -42,6 +60,10 @@ export default {
       }
       return null
     }
+  },
+
+  beforeMount() {
+    this.checkUser()
   }
 }
 </script>
