@@ -11,6 +11,7 @@
 
 <script>
 import FavoriteLists from '@/components/favorites/FavoriteLists.vue'
+import router from '@/router'
 
 export default {
   name: 'favorites',

@@ -55,8 +55,8 @@ export default {
       username: '',
       old_username: '',
       password: '',
-      message: '', // The error message
       auth_message: '', // To check if user is logged in
+      message: '', // Error message if getting the username fails
       patch_message: '', // The error message if patch fails
 
       // The check if the user has been successfully added
@@ -88,7 +88,7 @@ export default {
       this.auth_message = ''
     },
 
-    // To create a new user with the input
+    // To change the user's username and/or password
     async editUser() {
       try {
         await Api.patch('/users/' + this.userID, {
@@ -97,14 +97,15 @@ export default {
         })
 
         this.patch_message = ''
-        this.username = ''
-        this.old_username = ''
-        this.password = ''
         this.verifiedUsername = true
         this.verifiedPassword = true
       } catch (error) {
         this.patch_message = error.response.data.error
       }
+
+      this.username = ''
+      this.old_username = ''
+      this.password = ''
     }
   },
   // Checks if input is correct
