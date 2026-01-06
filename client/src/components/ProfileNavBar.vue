@@ -1,5 +1,5 @@
 <template>
-  <b-navbar id="sidebar" class="flex-column align-items-start bg-dark">
+  <b-navbar id="sidebar" class="flex-column align-items-start">
     <b-navbar-nav class="flex-column w-100">
       <b-button class="mx-3 mt-4 mb-2" to="/profile" target="_self">My profile</b-button>
       <b-button class="mx-3 my-2" to="/content" target="_self">My content</b-button>
@@ -26,25 +26,23 @@ export default {
         const res = await Api.post('/users/logout')
         this.message = res.data.message
       } catch (error) {
-        this.message = error.response.data.error || "Unknown error"
+        this.message = error.response.data.error
       }
 
       if (this.message === "Logged out successfully!") {
+        // Returns the now logged out user to the homepage
         router.push('/')
       }
-
       alert(this.message)
       this.message = ''
     }
-  },
+  }
 }
 </script>
 
 <style>
-
 #sidebar{
   width: 20%;
-  background-color: mediumturquoise;
+  background-color: cadetblue;
 }
-
 </style>

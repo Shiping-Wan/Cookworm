@@ -3,7 +3,7 @@
     <h1 class="display-5 fw-bold">My Profile</h1>
     <p class="fs-4">Welcome {{ old_username }}!</p>
 
-    <p class="fs-4">To edit user account: Please enter either the username or password (or both) you desire to change</p>
+    <p class="fs-4">To edit user account: Please enter your new username or password (or both)</p>
 
     <div>
       <b-form @submit.prevent="editUser">
@@ -11,7 +11,7 @@
         <b-form-group
           id="usernameInput"
           class="mx-5 my-3"
-          label="Please input your desired username"
+          label="New username"
           label-for="input-username"
           valid-feedback="Thank you, you have successfully updated your account!"
           :invalid-feedback="invalidFeedbackUsername"
@@ -24,7 +24,7 @@
         <b-form-group
           id="passwordInput"
           class="mx-5 my-3"
-          label="Please input your password"
+          label="New password"
           label-for="input-password"
           valid-feedback="Thank you, you have successfully updated your account!"
           :invalid-feedback="invalidFeedbackPassword"
