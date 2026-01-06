@@ -12,7 +12,7 @@
       </b-form-group>
 
       <b-form-group label="Release Date">
-        <b-form-input v-model="form.releaseDate" type="date"/>
+        <b-form-input v-model="form.releaseDate" type="date" :max="maxDate"/>
       </b-form-group>
 
       <!-- Flavor selection -->
@@ -78,6 +78,9 @@ export default {
       // Available texture options
       textures: [],
 
+      // maxDate = today's date
+      maxDate: new Date().toISOString().split('T')[0],
+
       // Main text form
       form: {
         textTitle: '',
@@ -115,7 +118,7 @@ export default {
       this.form = {
         textTitle: text.textTitle,
         textBody: text.textBody,
-        releaseDate: text.releaseDate,
+        releaseDate: text.releaseDate.substring(0, 10),
         flavorProfiles: text.flavorProfiles.map(flavor => flavor._id),
         textures: text.textures.map(texture => texture._id)
       }
