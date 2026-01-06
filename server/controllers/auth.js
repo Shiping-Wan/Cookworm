@@ -311,10 +311,11 @@ router.delete("/api/v1/users/:_id", async function(req, res, next) {
 
         await User.deleteOne({ _id : userID }).exec();
         // Deletes the user's current session
-        req.session.destroy( function(err) {
-            if (err) {
-                return res.status(500).json({error : "Session could not be destroyed!"});
+        req.session.destroy(error => {
+            if(error) {
+                return res.status(500).json({message: "Logout failed!"});
             }
+            return res.status(200).json({message: "Logged out successfully!"});
         });
 
         return res.status(200).json({message : "User deleted!"});

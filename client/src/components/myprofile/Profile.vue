@@ -3,43 +3,48 @@
     <h1 class="display-5 fw-bold">My Profile</h1>
     <p class="fs-4">Welcome {{ old_username }}!</p>
 
-    <p class="fs-4">To edit user account: Please enter your new username or password (or both)</p>
+    <div>
+      <p class="fs-4">To edit user account: Please enter your new username or password (or both)</p>
+
+      <div>
+        <b-form @submit.prevent="editUser">
+          <!-- Username input -->
+          <b-form-group
+            id="usernameInput"
+            class="mx-5 my-3"
+            label="New username"
+            label-for="input-username"
+            valid-feedback="Thank you, you have successfully updated your account!"
+            :invalid-feedback="invalidFeedbackUsername"
+            :state="stateUsername"
+          >
+            <b-form-input id="input-username" v-model="username" placeholder="username" :state="stateUsername"></b-form-input>
+          </b-form-group>
+
+          <!-- Password input -->
+          <b-form-group
+            id="passwordInput"
+            class="mx-5 my-3"
+            label="New password"
+            label-for="input-password"
+            valid-feedback="Thank you, you have successfully updated your account!"
+            :invalid-feedback="invalidFeedbackPassword"
+            :state="statePassword"
+          >
+            <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="statePassword"></b-form-input>
+          </b-form-group>
+
+          <!-- To click when finished inputting credentials -->
+          <b-button type="submit" variant="info" class="mx-1 my-2">
+            Enter
+          </b-button>
+        </b-form>
+      </div>  
+    </div>
 
     <div>
-      <b-form @submit.prevent="editUser">
-        <!-- Username input -->
-        <b-form-group
-          id="usernameInput"
-          class="mx-5 my-3"
-          label="New username"
-          label-for="input-username"
-          valid-feedback="Thank you, you have successfully updated your account!"
-          :invalid-feedback="invalidFeedbackUsername"
-          :state="stateUsername"
-        >
-          <b-form-input id="input-username" v-model="username" placeholder="username" :state="stateUsername"></b-form-input>
-        </b-form-group>
-
-        <!-- Password input -->
-        <b-form-group
-          id="passwordInput"
-          class="mx-5 my-3"
-          label="New password"
-          label-for="input-password"
-          valid-feedback="Thank you, you have successfully updated your account!"
-          :invalid-feedback="invalidFeedbackPassword"
-          :state="statePassword"
-        >
-          <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="statePassword"></b-form-input>
-        </b-form-group>
-
-        <!-- To click when finished inputting credentials -->
-        <b-button type="submit" variant="info" class="mx-1 my-2">
-          Enter
-        </b-button>
-      </b-form>
+      <b-button class="mx-3 my-2" @click="deleteAccount">Delete account</b-button>
     </div>
-    
   </div>
 </template>
 
@@ -56,6 +61,7 @@ export default {
       old_username: '',
       password: '',
       auth_message: '', // To check if user is logged in
+      delete_message: '', // Error message if deleting user account fails
       message: '', // Error message if getting the username fails
       patch_message: '', // The error message if patch fails
 
@@ -86,6 +92,22 @@ export default {
         router.push('/login')
       }
       this.auth_message = ''
+    },
+
+    // To delete the user's account
+    async deleteAccount() {
+      try {
+        await Api.delete('/users/' + this.userID)
+      } catch (error) {
+        this.delete_message = error.response.data.error
+      }
+
+      if (this.delete_message.length > 0) {
+        alert(this.delete_message)
+      } else {
+        alert("Successfully deleted user account!")
+        router.push('/')
+      }
     },
 
     // To change the user's username and/or password

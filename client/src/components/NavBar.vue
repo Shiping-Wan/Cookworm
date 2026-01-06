@@ -8,7 +8,7 @@
 
       <b-navbar-nav>
         <!-- For future: Remove profile button to be replaced by SignUp & LogIn buttons after logging in -->
-        <b-button to="/profile" target="_self" variant="warning" class="mx-1">My profile</b-button>
+        <b-button to="/profileNavBar" target="_self" variant="warning" class="mx-1">My profile</b-button>
         <b-button to="/search" target="_self" variant="danger" class="mx-1">Search</b-button>
       </b-navbar-nav>
 
