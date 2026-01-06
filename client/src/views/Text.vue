@@ -1,28 +1,25 @@
 <template>
-  <div>
-    <b-container>
-      <b-row>
-          <b-col id="test" lg="4" class="mx-auto my-2">
-            <text-info></text-info>
+  <b-container>
+    <b-row>
+      <b-col v-show="showInfo" id="test" lg="4" class="mx-auto my-2">
+        <text-info></text-info>
 
-            <save-to-favorites
-              v-if="textId !== null"
-              content-type="text"
-              :content-id="textId"
-              @saved="onSaved"
-            />
+        <save-to-favorites
+          v-if="textId !== null"
+          content-type="text"
+          :content-id="textId"
+          @saved="onSaved"
+        />
 
-            <vote-container
-              :content-id="textId"
-              content-type="texts"
-              :allow-vote="loggedIn"
-            />
-          </b-col>
-          <b-col lg="8" class="mx-auto my-2"><text-content></text-content></b-col>
-      </b-row>
-    </b-container>
-
-  </div>
+        <vote-container
+          :content-id="textId"
+          content-type="texts"
+          :allow-vote="loggedIn"
+        />
+      </b-col>
+      <b-col lg="8" class="mx-auto my-2"><text-content></text-content></b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
@@ -38,7 +35,8 @@ export default {
 
   data() {
     return {
-      loggedIn: true
+      loggedIn: true,
+      showInfo: true
     }
   },
 
@@ -55,6 +53,17 @@ export default {
         .catch(error => {
           console.error(error.response)
         })
+    },
+
+    async getText() {
+      // The this.$route lets you access the URL of the page, so we can get the ID written in the url bar.
+      const textId = this.$route.params.textId
+      await Api.get('/texts/' + textId)
+        .catch(error => {
+          // This get is only used to hide the auxualry information in case the text does not exist
+          console.error(error.response)
+          this.showInfo = false
+        })
     }
   },
 
@@ -70,6 +79,7 @@ export default {
   },
 
   beforeMount() {
+    this.getText()
     this.checkUser()
   }
 }

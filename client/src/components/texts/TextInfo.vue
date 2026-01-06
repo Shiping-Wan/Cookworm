@@ -75,7 +75,5 @@ export default {
 </script>
 
 <style scoped>
-.table-responsive {
-  max-height: 6rem;
-}
+
 </style>

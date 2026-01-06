@@ -3,21 +3,21 @@
     <!--Information panel-->
     <b-container class="recipe-auxiliary-data my-2" v-show="show">
       <b-row class="mx-auto my-2 border rounded">
-        <b-col cols="6" class="mx-auto my-2 table-responsive">
-          <recipe-recommendations></recipe-recommendations>
-        </b-col>
-        <b-col>
-          <b-row v-show="durationExists">
-            <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
-          </b-row>
-          <b-row v-show="difficultyExists">
-            <b-col class="mx-auto my-2">Difficulty: {{ difficulty }}</b-col>
-          </b-row>
-          <b-row>
-            <b-col class="mx-auto my-2">Author: {{ author }}</b-col>
-          </b-row>
-        </b-col>
+        <recipe-recommendations></recipe-recommendations>
       </b-row>
+
+      <b-row class="mx-auto my-2 border rounded">
+        <b-row v-show="durationExists">
+          <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
+        </b-row>
+        <b-row v-show="difficultyExists">
+          <b-col class="mx-auto my-2">Difficulty: {{ difficulty }}</b-col>
+        </b-row>
+        <b-row>
+          <b-col class="mx-auto my-2">Author: {{ author }}</b-col>
+        </b-row>
+      </b-row>
+
       <b-row class="mx-auto my-2 border rounded">
         <b-col class="mx-auto my-2">Flavors:
           <div v-for="flavor in this.flavors" :key="flavor._id">{{ flavor.flavor.charAt(0).toUpperCase() + flavor.flavor.slice(1) }}</div>
@@ -83,7 +83,5 @@ export default {
 </script>
 
 <style scoped>
-.table-responsive {
-  max-height: 6rem;
-}
+
 </style>

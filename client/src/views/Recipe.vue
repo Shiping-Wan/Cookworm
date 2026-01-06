@@ -1,20 +1,25 @@
 <template>
-  <div>
-    <recipe-info></recipe-info>
-    <save-to-favorites
-      v-if="recipeId !== null"
-      content-type="recipe"
-      :content-id="recipeId"
-      @saved="onSaved"
-    />
-    <recipe-content></recipe-content>
+  <b-container>
+    <b-row>
+      <b-col v-show="showInfo" id="test" lg="4" class="mx-auto my-2">
+        <recipe-info></recipe-info>
 
-    <vote-container
-      :content-id="recipeId"
-      content-type="recipes"
-      :allow-vote=loggedIn
-    />
-  </div>
+        <save-to-favorites
+          v-if="recipeId !== null"
+          content-type="recipe"
+          :content-id="recipeId"
+          @saved="onSaved"
+        />
+
+        <vote-container
+          :content-id="recipeId"
+          content-type="recipes"
+          :allow-vote=loggedIn
+        />
+      </b-col>
+      <b-col lg="8" class="mx-auto my-2"><recipe-content></recipe-content></b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
@@ -30,7 +35,8 @@ export default {
 
   data() {
     return {
-      loggedIn: true
+      loggedIn: true,
+      showInfo: true
     }
   },
 
@@ -47,6 +53,17 @@ export default {
         .catch(error => {
           console.error(error.response)
         })
+    },
+
+    async getRecipe() {
+      // The this.$route lets you access the URL of the page, so we can get the ID written in the url bar.
+      const recipeId = this.$route.params.recipeId
+      await Api.get('/recipes/' + recipeId)
+        .catch(error => {
+          // This get is only used to hide the auxualry information in case the recipe does not exist
+          console.error(error.response)
+          this.showInfo = false
+        })
     }
   },
 
@@ -62,6 +79,7 @@ export default {
   },
 
   beforeMount() {
+    this.getRecipe()
     this.checkUser()
   }
 }
