@@ -46,9 +46,22 @@
         variant="primary"
         @click="submitVote"
         v-show="allowVote"
+        v-if="!previouslyVoted"
         :disabled="!selectedFlavor && !selectedTexture"
       >
         Submit Vote
+      </b-button>
+
+      <b-button
+        size="sm"
+        class="mt-2"
+        variant="primary"
+        @click="submitVote"
+        v-show="allowVote"
+        v-else
+        :disabled="!selectedFlavor && !selectedTexture"
+      >
+        Change Vote
       </b-button>
     </b-col>
   </b-row>
@@ -91,7 +104,8 @@ export default {
       },
       selectedFlavor: null,
       selectedTexture: null,
-      socket: null
+      socket: null,
+      previouslyVoted: false
     }
   },
 
@@ -197,6 +211,8 @@ export default {
           flavorId: this.selectedFlavor,
           textureId: this.selectedTexture
         })
+
+        this.previouslyVoted = true
       } catch (err) {
         alert(err.response?.data?.error || 'Failed to submit vote')
       }
@@ -228,6 +244,12 @@ export default {
         const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-votes`)
         this.selectedFlavor = voteRes.data.flavor
         this.selectedTexture = voteRes.data.texture
+
+        if (this.selectedFlavor !== null && this.selectedTexture !== null) {
+          this.previouslyVoted = true
+        } else {
+          this.previouslyVoted = false
+        }
       }
 
       this.socket = io('http://localhost:3000', { withCredentials: true })
