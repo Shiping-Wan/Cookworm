@@ -11,6 +11,10 @@
         <b-form-textarea rows="8" v-model="form.textBody" required />
       </b-form-group>
 
+      <b-form-group label="Release Date">
+        <b-form-input v-model="form.releaseDate" type="date"/>
+      </b-form-group>
+
       <!-- Flavor selection -->
       <b-form-group label="Flavors">
         <b-form-checkbox-group v-model="form.flavorProfiles">
@@ -78,6 +82,7 @@ export default {
       form: {
         textTitle: '',
         textBody: '',
+        releaseDate: null,
         flavorProfiles: [], // Selected flavor IDs
         textures: [] // Selected texture IDs
       }
@@ -110,6 +115,7 @@ export default {
       this.form = {
         textTitle: text.textTitle,
         textBody: text.textBody,
+        releaseDate: text.releaseDate,
         flavorProfiles: text.flavorProfiles.map(flavor => flavor._id),
         textures: text.textures.map(texture => texture._id)
       }
