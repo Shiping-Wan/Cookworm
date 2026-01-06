@@ -6,7 +6,7 @@ const User = require("../models/user");
 
 const {
     requireAuth
-} = require("../middleware/validateFavorites");
+} = require("../middleware/requireAuth");
 
 const SALT_ROUNDS = 10;
 const MAX_LENGTH = 20;
@@ -151,7 +151,7 @@ router.get("/api/v1/users/auth", requireAuth, async function(req, res, next) {
 
         return res.status(200).json({
             message : "User is logged in!",
-            userID : user._id
+            role : user.admin
         });
     } catch (err) {
         next(err);

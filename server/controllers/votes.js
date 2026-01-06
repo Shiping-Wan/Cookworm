@@ -175,6 +175,18 @@ router.get("/api/v1/:contentType/:contentId/my-votes", requireAuth,
             next(err);
         }
     }
-)
+);
+
+router.delete(
+    "/api/v1/votes",
+    requireAuth,
+    async function(req, res, next) {
+        try{
+            await Vote.deleteMany({}).exec();
+            return res.status(200).json({message: "All users deleted!"});
+    } catch (err) {
+        next(err);
+    }
+});
 
 module.exports = router;

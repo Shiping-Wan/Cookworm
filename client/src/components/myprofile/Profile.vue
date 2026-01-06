@@ -1,8 +1,6 @@
 <template>
   <div>
     <h1 class="display-5 fw-bold">My Profile</h1>
-    <p class="fs-4">Welcome {{ old_username }}!</p>
-
     <p class="fs-4">To edit user account: Please enter your new username or password (or both)</p>
 
     <div>
@@ -39,6 +37,8 @@
         </b-button>
       </b-form>
     </div>
+
+    <b-button variant="danger" @click="deleteVotes">Delete all votes</b-button>
   </div>
 </template>
 
@@ -51,12 +51,12 @@ export default {
   data() {
     return {
       userID: '',
+      is_admin: false,
       username: '',
-      old_username: '',
       password: '',
       auth_message: '', // To check if user is logged in
-      message: '', // Error message if getting the username fails
       patch_message: '', // The error message if patch fails
+      delete_message: '', // To check if the deletion of all votes succeeds
 
       // The check if the user has been successfully added
       verifiedUsername: null,
@@ -70,13 +70,7 @@ export default {
         const res = await Api.get('/users/auth')
         this.auth_message = res.data.message
         this.userID = res.data.userID
-
-        try {
-          const response = await Api.get('/user/' + this.userID)
-          this.old_username = response.data.username
-        } catch (error) {
-          this.message = error.response.data.error
-        }
+        this.is_admin = res.data.role
       } catch (error) {
         this.auth_message = error.response.data.error
       }
@@ -87,11 +81,24 @@ export default {
       this.auth_message = ''
     },
 
+    // To delete all votes
+    async deleteVotes() {
+      try {
+        await Api.delete('/votes')
+      } catch (error) {
+        this.delete_message = error.response.data.error
+      }
+
+      if (this.delete_message) {
+        alert(this.delete_message)
+      }
+    },
+
     // To change the user's username and/or password
     async editUser() {
       try {
         await Api.patch('/users/' + this.userID, {
-          username: this.username || this.old_username,
+          username: this.username,
           password: this.password
         })
 
