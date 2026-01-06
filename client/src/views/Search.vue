@@ -1,45 +1,47 @@
 <template>
-  <b-container fluid>
-    <h1 class="display-5 fw-bold text-center">Search Results</h1>
-    <p class="fs-4 text-center">Search results for: {{ searchPrompt || '' }}</p>
+  <b-container id="search-page">
+    <h1 id="title" class="display-5 fw-bold text-center">Search Results</h1>
+    <p id="subtitle" v-show="searchPrompt.length != 0" class="fs-4 text-center">Showing results for: {{ searchPrompt || '' }}</p>
+    <p id="subtitle" v-show="searchPrompt.length === 0" class="fs-4 text-center">Search with the search bar or filter results by clicking the button!</p>
 
-    <b-nav-form class="w-50 mx-auto mb-4" @submit.prevent="handleSubmit">
+    <b-nav-form class="w-75 mx-auto mb-4" @submit.prevent="handleSubmit">
       <b-form-input
         v-model="input"
         size="lg"
+        class="mx-2"
+        id="searchbar"
         placeholder="Search here" />
-      <b-button size="lg" class="ml-2" type="submit">Enter</b-button>
+      <b-button id="search-button" size="lg" class="ml-2 my-0" type="submit">Enter</b-button>
     </b-nav-form>
 
     <b-row>
-      <b-col cols="3">
-        <FiltersSidebar @filtersChanged="handleFiltersChanged" />
-      </b-col>
+      <FiltersSidebar @filtersChanged="handleFiltersChanged" />
 
-      <b-col cols="9">
-        <b-card id="content-card"
-            v-for="content in results"
-            :key="content.type + '-' + content._id"
-            class="mb-3 result-card"
-            @click="goToContent(content)"
-        >
-          <h5>{{ content.title }}</h5>
-          <p class="text-muted mb-0">{{ content.preview }}...</p>
-        </b-card>
+      <b-card id="content-card"
+          v-for="content in results"
+          :key="content.type + '-' + content._id"
+          class="mb-3 result-card"
+          @click="goToContent(content)"
+      >
+        <i v-show="content.type === 'text'" class="bi bi-book-fill"></i>
+        <i v-show="content.type === 'recipe'" class="bi bi-fork-knife"></i>
+        <h5>{{ content.title }}</h5>
+        <p class="mb-0">{{ content.preview }}...</p>
+      </b-card>
 
-        <p v-if="!results.length" class="text-center text-muted">
-          No results found.
-        </p>
+      <p v-if="!results.length" class="text-center">
+        No results found!
+      </p>
 
-        <b-pagination
-          v-if="totalPages > 1"
-          v-model="currentPage"
-          :total-rows="totalCount"
-          :per-page="limit"
-          align="center"
-          class="mt-4"
-        />
-      </b-col>
+      <b-pagination
+        v-if="totalPages > 1"
+        v-model="currentPage"
+        :total-rows="totalCount"
+        :per-page="limit"
+        align="center"
+        class="mt-4"
+        id="pagination"
+      />
     </b-row>
   </b-container>
 </template>
@@ -150,8 +152,39 @@ export default {
 </script>
 
 <style scoped>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #search-page{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
+#content-card {
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary) !important;
+  transition: 0.5s;
+}
+
 #content-card:hover {
-  background-color: #b4b4b4;
+  color: var(--text-reversed) !important;
+  background-color: var(--accent);
+  border-color: var(--accent) !important;
+  transform: scale(1.05);
   cursor: pointer;
+}
+
+#pagination :deep(.page-link) {
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--accent);
+  transition: 0.3s;
+}
+
+#pagination :deep(.active > .page-link) {
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 </style>
