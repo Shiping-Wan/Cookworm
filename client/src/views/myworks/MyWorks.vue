@@ -1,0 +1,126 @@
+<template>
+  <b-container class="mt-4">
+    <h2>My Works</h2>
+
+    <b-button to="/my-works/texts/new" variant="success" class="mb-3">
+      + New Text
+    </b-button>
+    <b-button to="/my-works/recipes/new" variant="success" class="mb-3 ml-2">
+      + New Recipe
+    </b-button>
+
+    <h4>Texts</h4>
+
+    <p v-if="texts.length === 0" class="text-muted">
+      You have not posted any texts yet.
+    </p>
+
+    <b-list-group v-else>
+      <b-list-group-item
+        v-for="text in texts"
+        :key="text._textId"
+        class="d-flex justify-content-between align-items-center"
+      >
+        {{ text.textTitle }}
+
+        <div>
+          <b-button size="sm" :to="`/my-works/texts/${text._textId}/edit`">
+            Edit
+          </b-button>
+          <b-button
+            size="sm"
+            variant="danger"
+            class="ml-2"
+            @click="deleteText(text._textId)"
+          >
+            Delete
+          </b-button>
+        </div>
+      </b-list-group-item>
+    </b-list-group>
+
+    <h4 class="mt-4">Recipes</h4>
+
+    <p v-if="recipes.length === 0" class="text-muted">
+      You have not posted any recipes yet.
+    </p>
+
+    <b-list-group v-else>
+      <b-list-group-item
+        v-for="recipe in recipes"
+        :key="recipe._recipeId"
+        class="d-flex justify-content-between"
+      >
+        {{ recipe.recipeTitle }}
+
+        <div>
+          <b-button size="sm" :to="`/my-works/recipes/${recipe._recipeId}/edit`">
+            Edit
+          </b-button>
+          <b-button
+            size="sm"
+            variant="danger"
+            class="ml-2"
+            @click="deleteRecipe(recipe._recipeId)"
+          >
+            Delete
+          </b-button>
+        </div>
+      </b-list-group-item>
+    </b-list-group>
+  </b-container>
+</template>
+
+<script>
+import { Api } from '@/Api'
+
+export default {
+  data() {
+    return {
+      texts: [],
+      recipes: [],
+      userID: ''
+    }
+  },
+
+  methods: {
+    async deleteText(id) {
+      if (!confirm('Are you sure you want to delete this text?')) {
+        return
+      }
+      await Api.delete(`/texts/${id}`)
+      this.texts = this.texts.filter(text => text._textId !== id)
+    },
+
+    async deleteRecipe(id) {
+      if (!confirm('Are you sure you want to delete this recipe?')) {
+        return
+      }
+      await Api.delete(`/recipes/${id}`)
+      this.recipes = this.recipes.filter(recipe => recipe._recipeId !== id)
+    }
+  },
+
+  async mounted() {
+    try {
+      const authRes = await Api.get('/users/auth')
+      this.userID = authRes.data.userID.toString()
+
+      const textRes = await Api.get('/texts')
+      const recipeRes = await Api.get('/recipes')
+
+      this.texts = textRes.data.texts.filter(
+        text => text.author?.toString() === this.userID
+      )
+
+      this.recipes = recipeRes.data.recipes.filter(
+        recipe => recipe.author?.toString() === this.userID
+      )
+    } catch (err) {
+      if (err.response?.status === 401) {
+        this.$router.push('/login')
+      }
+    }
+  }
+}
+</script>
