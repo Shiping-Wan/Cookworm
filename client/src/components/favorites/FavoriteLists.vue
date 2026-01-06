@@ -79,6 +79,7 @@
     <b-button
       class="my-3"
       variant="danger"
+      v-show="is_admin"
       @click="deleteFavorites"
     >
       Delete all favorites
