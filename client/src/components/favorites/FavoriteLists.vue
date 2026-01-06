@@ -109,10 +109,10 @@ export default {
     // To check if the user is logged in
     async checkUser() {
       try {
-        const res = await FavoriteService.getAuth()
-        this.isAdmin = res.data.role
-      } catch (error) {
-        console.error(error.response.data.error)
+        const response = await FavoriteService.getAuth()
+        this.isAdmin = response.data.role
+      } catch (err) {
+        console.error(err.response.data.error)
       }
     },
 
@@ -208,16 +208,12 @@ export default {
       if (!confirmed) {
         return
       }
-      
+
       try {
         await FavoriteService.deleteFavorites()
         await this.loadLists()
-      } catch (error) {
-        this.deleteMessage = error.response.data.error
-      }
-
-      if (this.deleteMessage) {
-        alert(this.deleteMessage)
+      } catch (err) {
+        alert(err.response.data.error)
       }
     }
   },

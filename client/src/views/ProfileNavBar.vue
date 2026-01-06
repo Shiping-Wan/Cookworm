@@ -7,7 +7,7 @@
       variant="secondary"
     >
       <BTab title="My works" active>
-        <Works></Works>
+        <MyWorks></MyWorks>
       </BTab>
       <BTab title="Favorites" active>
         <Favorites></Favorites>
@@ -22,9 +22,7 @@
 
 <script>
 import { Api } from '@/Api.js'
-import router from '@/router'
-import { BCard } from 'bootstrap-vue-next'
-import Works from '@/components/myprofile/Works.vue'
+import MyWorks from '@/components/myprofile/MyWorks.vue'
 import Favorites from '@/components/myprofile/Favorites.vue'
 import Profile from '@/components/myprofile/Profile.vue'
 
@@ -37,7 +35,7 @@ export default {
     }
   },
   components: {
-    Works,
+    MyWorks,
     Favorites,
     Profile
   },
@@ -47,25 +45,25 @@ export default {
       try {
         const res = await Api.get('/auth')
         this.isLoggedIn = res.data.loggedIn
-      } catch (error) {
-        console.error(error.response.data.error)
+      } catch (err) {
+        console.error(err.response.data.error)
       }
 
       if (this.isLoggedIn === false) {
-        router.push('/login')
+        this.$router.push('/login')
       }
     },
     async logOut() {
       try {
         const res = await Api.post('/users/logout')
         this.message = res.data.message
-      } catch (error) {
-        this.message = error.response.data.error
+      } catch (err) {
+        this.message = err.response.data.error
       }
 
-      if (this.message === "Logged out successfully!") {
-        // Returns the now logged out user to the homepage
-        router.push('/')
+      if (this.message === 'Logged out successfully!') {
+        // Returns the now logged-out user to the homepage
+        this.$router.push('/')
       }
       alert(this.message)
       this.message = ''

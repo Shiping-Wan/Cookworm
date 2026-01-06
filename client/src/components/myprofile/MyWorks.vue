@@ -2,10 +2,10 @@
   <b-container class="mt-4">
     <h2>My Works</h2>
 
-    <b-button to="/my-works/texts/new" variant="success" class="mb-3">
+    <b-button to="/profile/my-works/texts/new" variant="success" class="mb-3">
       + New Text
     </b-button>
-    <b-button to="/my-works/recipes/new" variant="success" class="mb-3 ml-2">
+    <b-button to="/profile/my-works/recipes/new" variant="success" class="mb-3 ml-2">
       + New Recipe
     </b-button>
 
@@ -24,7 +24,7 @@
         {{ text.textTitle }}
 
         <div>
-          <b-button size="sm" :to="`/my-works/texts/${text._textId}/edit`">
+          <b-button size="sm" :to="`/profile/my-works/texts/${text._textId}/edit`">
             Edit
           </b-button>
           <b-button
@@ -54,7 +54,7 @@
         {{ recipe.recipeTitle }}
 
         <div>
-          <b-button size="sm" :to="`/my-works/recipes/${recipe._recipeId}/edit`">
+          <b-button size="sm" :to="`/profile/my-works/recipes/${recipe._recipeId}/edit`">
             Edit
           </b-button>
           <b-button
@@ -72,15 +72,15 @@
 </template>
 
 <script>
-import { Api } from '@/Api'
+import { Api } from '@/Api.js'
 
 export default {
-  name: 'works',
   data() {
     return {
       texts: [],
       recipes: [],
-      userID: ''
+      userID: '',
+      isLoggedIn: false
     }
   },
 
@@ -106,6 +106,7 @@ export default {
     try {
       const authRes = await Api.get('/auth')
       this.userID = authRes.data.userID.toString()
+      this.isLoggedIn = authRes.data.loggedIn
 
       const textRes = await Api.get('/texts')
       const recipeRes = await Api.get('/recipes')
@@ -118,7 +119,7 @@ export default {
         recipe => recipe.author?.toString() === this.userID
       )
     } catch (err) {
-      if (err.response?.status === 401) {
+      if (this.isLoggedIn === false) {
         this.$router.push('/login')
       }
     }

@@ -13,7 +13,7 @@
 
       <b-navbar-nav>
         <!-- For future: Remove profile button to be replaced by SignUp & LogIn buttons after logging in -->
-        <b-button id="navbar-button" to="/profileNavBar" class="mx-1">My profile</b-button>
+        <b-button id="navbar-button" to="/profile" class="mx-1">My profile</b-button>
         <b-button id="navbar-button" to="/search" class="mx-1">Search</b-button>
       </b-navbar-nav>
 

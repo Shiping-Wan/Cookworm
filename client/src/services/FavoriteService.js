@@ -34,6 +34,6 @@ export default {
   },
 
   deleteFavorites() {
-    return Api.delete(`/favorites`)
-  },
+    return Api.delete('/favorites')
+  }
 }
