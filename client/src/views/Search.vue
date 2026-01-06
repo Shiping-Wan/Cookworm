@@ -1,7 +1,7 @@
 <template>
-  <b-container fluid>
+  <b-container>
     <h1 class="display-5 fw-bold text-center">Search Results</h1>
-    <p class="fs-4 text-center">Search results for: {{ searchPrompt || '' }}</p>
+    <p v-show="searchPrompt.length != 0" class="fs-4 text-center">Search results for: {{ searchPrompt || '' }}</p>
 
     <b-nav-form class="w-50 mx-auto mb-4" @submit.prevent="handleSubmit">
       <b-form-input
