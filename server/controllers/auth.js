@@ -151,6 +151,7 @@ router.get("/api/v1/users/auth", requireAuth, async function(req, res, next) {
 
         return res.status(200).json({
             message : "User is logged in!",
+            userID: user._id,
             role : user.admin
         });
     } catch (err) {
