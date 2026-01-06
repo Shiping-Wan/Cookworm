@@ -7,6 +7,6 @@
 
 <script>
 export default {
-  name: 'content'
+  name: 'works'
 }
 </script>

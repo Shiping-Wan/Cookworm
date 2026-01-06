@@ -6,8 +6,8 @@
       vertical
       variant="secondary"
     >
-      <BTab title="Content" active>
-        <Content></Content>
+      <BTab title="My works" active>
+        <Works></Works>
       </BTab>
       <BTab title="Favorites" active>
         <Favorites></Favorites>
@@ -24,7 +24,7 @@
 import { Api } from '@/Api.js'
 import router from '@/router'
 import { BCard } from 'bootstrap-vue-next'
-import Content from '@/components/myprofile/Content.vue'
+import Works from '@/components/myprofile/Works.vue'
 import Favorites from '@/components/myprofile/Favorites.vue'
 import Profile from '@/components/myprofile/Profile.vue'
 
@@ -33,11 +33,11 @@ export default {
   data() {
     return {
       message: '',
-      auth_message: ''
+      is_logged_in: false
     }
   },
   components: {
-    Content,
+    Works,
     Favorites,
     Profile
   },
@@ -45,16 +45,15 @@ export default {
     // To check if the user is logged in
     async checkUser() {
       try {
-        const res = await Api.get('/users/auth')
-        this.auth_message = res.data.message
+        const res = await Api.get('/auth')
+        this.is_logged_in = res.data.loggedIn
       } catch (error) {
-        this.auth_message = error.response.data.error
+        console.error(error.response.data.error)
       }
 
-      if (this.auth_message !== "User is logged in!") {
+      if (this.is_logged_in === false) {
         router.push('/login')
       }
-      this.auth_message = ''
     },
     async logOut() {
       try {

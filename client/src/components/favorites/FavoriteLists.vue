@@ -89,14 +89,12 @@
 
 <script>
 import FavoriteService from '@/services/FavoriteService'
-import { Api } from '@/Api.js'
 
 export default {
   name: 'favorite_lists',
   data() {
     return {
       is_admin: false,
-      auth_message: '', // To check if the user is an admin
       delete_message: '', // To check if the deletion of all favorites succeeds
 
       lists: [],
@@ -111,16 +109,11 @@ export default {
     // To check if the user is logged in
     async checkUser() {
       try {
-        const res = await Api.get('/users/auth')
+        const res = await FavoriteService.getAuth()
         this.is_admin = res.data.role
       } catch (error) {
-        this.auth_message = error.response.data.error
+        console.error(error.response.data.error)
       }
-
-      if (this.auth_message) {
-        alert(this.auth_message)
-      }
-      this.auth_message = ''
     },
 
     // Opens the "Create List" modal

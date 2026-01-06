@@ -50,7 +50,6 @@ export default {
       userID: '',
       username: '',
       password: '',
-      auth_message: '', // Error message if getting the user's ID fails
       patch_message: '', // The error message if patch fails
 
       // The check if the user account has been successfully updated
@@ -62,16 +61,11 @@ export default {
     // To get the user's ID
     async checkUser() {
       try {
-        const res = await Api.get('/users/auth')
+        const res = await Api.get('/auth')
         this.userID = res.data.userID
       } catch (error) {
-        this.auth_message = error.response.data.error
+        console.error(error.response.data.error)
       }
-
-      if (this.auth_message) {
-        alert(this.auth_message)
-      }
-      this.auth_message = ''
     },
 
     // To change the user's username and/or password

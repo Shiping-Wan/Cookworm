@@ -142,15 +142,17 @@ router.post("/api/v1/users/login", async function(req, res, next) {
     }
 });
 
-// Endpoint for getting a user by session ID
-// For accessing the (logged in) user account
-router.get("/api/v1/users/auth", requireAuth, async function(req, res, next) {
+// Endpoint for authentication check
+router.get("/api/v1/auth", async function(req, res, next) {
     try {
         const userID = req.session.currentUser;
+        if (!userID) {
+            return res.status(200).json({ loggedIn : false });
+        }
         const user = await User.findOne({ _id : userID }).exec();
 
         return res.status(200).json({
-            message : "User is logged in!",
+            loggedIn : true,
             userID: user._id,
             role : user.admin
         });
