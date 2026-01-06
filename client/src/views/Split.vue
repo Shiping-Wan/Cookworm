@@ -1,14 +1,14 @@
 <template>
   <div>
-    <b-container>
+    <b-container fluid="lg">
       <b-row>
         <!--Recipe column-->
-        <b-col id="split" class="table-responsive">
+        <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showRecipeInfo">
-            <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/texts/' + this.$route.params.textId}">X</b-button>
+            <b-button id="return" class="mx-auto my-2" :to="{ path : '/recipes/' + this.$route.params.recipeId}">Go to the recipe's main page</b-button>
           </b-row>
 
-          <b-row class="mx-auto my-2 border rounded" v-show="showRecipeInfo">
+          <b-row id="infobox" class="mx-auto my-2 rounded" v-show="showRecipeInfo">
             <b-row v-show="durationExists">
               <b-col class="mx-auto my-2">Duration: {{ duration }} minutes</b-col>
             </b-row>
@@ -26,12 +26,12 @@
         </b-col>
 
         <!--Text column-->
-        <b-col id="split" class="table-responsive">
+        <b-col sm id="split" class="table-responsive col-lg-6">
           <b-row v-show="showTextInfo">
-            <b-button class="mx-auto my-2" variant="secondary" :to="{ path : '/recipes/' + this.$route.params.recipeId}">X</b-button>
+            <b-button id="return" class="mx-auto my-2" :to="{ path : '/texts/' + this.$route.params.textId}">Go to the literature's main page</b-button>
           </b-row>
 
-          <b-row class="mx-auto my-2 border rounded" v-show="showTextInfo">
+          <b-row id="infobox" class="mx-auto my-2 rounded" v-show="showTextInfo">
             <b-row>
               <b-col class="mx-auto my-2">Length: {{ length }} words</b-col>
             </b-row>
@@ -122,9 +122,51 @@ export default {
 </script>
 
 <style>
-#split{
-  /*Setting the height of the split screen to be the height of the page minus the navbar height + a little margin,
-  so the scroll bar shows up for both split screens before an outer scrollbar would show up for the whole page.*/
-  max-height: calc(100vh - 76px);
+/* Setting the breakpoint to the predefined width that corresponds to the bootstrap small size*/
+@media only screen and (min-width: 576px) {
+  #split{
+    /*Setting the height of the split screen to be the height of the page minus the navbar height + a little margin,
+    so the scroll bar shows up for both split screens before an outer scrollbar would show up for the whole page.*/
+    max-height: calc(100vh - 76px);
+  }
+}
+
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #split, #return{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
+#infobox{
+  background-color: var(--primary);
+}
+
+#return{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  width: 50%;
+  transition: 0.5s;
+}
+
+#return:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  transform: scale(1.1);
+}
+
+#split::-webkit-scrollbar {
+  width: 10px;
+}
+
+#split::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 5px;
+}
+
+#split::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 </style>

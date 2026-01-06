@@ -11,7 +11,12 @@ const textSchema = new Schema({
     "author" : {type: Schema.Types.ObjectId, immutable: true, required: true, ref: "User"},
     "likedBy" : [{type: Schema.Types.ObjectId, ref: "User"}],
     "flavorProfiles" : [{type: Schema.Types.ObjectId, required: true, ref: "Flavor"}],
-    "textures" : [{type: Schema.Types.ObjectId, required: true, ref: "Texture"}]
+    "textures" : [{type: Schema.Types.ObjectId, required: true, ref: "Texture"}],
+    "voteStats": {
+        "flavors": {type: Map, of: Number, default: {}},
+        "textures": {type: Map, of: Number, default: {}},
+        "totalVotes": {type: Number, default: 0}
+    }
 });
 
 

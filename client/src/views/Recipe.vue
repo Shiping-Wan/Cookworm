@@ -8,6 +8,11 @@
       @saved="onSaved"
     />
     <recipe-content></recipe-content>
+
+    <vote-container
+      :content-id="recipeId"
+      content-type="recipes"
+    />
   </div>
 </template>
 
@@ -15,10 +20,11 @@
 import RecipeInfo from '@/components/recipes/RecipeInfo.vue'
 import RecipeContent from '@/components/recipes/RecipeContent.vue'
 import SaveToFavorites from '@/components/favorites/SaveToFavorites.vue'
+import VoteContainer from '@/components/VoteContainer.vue'
 
 export default {
   name: 'recipe_page',
-  components: { RecipeInfo, RecipeContent, SaveToFavorites },
+  components: { VoteContainer, RecipeInfo, RecipeContent, SaveToFavorites },
 
   methods: {
     onSaved() {

@@ -1,7 +1,7 @@
 <template>
-  <div>
-    <h1 class="display-5 fw-bold">Sign up</h1>
-    <p class="fs-4">Please enter your credentials to sign up</p>
+  <b-container>
+    <h1 id="title" class="display-5 fw-bold">Sign up</h1>
+    <p id="subtitle" class="fs-4">Please enter your credentials to sign up</p>
 
     <b-form @submit.prevent="postUser">
     <!-- Email input -->
@@ -10,8 +10,6 @@
         class="mx-5 my-3"
         label="Please input a valid email"
         label-for="input-email"
-        valid-feedback="Correct!"
-        :invalid-feedback="invalidFeedbackEmail"
         :state="stateEmail"
       >
         <b-form-input id="input-email" v-model="email" placeholder="email" type="email" :state="stateEmail"></b-form-input>
@@ -21,10 +19,8 @@
       <b-form-group
         id="passwordInput"
         class="mx-5 my-3"
-        label="Please input a password that at least 8 characters long"
+        label="Please input a password that is at least 8 characters long"
         label-for="input-password"
-        valid-feedback="Correct"
-        :invalid-feedback="invalidFeedbackPassword"
         :state="statePassword"
       >
         <b-form-input id="input-password" v-model="password" placeholder="password" type="password" :state="statePassword"></b-form-input>
@@ -36,23 +32,22 @@
         class="mx-5 my-3"
         label="Please input your desired username"
         label-for="input-username"
-        valid-feedback="Thank you, you have been successfully signed up!"
-        :invalid-feedback="invalidFeedbackUsername"
         :state="stateUsername"
       >
         <b-form-input id="input-username" v-model="username" placeholder="username" :state="stateUsername"></b-form-input>
       </b-form-group>
 
       <!-- To click when finished inputting credentials -->
-      <b-button type="submit" variant="info" class="mx-1 my-2">
-        Enter
-      </b-button>
+      <b-button id="register" type="submit" variant="info" class="mx-1 my-2">Register</b-button>
+
+      <p v-show="message.length">{{ message }}</p>
+      <p v-show="verifiedEmail && verifiedPassword && verifiedUsername">Thank you, you have been successfully signed up!</p>
     </b-form>
 
     <div>
-      <b-link to="/login" target="_self">Already signed up? Click here to log in</b-link>
+      <b-link id="link" to="/login" target="_self">Already registered? Click here to log in!</b-link>
     </div>
-  </div>
+  </b-container>
 </template>
 
 <script>
@@ -144,3 +139,48 @@ export default {
   }
 }
 </script>
+
+<style>
+/* Multiple stylings here are used for both the sign up and login page, why the style is not scoped. */
+#input-email, #input-password, #input-username{
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+#register, #login{
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  transition: 0.5s;
+}
+
+#register:hover, #login:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+#link {
+  color: var(--text);
+  transition: 0.5s
+}
+
+#link:hover{
+  color: var(--accent);
+  font-size: 110%;
+}
+
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #input-email, #input-password, #input-username, #register, #login, #link{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+
+  #link:hover{
+    font-size: 140%;
+  }
+}
+</style>

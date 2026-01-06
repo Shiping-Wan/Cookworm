@@ -8,6 +8,7 @@ const Recipe = require("../models/recipe");
 const Flavor = require("../models/flavor");
 const Texture = require("../models/texture");
 const Favorite = require("../models/favorite");
+const Vote = require("../models/vote");
 
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
 const SALT_ROUNDS = 10;
@@ -49,6 +50,7 @@ async function clearDatabase() {
         Flavor.deleteMany({}),
         Texture.deleteMany({}),
         Favorite.deleteMany({}),
+        Vote.deleteMany({}),
     ]);
     console.log("Database cleaned up");
 }

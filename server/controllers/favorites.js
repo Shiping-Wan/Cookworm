@@ -5,11 +5,9 @@ const Favorite = require("../models/favorite");
 const Recipe = require("../models/recipe");
 const Text = require("../models/text");
 
-const {
-    requireAuth,
-    findFavoriteList,
-    validateFavoriteItem
-} = require("../middleware/validateFavorites");
+const { requireAuth } = require("../middleware/requireAuth");
+const { findFavoriteList } = require("../middleware/findFavoriteList");
+const { validateFavoriteItem } = require("../middleware/validateFavoriteItem");
 
 // Create a new favorite list - initiate with empty array of items
 router.post(
