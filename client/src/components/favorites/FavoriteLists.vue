@@ -82,7 +82,7 @@
       v-show="isAdmin"
       @click="deleteFavorites"
     >
-      Delete all favorites
+      Delete all users' favorites
     </b-button>
   </div>
 </template>

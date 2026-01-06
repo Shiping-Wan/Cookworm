@@ -50,7 +50,7 @@ export default {
       userID: '',
       username: '',
       password: '',
-      patch_message: '', // The error message if patch fails
+      patchMessage: '', // The error message if patch fails
 
       // The check if the user account has been successfully updated
       verifiedUsername: null,
@@ -76,11 +76,11 @@ export default {
           password: this.password
         })
 
-        this.patch_message = ''
+        this.patchMessage = ''
         this.verifiedUsername = true
         this.verifiedPassword = true
       } catch (error) {
-        this.patch_message = error.response.data.error
+        this.patchMessage = error.response.data.error
       }
 
       this.username = ''
@@ -90,7 +90,7 @@ export default {
   // Checks if input is correct
   computed: {
     stateUsername() {
-      if (this.patch_message === 'Username cannot be longer than 20 characters!') {
+      if (this.patchMessage === 'Username cannot be longer than 20 characters!') {
         this.verifiedUsername = false
       } else if (this.verifiedUsername !== true) {
         this.verifiedUsername = null
@@ -99,7 +99,7 @@ export default {
       return this.verifiedUsername
     },
     statePassword() {
-      if (this.patch_message === 'Password must be at least 8 characters long!') {
+      if (this.patchMessage === 'Password must be at least 8 characters long!') {
         this.verifiedPassword = false
       } else if (this.verifiedPassword !== true) {
         this.verifiedPassword = null
@@ -109,15 +109,15 @@ export default {
     },
 
     invalidFeedbackUsername() {
-      if (this.verifiedUsername === false && this.patch_message) {
-        return this.patch_message
+      if (this.verifiedUsername === false && this.patchMessage) {
+        return this.patchMessage
       }
 
       return null
     },
     invalidFeedbackPassword() {
-      if (this.verifiedPassword === false && this.patch_message) {
-        return this.patch_message
+      if (this.verifiedPassword === false && this.patchMessage) {
+        return this.patchMessage
       }
 
       return null

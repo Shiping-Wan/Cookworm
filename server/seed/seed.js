@@ -83,11 +83,11 @@ async function seedUsers() {
         }
 
         // An admin user
-        const hashed = await bcrypt.hash(`test-user49`, SALT_ROUNDS);
+        const hashed = await bcrypt.hash(`test-admin`, SALT_ROUNDS);
         users.push({
-            email: `user49@test.com`,
+            email: `admin@test.com`,
             password: hashed,
-            username: `user49`,
+            username: `admin`,
             admin: true
         });
 
