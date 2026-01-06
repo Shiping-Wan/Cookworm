@@ -1,5 +1,5 @@
 <template>
-  <b-container>
+  <b-container id="recipe-page">
     <b-row>
       <b-col v-show="showInfo" id="test" lg="4" class="mx-auto my-2">
         <recipe-info></recipe-info>
@@ -84,3 +84,13 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #recipe-page{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+</style>

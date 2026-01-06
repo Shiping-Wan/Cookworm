@@ -1,5 +1,5 @@
 <template>
-  <b-container>
+  <b-container id="text-page">
     <b-row>
       <b-col v-show="showInfo" lg="4" class="mx-auto my-2">
         <text-info></text-info>
@@ -84,3 +84,13 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #text-page{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+</style>
