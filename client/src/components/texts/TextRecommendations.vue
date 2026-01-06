@@ -1,7 +1,7 @@
 <template>
   <div>
     <b-row class="mx-auto">{{ recommendationsMessage }}</b-row>
-    <b-row v-for="recipe in this.recipes" :key="recipe" id="recommendation" class="mx-auto my-1 px-2 py-1 fs-4 border border-2 rounded">
+    <b-row v-for="recipe in this.recipes" :key="recipe" id="recommendation" class="mx-auto my-2 px-2 py-1 fs-4 border border-2 rounded">
       <b-link class="text-start" id="recommendationLink" :to="{path : '/recommendations/' + recipe._recipeId + '-' + this.$route.params.textId}">{{ recipe.recipeTitle }}</b-link>
     </b-row>
   </div>
