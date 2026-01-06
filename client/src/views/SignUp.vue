@@ -148,6 +148,10 @@ export default {
   border-color: var(--primary);
 }
 
+#input-email::placeholder, #input-password::placeholder, #input-username::placeholder{
+  color: var(--text);
+}
+
 #register, #login{
   color: var(--text);
   background-color: var(--secondary);
