@@ -12,7 +12,8 @@ import NavBar from './components/NavBar.vue'
 import ProfileNavBar from './components/ProfileNavBar.vue';
 
 export default {
-  component: {
+  name: 'app',
+  components: {
     NavBar,
     ProfileNavBar
   }
