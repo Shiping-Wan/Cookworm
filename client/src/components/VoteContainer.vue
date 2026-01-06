@@ -223,10 +223,12 @@ export default {
         this.voteStats = response.data.recipe.voteStats
       }
 
-      // Load a user's previous vote history. If there is none, backend will return `null`.
-      const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-votes`)
-      this.selectedFlavor = voteRes.data.flavor
-      this.selectedTexture = voteRes.data.texture
+      if (this.allowVote === true) {
+        // Load a user's previous vote history. If there is none, backend will return `null`.
+        const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-votes`)
+        this.selectedFlavor = voteRes.data.flavor
+        this.selectedTexture = voteRes.data.texture
+      }
 
       this.socket = io('http://localhost:3000', { withCredentials: true })
 
