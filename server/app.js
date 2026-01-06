@@ -6,6 +6,7 @@ const path = require("path");
 const cors = require("cors");
 const history = require("connect-history-api-fallback");
 const session = require("express-session");
+const MongoStore = require("connect-mongo").default;
 
 const textsController = require("./controllers/texts")
 const recipesController = require("./controllers/recipes")
@@ -22,7 +23,7 @@ const votesController = require("./controllers/votes");
 const mongoURI = process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB";
 const port = process.env.PORT || 3000;
 const secret = process.env.SESSION_SECRET;
-const MAX_AGE = 1000 * 60 * 60;  // in milliseconds => 1 hour long
+const MAX_AGE = 1000 * 60 * 60;  // For future to add in cookies: in milliseconds => 1 hour long
 
 // Connect to MongoDB
 mongoose.connect(mongoURI).catch(function(err) {
@@ -36,17 +37,26 @@ mongoose.connect(mongoURI).catch(function(err) {
 // Create Express app
 const app = express();
 
+// Enable cross-origin resource sharing for frontend must be registered before api
+app.use(cors({
+    origin: 'http://localhost:4173',
+    // Accepts cookies send from frontend
+    credentials: true
+}))
+
 // Set up express session
 app.use(session({
-    name : "sessionID",
     secret : secret || "super_secret_key_alternative",
-    resave : false, // Ensures that the session is not saved when it has not been modified
-    saveUninitialized : false, // Prevents creating empty sessions, only create a session upon user logging in
-    cookie: {
-        httpOnly: true,
-        maxAge: MAX_AGE,    // The max duration until expiry is 1 hour long
-        sameSite: 'lax',    // The enforcement level allow cross-site requests
-        secure: false       // Using HTTP instead of HTTPS
+    store : MongoStore.create({
+        mongoUrl : process.env.MONGODB_URI || "mongodb://localhost:27017/CookwormDB",
+        ttl: 14 * 24 * 60 * 60 // = 14 days. Default
+    }),
+    resave : false, // Ensures the session is not saved back to the session store (even when the session was never modified during the request)
+    saveUninitialized : false, // Ensures that an “uninitialized” (= new but not modified (= empty)) session is not saved
+    cookie : {
+        httpOnly : true,
+        secure : false,
+        sameSite : 'lax'
     }
 }));
 
@@ -55,13 +65,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 // HTTP request logger
 app.use(morgan("dev"));
-// Enable cross-origin resource sharing for frontend must be registered before api
-app.use(cors({
-    origin: 'http://localhost:4173',
-    // Accepts cookies send from frontend
-    credentials: true
-}))
-app.options("*", cors());
 
 // Import routes
 app.get("/api", function(req, res) {

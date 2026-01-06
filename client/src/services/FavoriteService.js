@@ -27,5 +27,13 @@ export default {
 
   removeItem(listId, contentType, contentID) {
     return Api.delete(`/favorites/${listId}/items/${contentType}/${contentID}`)
+  },
+
+  getAuth() {
+    return Api.get('/auth')
+  },
+
+  deleteFavorites() {
+    return Api.delete('/favorites')
   }
 }

@@ -75,6 +75,15 @@
         </b-button>
       </b-accordion-item>
     </b-accordion>
+
+    <b-button
+      class="my-3"
+      variant="danger"
+      v-show="isAdmin"
+      @click="deleteFavorites"
+    >
+      Delete all users' favorites
+    </b-button>
   </div>
 </template>
 
@@ -83,9 +92,11 @@ import FavoriteService from '@/services/FavoriteService'
 
 export default {
   name: 'favorite_lists',
-
   data() {
     return {
+      isAdmin: false,
+      deleteMessage: '', // To check if the deletion of all favorites succeeds
+
       lists: [],
       showCreate: false, // Controls the visibility of the "Create List" modal
       newListName: '',
@@ -95,6 +106,16 @@ export default {
   },
 
   methods: {
+    // To check if the user is logged in
+    async checkUser() {
+      try {
+        const response = await FavoriteService.getAuth()
+        this.isAdmin = response.data.role
+      } catch (err) {
+        console.error(err.response.data.error)
+      }
+    },
+
     // Opens the "Create List" modal
     openCreate() {
       this.showCreate = true
@@ -179,10 +200,26 @@ export default {
       } catch (err) {
         alert(err.response.data.error)
       }
+    },
+
+    // To delete all favorites
+    async deleteFavorites() {
+      const confirmed = confirm('Delete all favorites?')
+      if (!confirmed) {
+        return
+      }
+
+      try {
+        await FavoriteService.deleteFavorites()
+        await this.loadLists()
+      } catch (err) {
+        alert(err.response.data.error)
+      }
     }
   },
 
   beforeMount() {
+    this.checkUser()
     this.loadLists()
   }
 }
