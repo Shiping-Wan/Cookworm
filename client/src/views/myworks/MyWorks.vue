@@ -103,7 +103,7 @@ export default {
 
   async mounted() {
     try {
-      const authRes = await Api.get('/users/auth')
+      const authRes = await Api.get('/auth')
       this.userID = authRes.data.userID.toString()
 
       const textRes = await Api.get('/texts')
