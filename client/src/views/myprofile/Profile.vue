@@ -104,7 +104,6 @@ export default {
       }
 
       this.username = ''
-      this.old_username = ''
       this.password = ''
     }
   },

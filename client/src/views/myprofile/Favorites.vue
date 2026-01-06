@@ -11,12 +11,15 @@
 
 <script>
 import FavoriteLists from '@/components/favorites/FavoriteLists.vue'
+import { Api } from '@/Api.js'
 import router from '@/router'
 
 export default {
   name: 'favorites',
-  data: {
-    message: ''
+  data() {
+    return {
+      message: ''
+    }
   },
   components: { FavoriteLists },
   methods: {

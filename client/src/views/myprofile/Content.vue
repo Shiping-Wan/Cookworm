@@ -6,12 +6,15 @@
 </template>
 
 <script>
+import { Api } from '@/Api.js'
 import router from '@/router'
 
 export default {
   name: 'content',
-  data: {
-    message: ''
+  data() {
+    return {
+      message: ''
+    }
   },
   methods: {
     // To check if the user is logged in

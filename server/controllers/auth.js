@@ -6,7 +6,7 @@ const User = require("../models/user");
 
 const {
     requireAuth
-} = require("../middleware/authUser");
+} = require("../middleware/validateFavorites");
 
 const SALT_ROUNDS = 10;
 const MAX_LENGTH = 20;
