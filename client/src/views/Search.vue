@@ -1,5 +1,5 @@
 <template>
-  <b-container>
+  <b-container id="search-page">
     <h1 id="title" class="display-5 fw-bold text-center">Search Results</h1>
     <p id="subtitle" v-show="searchPrompt.length != 0" class="fs-4 text-center">Showing results for: {{ searchPrompt || '' }}</p>
     <p id="subtitle" v-show="searchPrompt.length === 0" class="fs-4 text-center">Search with the search bar or filter results by clicking the button!</p>
@@ -152,6 +152,14 @@ export default {
 </script>
 
 <style scoped>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #search-page{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
 #content-card {
   color: var(--text);
   background-color: var(--primary);
