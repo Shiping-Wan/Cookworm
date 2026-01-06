@@ -9,7 +9,7 @@ import Text from './views/Text.vue'
 import Recipe from './views/Recipe.vue'
 import Split from './views/Split.vue'
 
-import MyWorks from './views/myworks/MyWorks.vue'
+import MyWorks from './components/myprofile/Works.vue'
 import TextEditor from './views/myworks/TextEditor.vue'
 import RecipeEditor from './views/myworks/RecipeEditor.vue'
 
@@ -23,7 +23,6 @@ const routes = [
   { path: '/recipes/:recipeId', name: 'recipe_page', component: Recipe },
   { path: '/recommendations/:recipeId-:textId', name: 'split', component: Split },
 
-  { path: '/my-works', component: MyWorks },
   { path: '/my-works/texts/new', component: TextEditor },
   { path: '/my-works/texts/:id/edit', component: TextEditor },
   { path: '/my-works/recipes/new', component: RecipeEditor },

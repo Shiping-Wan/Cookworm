@@ -79,7 +79,7 @@
     <b-button
       class="my-3"
       variant="danger"
-      v-show="is_admin"
+      v-show="isAdmin"
       @click="deleteFavorites"
     >
       Delete all favorites
@@ -94,8 +94,8 @@ export default {
   name: 'favorite_lists',
   data() {
     return {
-      is_admin: false,
-      delete_message: '', // To check if the deletion of all favorites succeeds
+      isAdmin: false,
+      deleteMessage: '', // To check if the deletion of all favorites succeeds
 
       lists: [],
       showCreate: false, // Controls the visibility of the "Create List" modal
@@ -110,7 +110,7 @@ export default {
     async checkUser() {
       try {
         const res = await FavoriteService.getAuth()
-        this.is_admin = res.data.role
+        this.isAdmin = res.data.role
       } catch (error) {
         console.error(error.response.data.error)
       }
@@ -213,11 +213,11 @@ export default {
         await FavoriteService.deleteFavorites()
         await this.loadLists()
       } catch (error) {
-        this.delete_message = error.response.data.error
+        this.deleteMessage = error.response.data.error
       }
 
-      if (this.delete_message) {
-        alert(this.delete_message)
+      if (this.deleteMessage) {
+        alert(this.deleteMessage)
       }
     }
   },

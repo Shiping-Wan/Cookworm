@@ -33,7 +33,7 @@ export default {
   data() {
     return {
       message: '',
-      is_logged_in: false
+      isLoggedIn: false
     }
   },
   components: {
@@ -46,12 +46,12 @@ export default {
     async checkUser() {
       try {
         const res = await Api.get('/auth')
-        this.is_logged_in = res.data.loggedIn
+        this.isLoggedIn = res.data.loggedIn
       } catch (error) {
         console.error(error.response.data.error)
       }
 
-      if (this.is_logged_in === false) {
+      if (this.isLoggedIn === false) {
         router.push('/login')
       }
     },

@@ -149,12 +149,12 @@ export default {
 
       // Notify user
       alert('Saved successfully!')
-      this.$router.push('/my-works')
+      this.$router.push('/ProfileNavBar')
     },
 
     discardChanges() {
       alert('Changes have been discarded.')
-      this.$router.push('/my-works')
+      this.$router.push('/ProfileNavBar')
     }
   }
 }

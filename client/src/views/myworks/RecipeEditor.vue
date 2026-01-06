@@ -181,7 +181,7 @@ export default {
 
       // Notify user
       alert('Saved successfully!')
-      this.$router.push('/my-works')
+      this.$router.push('/ProfileNavBar')
     },
 
     discardChanges() {
@@ -189,7 +189,7 @@ export default {
       this.ingredientsText = this.form.ingredients.join('\n')
 
       alert('Changes have been discarded.')
-      this.$router.push('/my-works')
+      this.$router.push('/ProfileNavBar')
     }
   }
 }
