@@ -72,7 +72,7 @@ async function seedUsers() {
     try {
         const users = [];
 
-        for (let i = 0; i < 50; i++) {
+        for (let i = 0; i < 49; i++) {
             const hashed = await bcrypt.hash(`test-user${i}`, SALT_ROUNDS);
 
             users.push({
@@ -82,6 +82,16 @@ async function seedUsers() {
             });
         }
 
+        // An admin user
+        const hashed = await bcrypt.hash(`test-admin`, SALT_ROUNDS);
+        users.push({
+            email: `admin@test.com`,
+            password: hashed,
+            username: `admin`,
+            admin: true
+        });
+
+        
         const userCollections = await User.insertMany(users);
         console.log("Users seeded");
         return userCollections;

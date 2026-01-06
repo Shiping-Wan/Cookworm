@@ -175,6 +175,6 @@ router.get("/api/v1/:contentType/:contentId/my-votes", requireAuth,
             next(err);
         }
     }
-)
+);
 
 module.exports = router;

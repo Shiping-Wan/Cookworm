@@ -4,22 +4,14 @@ const bcrypt = require("bcrypt");
 
 const User = require("../models/user");
 
+const {
+    requireAuth
+} = require("../middleware/requireAuth");
+
 const SALT_ROUNDS = 10;
 const MAX_LENGTH = 20;
 const MIN_LENGTH = 8;
 
-// Endpoint for authentication check
-router.get("/api/v1/auth", async function(req, res, next) {
-    try {
-        const userID = req.session.currentUser;
-        if (!userID) {
-            return res.status(401).json({ error: "Please log in first!" });
-        }
-        return res.status(200).json({ userID : userID });
-    } catch (err) {
-        next(err);
-    }
-});
 
 // Endpoint for getting all users
 router.get("/api/v1/users", async function (req, res, next) {
@@ -151,6 +143,39 @@ router.post("/api/v1/users/login", async function(req, res, next) {
     }
 });
 
+// Endpoint for authentication check
+router.get("/api/v1/auth", async function(req, res, next) {
+    try {
+        const userID = req.session.currentUser;
+        if (!userID) {
+            return res.status(200).json({ loggedIn : false });
+        }
+        const user = await User.findOne({ _id : userID }).exec();
+
+        return res.status(200).json({
+            loggedIn : true,
+            userID: user._id,
+            role : user.admin
+        });
+    } catch (err) {
+        next(err);
+    }
+});
+
+// Endpoint for logging out a user
+router.post("/api/v1/users/logout", requireAuth, async function(req, res, next) {
+    try {
+        req.session.destroy(error => {
+            if(error) {
+                return res.status(500).json({message: "Logout failed!"});
+            }
+            return res.status(200).json({message: "Logged out successfully!"});
+        });
+    } catch (err) {
+        next(err);
+    }
+});
+
 // Endpoint for getting a user by ID
 router.get("/api/v1/users/:_id", async function(req, res, next) {
     try {
@@ -161,7 +186,11 @@ router.get("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(404).json({error : "User not found!"});
         }
 
-        return res.status(200).json({message : "User found with the provided ID!"});
+        return res.status(200).json({
+            message : "User found with the provided ID!",
+            email : user.email,
+            username : user.username
+        });
     } catch (err) {
         next(err);
     }
@@ -284,7 +313,7 @@ router.delete("/api/v1/users/:_id", async function(req, res, next) {
             return res.status(403).json({error: "Incorrect user!"});
         }
 
-        await User.deleteOne({userID}).exec();
+        await User.deleteOne({ _id : userID }).exec();
         // Deletes the user's current session
         req.session.destroy( function(err) {
             if (err) {

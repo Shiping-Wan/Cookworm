@@ -11,6 +11,9 @@
     "node": "22.x"
   },
   "dependencies": {
+    "connect-mongo": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
     "express-session": "^1.18.2",
     "newman": "^6.2.1"
   }

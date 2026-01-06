@@ -12,6 +12,9 @@ export default defineConfig({
       resolvers: [BootstrapVueNextResolver()]
     })
   ],
+  server: {
+    cors: '*'
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
