@@ -1,7 +1,7 @@
 <template>
-  <b-row class="mx-auto my-2 border-top pt-2">
-    <!-- Flavor -->
-    <b-col>
+  <b-container>
+    <b-row class="mx-auto my-2 border-top pt-2">
+      <!-- Flavor -->
       <h6>Community Flavor Votes</h6>
 
       <div v-if="topFlavors.length === 0" class="text-muted">
@@ -12,15 +12,15 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-model="selectedFlavor" class="mt-2">
-        <b-form-radio v-for="flavor in flavors" :key="flavor._id" :value="flavor._id">
+      <b-form-radio-group id="radio-group" v-show="allowVote" v-model="selectedFlavor" class="mt-2">
+        <b-form-radio id="radio-button" v-for="flavor in flavors" :key="flavor._id" :value="flavor._id">
           {{ capitalize(flavor.flavor) }}
         </b-form-radio>
       </b-form-radio-group>
-    </b-col>
+    </b-row>
 
-    <!-- Texture -->
-    <b-col>
+    <b-row class="mx-auto my-2 border-top pt-2">
+      <!-- Texture -->
       <h6>Community Texture Votes</h6>
 
       <div v-if="topTextures.length === 0" class="text-muted">
@@ -31,26 +31,38 @@
         {{ item.name }} — {{ item.percent }}%
       </div>
 
-      <b-form-radio-group v-model="selectedTexture" class="mt-2">
-        <b-form-radio v-for="texture in textures" :key="texture._id" :value="texture._id">
+      <b-form-radio-group id="radio-group" v-show="allowVote" v-model="selectedTexture" class="mt-2">
+        <b-form-radio id="radio-button" v-for="texture in textures" :key="texture._id" :value="texture._id">
           {{ capitalize(texture.texture) }}
         </b-form-radio>
       </b-form-radio-group>
-    </b-col>
+    </b-row>
 
-    <!-- Submit -->
-    <b-col cols="12">
+    <b-row class="mx-auto my-2 border-top pt-2">
+      <!-- Submit -->
       <b-button
-        size="sm"
+        id="vote"
         class="mt-2"
-        variant="primary"
         @click="submitVote"
+        v-show="allowVote"
+        v-if="!previouslyVoted"
         :disabled="!selectedFlavor && !selectedTexture"
       >
         Submit Vote
       </b-button>
-    </b-col>
-  </b-row>
+
+      <b-button
+        id="vote"
+        class="mt-2"
+        @click="submitVote"
+        v-show="allowVote"
+        v-else
+        :disabled="!selectedFlavor && !selectedTexture"
+      >
+        Change Vote
+      </b-button>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
@@ -72,6 +84,10 @@ export default {
     contentId: {
       type: Number,
       required: true
+    },
+    allowVote: {
+      type: Boolean,
+      default: false
     }
   },
 
@@ -86,7 +102,8 @@ export default {
       },
       selectedFlavor: null,
       selectedTexture: null,
-      socket: null
+      socket: null,
+      previouslyVoted: false
     }
   },
 
@@ -192,6 +209,8 @@ export default {
           flavorId: this.selectedFlavor,
           textureId: this.selectedTexture
         })
+
+        this.previouslyVoted = true
       } catch (err) {
         alert(err.response?.data?.error || 'Failed to submit vote')
       }
@@ -218,10 +237,18 @@ export default {
         this.voteStats = response.data.recipe.voteStats
       }
 
-      // Load a user's previous vote history. If there is none, backend will return `null`.
-      const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-votes`)
-      this.selectedFlavor = voteRes.data.flavor
-      this.selectedTexture = voteRes.data.texture
+      if (this.allowVote === true) {
+        // Load a user's previous vote history. If there is none, backend will return `null`.
+        const voteRes = await Api.get(`/${this.contentType}/${this.contentId}/my-votes`)
+        this.selectedFlavor = voteRes.data.flavor
+        this.selectedTexture = voteRes.data.texture
+
+        if (this.selectedFlavor !== null && this.selectedTexture !== null) {
+          this.previouslyVoted = true
+        } else {
+          this.previouslyVoted = false
+        }
+      }
 
       this.socket = io('http://localhost:3000', { withCredentials: true })
 
@@ -245,3 +272,34 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+#vote{
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transition: 0.5s;
+}
+
+#vote:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+#radio-group :deep(#radio-button) {
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  transition: 0.3s
+}
+
+#radio-group :deep(#radio-button):checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+#radio-group :deep(#radio-button):hover {
+  cursor: pointer;
+}
+</style>

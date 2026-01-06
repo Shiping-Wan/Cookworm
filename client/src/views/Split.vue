@@ -157,16 +157,16 @@ export default {
   transform: scale(1.1);
 }
 
-#split::-webkit-scrollbar {
+::-webkit-scrollbar {
   width: 10px;
 }
 
-#split::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb {
   background: var(--secondary);
   border-radius: 5px;
 }
 
-#split::-webkit-scrollbar-thumb:hover {
+::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
 </style>

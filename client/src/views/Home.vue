@@ -80,10 +80,6 @@ export default {
   border-color: var(--primary);
 }
 
-.form-control::placeholder {
-  color: var(--text);
-}
-
 #search-button{
   color: var(--text);
   background-color: var(--secondary);
@@ -119,5 +115,9 @@ and we can assign styling and content to this area, creating the bullet points. 
   font-weight: bold;
   display: inline-block;
   width: 10px;
+}
+
+#searchbar::placeholder {
+  color: var(--text);
 }
 </style>
