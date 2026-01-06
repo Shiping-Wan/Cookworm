@@ -249,11 +249,11 @@ router.delete(
 
 
 router.delete(
-    "/api/v1/favorites/collection",
+    "/api/v1/favorites",
     requireAuth,
     async function(req, res, next) {
         try{
-            await Favorite.deleteMany({}).exec();
+            await Favorite.deleteMany().exec();
             return res.status(200).json({message: "All favorites deleted!"});
     } catch (err) {
         next(err);

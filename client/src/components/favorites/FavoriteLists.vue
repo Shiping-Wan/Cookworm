@@ -75,17 +75,29 @@
         </b-button>
       </b-accordion-item>
     </b-accordion>
+
+    <b-button
+      class="my-3"
+      variant="danger"
+      @click="deleteFavorites"
+    >
+      Delete all favorites
+    </b-button>
   </div>
 </template>
 
 <script>
 import FavoriteService from '@/services/FavoriteService'
+import { Api } from '@/Api.js'
 
 export default {
   name: 'favorite_lists',
-
   data() {
     return {
+      is_admin: false,
+      auth_message: '', // To check if the user is an admin
+      delete_message: '', // To check if the deletion of all favorites succeeds
+
       lists: [],
       showCreate: false, // Controls the visibility of the "Create List" modal
       newListName: '',
@@ -95,6 +107,21 @@ export default {
   },
 
   methods: {
+    // To check if the user is logged in
+    async checkUser() {
+      try {
+        const res = await Api.get('/users/auth')
+        this.is_admin = res.data.role
+      } catch (error) {
+        this.auth_message = error.response.data.error
+      }
+
+      if (this.auth_message) {
+        alert(this.auth_message)
+      }
+      this.auth_message = ''
+    },
+
     // Opens the "Create List" modal
     openCreate() {
       this.showCreate = true
@@ -179,10 +206,30 @@ export default {
       } catch (err) {
         alert(err.response.data.error)
       }
+    },
+
+    // To delete all favorites
+    async deleteFavorites() {
+      const confirmed = confirm('Delete all favorites?')
+      if (!confirmed) {
+        return
+      }
+      
+      try {
+        await FavoriteService.deleteFavorites()
+        await this.loadLists()
+      } catch (error) {
+        this.delete_message = error.response.data.error
+      }
+
+      if (this.delete_message) {
+        alert(this.delete_message)
+      }
     }
   },
 
   beforeMount() {
+    this.checkUser()
     this.loadLists()
   }
 }
