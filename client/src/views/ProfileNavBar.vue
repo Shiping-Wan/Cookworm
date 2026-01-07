@@ -54,6 +54,8 @@ export default {
   },
 
   mounted() {
+    // This is an event listener that checks for the size of the webpage screen every tick.
+    // A tick is a measurement of time computers use for calculations, so it is a very small amount of time.
     this.$nextTick(() => {
       window.addEventListener('resize', this.onResize)
     })
