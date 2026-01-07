@@ -18,8 +18,8 @@ These steps describe how you can deploy your app locally in production mode.
     * macOS/Linux: `export MONGODB_URI=mongodb://localhost:27017/animalProductionDB`
     * Windows: `set MONGODB_URI "mongodb://localhost:27017/animalProductionDB"`
 4. Set the environment variable `VITE_API_ENDPOINT` for the client production build:
-    * macOS/Linux: `export VITE_API_ENDPOINT=http://localhost:3000/api`
-    * Windows: `set VITE_API_ENDPOINT "http://localhost:3000/api"`
+    * macOS/Linux: `export VITE_API_ENDPOINT=http://localhost:3000/api/v1`
+    * Windows: `set VITE_API_ENDPOINT "http://localhost:3000/api/v1"`
 5. Build the minified Vue.js production assets via `npm run build --prefix client`
 6. Run the application with `npm run start --prefix server`
 
