@@ -26,7 +26,7 @@
           <div id="test" class="d-flex align-items-center gap-2">
             <!-- Edit List ID inline -->
             <div v-if="editingListId === list._listId" class="d-flex gap-2">
-              <b-form-input size="sm" v-model="editName"/>
+              <b-form-input id="rename" size="sm" v-model="editName"/>
 
               <b-button id="profile-button" @click.stop="confirmRename(list)">
                 Save
@@ -233,6 +233,12 @@ export default {
 
 #listname {
   color: var(--text);
+}
+
+#rename {
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary)
 }
 
 #accordion :deep(.accordion-item) {

@@ -88,7 +88,7 @@ export default {
       form: {
         textTitle: '',
         textBody: '',
-        releaseDate: null,
+        releaseDate: undefined,
         flavorProfiles: [], // Selected flavor IDs
         textures: [] // Selected texture IDs
       }
