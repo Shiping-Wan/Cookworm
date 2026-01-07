@@ -1,42 +1,43 @@
 <template>
   <div>
-    <b-button size="md" class="mb-2" @click="openCreate">
+    <b-button id="profile-button" class="mb-2 my-2" @click="openCreate">
       + New List
     </b-button>
 
     <!-- A pop-up for creating a new list -->
-    <b-modal v-model="showCreate" title="Create Favorite List">
-      <b-form-input v-model="newListName" placeholder="List name"/>
+    <b-modal id="popup" v-model="showCreate" title="Create Favorite List">
+      <b-form-input id="selector" v-model="newListName" placeholder="List name"/>
 
       <template #footer>
-        <b-button size="sm" variant="success" @click="createList">
+        <b-button id="save" @click="createList">
           Create
         </b-button>
       </template>
     </b-modal>
 
     <!-- Displaying all favorite lists using accordion, https://getbootstrap.com/docs/5.0/components/accordion/ -->
-    <b-accordion>
+    <b-accordion id="accordion">
       <b-accordion-item
         v-for="list in lists"
         :key="list._listId"
+        id="savelist"
       >
         <template #title>
-          <div class="d-flex align-items-center gap-2">
+          <div id="test" class="d-flex align-items-center gap-2">
             <!-- Edit List ID inline -->
             <div v-if="editingListId === list._listId" class="d-flex gap-2">
-              <b-form-input size="sm" v-model="editName"/>
+              <b-form-input id="rename" size="sm" v-model="editName"/>
 
-              <b-button size="sm" variant="success" @click.stop="confirmRename(list)">
+              <b-button id="profile-button" @click.stop="confirmRename(list)">
                 Save
               </b-button>
 
-              <b-button size="sm" variant="secondary" @click.stop="cancelRename">
+              <b-button id="profile-button" @click.stop="cancelRename">
                 Cancel
               </b-button>
             </div>
 
-            <div v-else class="fw-bold" role="button" @click.stop="startRename(list)">
+            <div id="listname" v-else class="fw-bold" role="button" @click.stop="startRename(list)">
               {{ list.listName }}
             </div>
           </div>
@@ -46,28 +47,28 @@
         <b-list-group class="mt-2">
           <template v-if="list.items && list.items.length">
             <b-list-group-item
+              id="favorite-item"
               v-for="item in list.items"
               :key="item.contentType + '-' + item.contentID"
               class="d-flex justify-content-between"
             >
               <span>{{ item.contentTitle}}</span>
 
-              <b-button size="sm" variant="danger" @click="removeItem(list, item)">
+              <b-button size="sm" id="delete-button" @click="removeItem(list, item)">
                 Delete Item
               </b-button>
             </b-list-group-item>
           </template>
 
           <!-- Displayed when the list is empty (i.e list.items.length is 0) -->
-          <b-list-group-item v-else class="text-muted">
+          <b-list-group-item id="favorite-item" v-else>
             This list is empty
           </b-list-group-item>
         </b-list-group>
 
         <!-- Delete entire favorite list -->
         <b-button
-          size="sm"
-          variant="danger"
+          id="profile-button"
           class="mt-2"
           @click="deleteList(list)"
         >
@@ -224,3 +225,48 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+#selector::placeholder {
+  color: var(--text);
+}
+
+#listname {
+  color: var(--text);
+}
+
+#rename {
+  color: var(--text);
+  background-color: var(--secondary);
+  border-color: var(--secondary)
+}
+
+#accordion :deep(.accordion-item) {
+  background-color: var(--primary) !important;
+  border-color: var(--secondary);
+}
+
+#accordion :deep(.accordion-button) {
+  color: var(--text);
+  background-color: var(--primary) !important;
+}
+
+#favorite-item {
+  color: var(--text);
+  background-color: var(--secondary) !important;
+}
+
+#delete-button{
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transition: 0.5s;
+}
+
+#delete-button:hover{
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+</style>

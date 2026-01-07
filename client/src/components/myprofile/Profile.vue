@@ -1,7 +1,7 @@
 <template>
   <div>
-    <h1 class="display-5 fw-bold">My Profile</h1>
-    <p class="fs-4">To edit user account: Please enter your new username or password (or both)</p>
+    <h1 id="title" class="display-5 fw-bold">My Profile</h1>
+    <p id="subtitle" class="fs-4">To edit user account: Please enter your new username or password (or both)</p>
 
     <div>
       <b-form @submit.prevent="editUser">
@@ -32,7 +32,7 @@
         </b-form-group>
 
         <!-- To click when finished inputting credentials -->
-        <b-button type="submit" variant="info" class="mx-1 my-2">
+        <b-button id="profile-button" type="submit" class="mx-1 my-2">
           Enter
         </b-button>
       </b-form>

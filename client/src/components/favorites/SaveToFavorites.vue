@@ -5,7 +5,7 @@
     </b-row>
 
     <!-- A pop-up for adding an new item to a list -->
-    <b-modal v-model="show" title="Save to Favorites">
+    <b-modal id="popup" v-model="show" title="Save to Favorites">
       <b-form-select id="selector" v-model="selectedList">
         <option disabled value="">Select a list</option>
         <option
@@ -96,7 +96,12 @@ export default {
 }
 
 #selector{
-  color: var(--text);
+  color: var(--text) !important;
   background-color: var(--primary);
+}
+
+#popup > .modal-dialog > .modal-content{
+  color: var(--text);
+  background-color: var(--secondary);
 }
 </style>

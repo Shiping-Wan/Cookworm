@@ -1,24 +1,25 @@
 <template>
-  <b-container class="mt-4">
-    <h3>Text Editor</h3>
+  <b-container id="editor" class="mt-4">
+    <h2 id="title">Text Editor</h2>
     <b-form @submit.prevent="savePut">
 
       <b-form-group label=" Text Title">
-        <b-form-input v-model="form.textTitle" required />
+        <b-form-input id="text-area" v-model="form.textTitle" required />
       </b-form-group>
 
       <b-form-group label="Text Body">
-        <b-form-textarea rows="8" v-model="form.textBody" required />
+        <b-form-textarea id="text-area" rows="8" v-model="form.textBody" required />
       </b-form-group>
 
       <b-form-group label="Release Date">
-        <b-form-input v-model="form.releaseDate" type="date" :max="maxDate"/>
+        <b-form-input id="text-area" v-model="form.releaseDate" type="date" :max="maxDate"/>
       </b-form-group>
 
       <!-- Flavor selection -->
       <b-form-group label="Flavors">
         <b-form-checkbox-group v-model="form.flavorProfiles">
           <b-form-checkbox
+            id="checkbox-button"
             v-for="flavor in flavors"
             :key="flavor._id"
             :value="flavor._id"
@@ -32,6 +33,7 @@
       <b-form-group label="Textures">
         <b-form-checkbox-group v-model="form.textures">
           <b-form-checkbox
+            id="checkbox-button"
             v-for="texture in textures"
             :key="texture._id"
             :value="texture._id"
@@ -43,8 +45,9 @@
 
       <!-- Save changes button -->
       <b-button
+        id="profile-button"
         type="submit"
-        variant="success"
+        class="my-2 mx-2"
         :disabled="saving || !hasValidTags"
       >
         Save Changes
@@ -52,8 +55,8 @@
 
       <!-- Discard changes button -->
       <b-button
-        class="ml-2"
-        variant="danger"
+        id="profile-button"
+        class="ml-2 my-2 mx-2"
         @click.prevent="discardChanges"
       >
         Discard Changes
@@ -85,7 +88,7 @@ export default {
       form: {
         textTitle: '',
         textBody: '',
-        releaseDate: null,
+        releaseDate: undefined,
         flavorProfiles: [], // Selected flavor IDs
         textures: [] // Selected texture IDs
       }
@@ -159,3 +162,36 @@ export default {
   }
 }
 </script>
+
+<style>
+/* These stylings are used for both the text and recipe editor */
+
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #editor{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
+#text-area {
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary)
+}
+
+#checkbox-button {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  transition: 0.3s
+}
+
+#checkbox-button:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+#checkbox-button:hover {
+  cursor: pointer;
+}
+</style>
