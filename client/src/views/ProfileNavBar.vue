@@ -1,13 +1,12 @@
 <template>
   <b-container>
     <b-row>
-      <b-col cols="lg-2">
+      <b-col cols="lg-3">
         <BCard id="profile-sidebar" no-body>
           <BTabs
             pills
-            card
-            vertical
-            variant="secondary"
+            fill
+            :vertical="!isMobileSized"
           >
             <BTab @click="switchToWorks" title="My works" active></BTab>
             <BTab @click="switchToFavorites" title="Favorites" active></BTab>
@@ -34,20 +33,35 @@ import Profile from '@/components/myprofile/Profile.vue'
 
 export default {
   name: 'profileNavBar',
+
   data() {
     return {
       message: '',
       isLoggedIn: false,
       worksSelected: false,
       favoritesSelected: false,
-      profileSelected: true
+      profileSelected: true,
+      isMobileSized: false,
+      windowWidth: window.innerWidth
     }
   },
+
   components: {
     MyWorks,
     Favorites,
     Profile
   },
+
+  mounted() {
+    this.$nextTick(() => {
+      window.addEventListener('resize', this.onResize)
+    })
+  },
+
+  beforeDestroy() {
+    window.removeEventListener('resize', this.onResize)
+  },
+
   methods: {
     // To check if the user is logged in
     async checkUser() {
@@ -94,17 +108,31 @@ export default {
       this.worksSelected = false
       this.favoritesSelected = false
       this.profileSelected = true
+    },
+
+    onResize() {
+      this.windowWidth = window.innerWidth
+      if (this.windowWidth <= 992) {
+        this.isMobileSized = true
+      } else {
+        this.isMobileSized = false
+      }
     }
   },
   beforeMount() {
     this.checkUser()
+    this.onResize()
   }
 }
 </script>
 
 <style>
+@media only screen and (max-width: 768px) {
+  #test{
+  }
+}
+
 #profile-sidebar{
-  width: 20%;
-  background-color: green;
+  background-color: var(--background);
 }
 </style>
