@@ -2,16 +2,17 @@
   <b-container>
     <b-row>
       <b-col cols="lg-3">
-        <BCard id="profile-sidebar" no-body>
+        <BCard no-body id="outer-card">
           <BTabs
-            pills
+            id="profile-sidebar"
+            :pills="!isMobileSized"
             fill
             :vertical="!isMobileSized"
           >
-            <BTab @click="switchToWorks" title="My works" active></BTab>
+            <BTab @click="switchToWorks" title="My Works" active></BTab>
             <BTab @click="switchToFavorites" title="Favorites" active></BTab>
             <BTab @click="switchToProfile" title="Profile" active></BTab>
-            <BTab title="Log out" variant="danger" @click="logOut"></BTab>
+            <BTab title="Log Out" variant="danger" @click="logOut"></BTab>
           </BTabs>
         </BCard>
         </b-col>
@@ -126,13 +127,33 @@ export default {
 }
 </script>
 
-<style>
-@media only screen and (max-width: 768px) {
-  #test{
-  }
+<style scoped>
+#profile-sidebar :deep(.nav-link) {
+  margin: 0.2rem 0rem 0.2rem 0rem;
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--primary) !important;
+  transition: 0.5s;
 }
 
-#profile-sidebar{
+#profile-sidebar :deep(.nav-link:hover) {
+  color: var(--text-reversed);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+#profile-sidebar :deep(.nav-link.active) {
+  color: var(--text-reversed);
+  background-color: var(--accent);
+}
+
+#profile-sidebar {
   background-color: var(--background);
+}
+
+#outer-card {
+  margin: 2rem;
+  border: none;
 }
 </style>

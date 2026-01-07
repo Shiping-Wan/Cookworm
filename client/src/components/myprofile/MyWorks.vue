@@ -1,6 +1,6 @@
 <template>
   <b-container class="mt-4">
-    <h1 class="display-5 fw-bold">My Works</h1>
+    <h1 id="title" class="display-5 fw-bold">My Works</h1>
 
     <b-button to="/profile/my-works/texts/new" variant="success" class="mb-3">
       + New Text
@@ -11,7 +11,7 @@
 
     <h4>Texts</h4>
 
-    <p v-if="texts.length === 0" class="text-muted">
+    <p v-if="texts.length === 0">
       You have not posted any texts yet.
     </p>
 
@@ -41,7 +41,7 @@
 
     <h4 class="mt-4">Recipes</h4>
 
-    <p v-if="recipes.length === 0" class="text-muted">
+    <p v-if="recipes.length === 0">
       You have not posted any recipes yet.
     </p>
 

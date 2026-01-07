@@ -1,7 +1,7 @@
 <template>
   <b-container class="text-center" style="align-items: center;">
-    <h1 class="display-5 fw-bold">My favorites</h1>
-    <p class="fs-4">All your favorites collected in your lists!</p>
+    <h1 id="title" class="display-5 fw-bold">My favorites</h1>
+    <p id="subtitle" class="fs-4">All your favorites collected in your lists!</p>
 
     <b-container fluid>
       <favorite-lists />

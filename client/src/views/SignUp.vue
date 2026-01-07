@@ -152,14 +152,14 @@ export default {
   color: var(--text);
 }
 
-#register, #login{
+#register, #login, #profile-button{
   color: var(--text);
   background-color: var(--secondary);
   border-color: var(--secondary);
   transition: 0.5s;
 }
 
-#register:hover, #login:hover{
+#register:hover, #login:hover, #profile-button:hover{
   color: var(--text-reversed);
   background-color: var(--accent);
   border-color: var(--accent);
@@ -178,7 +178,7 @@ export default {
 
 /* Break point for extra large screens */
 @media only screen and (min-width: 2558px) {
-  #input-email, #input-password, #input-username, #register, #login, #link{
+  #input-email, #input-password, #input-username, #register, #login, #profile-button, #link{
     /* Increasing font size to help readability on large screens. */
     font-size: 130%;
   }

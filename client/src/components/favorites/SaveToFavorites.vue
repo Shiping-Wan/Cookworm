@@ -96,7 +96,7 @@ export default {
 }
 
 #selector{
-  color: var(--text);
+  color: var(--text) !important;
   background-color: var(--primary);
 }
 
