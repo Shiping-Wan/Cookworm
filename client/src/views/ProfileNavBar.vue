@@ -1,5 +1,5 @@
 <template>
-  <b-container>
+  <b-container id="profile-page">
     <b-row>
       <b-col cols="lg-3">
         <BCard no-body id="outer-card">
@@ -128,6 +128,14 @@ export default {
 </script>
 
 <style scoped>
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #profile-page{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
 #profile-sidebar :deep(.nav-link) {
   margin: 0.2rem 0rem 0.2rem 0rem;
   color: var(--text);

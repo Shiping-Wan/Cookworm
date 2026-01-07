@@ -1,5 +1,5 @@
 <template>
-  <b-container class="mt-4">
+  <b-container id="editor" class="mt-4">
     <h2 id="title">Recipe Editor</h2>
     <b-form @submit.prevent="savePut">
 

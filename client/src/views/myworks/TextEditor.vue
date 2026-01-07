@@ -1,5 +1,5 @@
 <template>
-  <b-container class="mt-4">
+  <b-container id="editor" class="mt-4">
     <h2 id="title">Text Editor</h2>
     <b-form @submit.prevent="savePut">
 
@@ -165,6 +165,15 @@ export default {
 
 <style>
 /* These stylings are used for both the text and recipe editor */
+
+/* Break point for extra large screens */
+@media only screen and (min-width: 2558px) {
+  #editor{
+    /* Increasing font size to help readability on large screens. */
+    font-size: 130%;
+  }
+}
+
 #text-area {
   color: var(--text);
   background-color: var(--primary);
