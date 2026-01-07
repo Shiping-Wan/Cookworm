@@ -1,23 +1,29 @@
 <template>
-  <BCard no-body>
-    <BTabs
-      pills
-      card
-      vertical
-      variant="secondary"
-    >
-      <BTab title="My works" active>
-        <MyWorks></MyWorks>
-      </BTab>
-      <BTab title="Favorites" active>
-        <Favorites></Favorites>
-      </BTab>
-      <BTab title="Profile" active>
-        <Profile></Profile>
-      </BTab>
-      <BTab title="Log out" variant="danger" @click="logOut"></BTab>
-    </BTabs>
-  </BCard>
+  <b-container>
+    <b-row>
+      <b-col cols="lg-2">
+        <BCard id="profile-sidebar" no-body>
+          <BTabs
+            pills
+            card
+            vertical
+            variant="secondary"
+          >
+            <BTab @click="switchToWorks" title="My works" active></BTab>
+            <BTab @click="switchToFavorites" title="Favorites" active></BTab>
+            <BTab @click="switchToProfile" title="Profile" active></BTab>
+            <BTab title="Log out" variant="danger" @click="logOut"></BTab>
+          </BTabs>
+        </BCard>
+        </b-col>
+
+        <b-col cols="lg-9">
+          <MyWorks v-show="worksSelected"></MyWorks>
+          <Favorites v-show="favoritesSelected"></Favorites>
+          <Profile v-show="profileSelected"></Profile>
+        </b-col>
+    </b-row>
+  </b-container>
 </template>
 
 <script>
@@ -31,7 +37,10 @@ export default {
   data() {
     return {
       message: '',
-      isLoggedIn: false
+      isLoggedIn: false,
+      worksSelected: false,
+      favoritesSelected: false,
+      profileSelected: true
     }
   },
   components: {
@@ -67,6 +76,24 @@ export default {
       }
       alert(this.message)
       this.message = ''
+    },
+
+    switchToWorks() {
+      this.worksSelected = true
+      this.favoritesSelected = false
+      this.profileSelected = false
+    },
+
+    switchToFavorites() {
+      this.worksSelected = false
+      this.favoritesSelected = true
+      this.profileSelected = false
+    },
+
+    switchToProfile() {
+      this.worksSelected = false
+      this.favoritesSelected = false
+      this.profileSelected = true
     }
   },
   beforeMount() {
@@ -76,8 +103,8 @@ export default {
 </script>
 
 <style>
-#sidebar{
+#profile-sidebar{
   width: 20%;
-  background-color: cadetblue;
+  background-color: green;
 }
 </style>

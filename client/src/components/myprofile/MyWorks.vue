@@ -1,6 +1,6 @@
 <template>
   <b-container class="mt-4">
-    <h2>My Works</h2>
+    <h1 class="display-5 fw-bold">My Works</h1>
 
     <b-button to="/profile/my-works/texts/new" variant="success" class="mb-3">
       + New Text
