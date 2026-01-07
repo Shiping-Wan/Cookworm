@@ -1,27 +1,29 @@
 <template>
   <b-container class="mt-4">
-    <h3>Recipe Editor</h3>
+    <h2 id="title">Recipe Editor</h2>
     <b-form @submit.prevent="savePut">
 
       <b-form-group label="Recipe Title">
-        <b-form-input v-model="form.recipeTitle" required />
+        <b-form-input id="text-area" v-model="form.recipeTitle" required />
       </b-form-group>
 
       <b-form-group label="Ingredients (one per line)">
         <b-form-textarea
           rows="5"
+          id="text-area"
           v-model="ingredientsText"
           required
         />
       </b-form-group>
 
       <b-form-group label="Instructions">
-        <b-form-textarea rows="6" v-model="form.instructions" required />
+        <b-form-textarea id="text-area" rows="6" v-model="form.instructions" required />
       </b-form-group>
 
       <b-form-group label="Duration (in minutes)">
         <b-form-input
           type="number"
+          id="text-area"
           min="0"
           step="1"
           v-model.number="form.duration"
@@ -29,13 +31,14 @@
       </b-form-group>
 
       <b-form-group label="Difficulty">
-        <b-form-textarea v-model="form.difficulty"/>
+        <b-form-textarea id="text-area" v-model="form.difficulty"/>
       </b-form-group>
 
       <!-- Flavor selection -->
       <b-form-group label="Flavors">
         <b-form-checkbox-group v-model="form.flavorProfiles">
           <b-form-checkbox
+            id="checkbox-button"
             v-for="flavor in flavors"
             :key="flavor._id"
             :value="flavor._id"
@@ -49,6 +52,7 @@
       <b-form-group label="Textures">
         <b-form-checkbox-group v-model="form.textures">
           <b-form-checkbox
+            id="checkbox-button"
             v-for="texture in textures"
             :key="texture._id"
             :value="texture._id"
@@ -61,7 +65,8 @@
       <!-- Save changes button -->
       <b-button
         type="submit"
-        variant="success"
+        class="my-2 mx-2"
+        id="profile-button"
         :disabled="saving || !hasValidTags"
       >
         Save Changes
@@ -69,8 +74,8 @@
 
       <!-- Discard changes button -->
       <b-button
-        class="ml-2"
-        variant="danger"
+        class="ml-2 my-2 mx-2"
+        id="profile-button"
         @click.prevent="discardChanges"
       >
         Discard Changes
