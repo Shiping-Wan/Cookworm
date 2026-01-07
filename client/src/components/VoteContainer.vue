@@ -4,7 +4,7 @@
       <!-- Flavor -->
       <h6>Community Flavor Votes</h6>
 
-      <div v-if="topFlavors.length === 0" class="text-muted">
+      <div v-if="topFlavors.length === 0">
         No votes yet
       </div>
 
@@ -23,7 +23,7 @@
       <!-- Texture -->
       <h6>Community Texture Votes</h6>
 
-      <div v-if="topTextures.length === 0" class="text-muted">
+      <div v-if="topTextures.length === 0">
         No votes yet
       </div>
 

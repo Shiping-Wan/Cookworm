@@ -1,7 +1,7 @@
 <template>
   <b-container>
     <BButton size="lg" id="filter-button" class="mx-auto" @click="toggleSidebar">Open filters</BButton>
-    <BOffcanvas id="sidebar" title="Filters" v-model="showSidebar">
+    <BOffcanvas id="filter-sidebar" title="Filters" v-model="showSidebar">
       <b-card id="info-panel" class="mb-3">
         <div>
           <h5>Flavors</h5>
@@ -125,7 +125,7 @@ export default {
   transform: scale(1.1);
 }
 
-#sidebar > .offcanvas-header, #sidebar > .offcanvas-body {
+#filter-sidebar > .offcanvas-header, #filter-sidebar > .offcanvas-body {
   color: var(--text);
   background-color: var(--primary);
 }
