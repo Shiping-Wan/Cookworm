@@ -2,20 +2,20 @@
   <b-container class="mt-4">
     <h1 id="title" class="display-5 fw-bold">My Works</h1>
 
-    <b-button to="/profile/my-works/texts/new" variant="success" class="mb-3">
+    <b-button to="/profile/my-works/texts/new" id="profile-button" class="mb-3 mx-2">
       + New Text
     </b-button>
-    <b-button to="/profile/my-works/recipes/new" variant="success" class="mb-3 ml-2">
+    <b-button to="/profile/my-works/recipes/new" id="profile-button" class="mb-3 ml-2 mx-2">
       + New Recipe
     </b-button>
 
-    <h4>Texts</h4>
+    <h2>Texts</h2>
 
     <p v-if="texts.length === 0">
       You have not posted any texts yet.
     </p>
 
-    <b-list-group v-else>
+    <b-list-group id="works-list" v-else>
       <b-list-group-item
         v-for="text in texts"
         :key="text._textId"
@@ -24,13 +24,12 @@
         {{ text.textTitle }}
 
         <div>
-          <b-button size="sm" :to="`/profile/my-works/texts/${text._textId}/edit`">
+          <b-button id="profile-button" class="mx-2" :to="`/profile/my-works/texts/${text._textId}/edit`">
             Edit
           </b-button>
           <b-button
-            size="sm"
-            variant="danger"
             class="ml-2"
+            id="profile-button"
             @click="deleteText(text._textId)"
           >
             Delete
@@ -39,13 +38,13 @@
       </b-list-group-item>
     </b-list-group>
 
-    <h4 class="mt-4">Recipes</h4>
+    <h2 class="mt-4">Recipes</h2>
 
     <p v-if="recipes.length === 0">
       You have not posted any recipes yet.
     </p>
 
-    <b-list-group v-else>
+    <b-list-group id="works-list" v-else>
       <b-list-group-item
         v-for="recipe in recipes"
         :key="recipe._recipeId"
@@ -54,13 +53,12 @@
         {{ recipe.recipeTitle }}
 
         <div>
-          <b-button size="sm" :to="`/profile/my-works/recipes/${recipe._recipeId}/edit`">
+          <b-button id="profile-button" class="mx-2" :to="`/profile/my-works/recipes/${recipe._recipeId}/edit`">
             Edit
           </b-button>
           <b-button
-            size="sm"
-            variant="danger"
             class="ml-2"
+            id="profile-button"
             @click="deleteRecipe(recipe._recipeId)"
           >
             Delete
@@ -126,3 +124,11 @@ export default {
   }
 }
 </script>
+
+<style scoped>
+#works-list :deep(.list-group-item){
+  color: var(--text);
+  background-color: var(--primary);
+  border-color: var(--secondary);
+}
+</style>
